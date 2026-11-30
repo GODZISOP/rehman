@@ -137,17 +137,17 @@ export default function ProductShowcaseSection() {
                   </p>
 
                   {/* Pricing & Margin info */}
-                  <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3 sm:gap-6 p-3.5 sm:p-4 rounded-2xl bg-white/80 backdrop-blur-md border border-white/90 shadow-sm">
+                  <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3 sm:gap-6 p-3.5 sm:p-4 rounded-2xl bg-neutral-900/5 border border-neutral-300/60">
                     <div>
                       <span className="text-[9px] sm:text-[10px] font-bold text-neutral-400 uppercase block">Wholesale Price</span>
                       <span className="text-xl sm:text-2xl font-black text-neutral-900">$8.50 <span className="text-xs font-normal text-neutral-500">/ unit</span></span>
                     </div>
-                    <div className="h-7 w-px bg-neutral-200" />
+                    <div className="h-7 w-px bg-neutral-300/70" />
                     <div>
                       <span className="text-[9px] sm:text-[10px] font-bold text-neutral-400 uppercase block">Amazon MSRP</span>
                       <span className="text-base sm:text-lg font-bold text-neutral-600 line-through">$28.00</span>
                     </div>
-                    <div className="h-7 w-px bg-neutral-200" />
+                    <div className="h-7 w-px bg-neutral-300/70" />
                     <div>
                       <span className="text-[9px] sm:text-[10px] font-bold text-emerald-700 uppercase block">Profit Margin</span>
                       <span className="text-base sm:text-lg font-black text-emerald-600">+69% ROI</span>
@@ -158,7 +158,7 @@ export default function ProductShowcaseSection() {
                   <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
                     <button
                       onClick={() => addToCart(bestSeller, 1)}
-                      className="px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#2d3329] hover:bg-[#1c2219] text-white text-xs sm:text-sm font-bold tracking-wide shadow-lg inline-flex items-center gap-2 transition-all duration-200 hover:shadow-xl active:scale-[0.98]"
+                      className="px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#2d3329] hover:bg-[#1c2219] text-white text-xs sm:text-sm font-bold tracking-wide shadow-md inline-flex items-center gap-2 transition-all duration-200 hover:shadow-lg active:scale-[0.98]"
                     >
                       <ShoppingBag className="w-4 h-4" />
                       <span>Add 1 Case Pack (24 Units)</span>
@@ -166,7 +166,7 @@ export default function ProductShowcaseSection() {
 
                     <button
                       onClick={() => setSelectedProduct(bestSeller)}
-                      className="px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-white/85 hover:bg-white text-neutral-800 text-xs sm:text-sm font-semibold tracking-wide border border-white/90 shadow-sm backdrop-blur-md transition-all hover:shadow"
+                      className="px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-neutral-900/10 hover:bg-neutral-900/20 text-neutral-900 text-xs sm:text-sm font-semibold tracking-wide border border-neutral-300/80 transition-all"
                     >
                       View ASIN Specs
                     </button>
@@ -178,7 +178,7 @@ export default function ProductShowcaseSection() {
               <div className="lg:col-span-5 flex justify-center lg:justify-end">
                 <div
                   onClick={() => setSelectedProduct(bestSeller)}
-                  className="relative w-full max-w-[420px] aspect-square rounded-3xl overflow-hidden shadow-2xl bg-white/60 border border-white/80 cursor-pointer group transition-transform duration-500 hover:scale-[1.02]"
+                  className="relative w-full max-w-[420px] aspect-square rounded-3xl overflow-hidden shadow-xl bg-neutral-300/30 border border-neutral-300/40 cursor-pointer group transition-transform duration-500 hover:scale-[1.02]"
                 >
                   <Image
                     src="/products/scrub-open.jpg"
@@ -191,10 +191,10 @@ export default function ProductShowcaseSection() {
                   
                   {/* Floating Quick View hint */}
                   <div className="absolute bottom-4 inset-x-4 flex items-center justify-between">
-                    <span className="px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-[11px] font-bold text-neutral-800 shadow-sm">
+                    <span className="px-3 py-1.5 rounded-full bg-neutral-900/80 backdrop-blur-md text-[11px] font-bold text-white shadow-sm">
                       Open Jar View • Pure Texture
                     </span>
-                    <span className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center text-neutral-800 shadow-sm">
+                    <span className="w-8 h-8 rounded-full bg-neutral-900/80 backdrop-blur-md flex items-center justify-center text-white shadow-sm">
                       <Eye className="w-4 h-4" />
                     </span>
                   </div>
@@ -223,7 +223,7 @@ export default function ProductShowcaseSection() {
             </div>
 
             {/* Filter Pills */}
-            <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-full bg-neutral-200/80 border border-neutral-300/60 text-xs font-semibold">
+            <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-full bg-neutral-200/60 border border-neutral-300/60 text-xs font-semibold">
               {[
                 { id: "all", label: "All Lines" },
                 { id: "skin", label: "Skin" },
@@ -234,9 +234,9 @@ export default function ProductShowcaseSection() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveCategory(tab.id)}
-                  className={`px-3 sm:px-3.5 py-1.5 rounded-full transition-all ${
+                  className={`px-3.5 py-1.5 rounded-full transition-all ${
                     activeCategory === tab.id
-                      ? "bg-white text-neutral-900 shadow-sm font-bold"
+                      ? "bg-[#2d3329] text-white font-bold shadow-sm"
                       : "text-neutral-600 hover:text-neutral-900"
                   }`}
                 >
@@ -246,8 +246,8 @@ export default function ProductShowcaseSection() {
             </div>
           </ScrollReveal>
 
-          {/* Product Cards Grid with Staggered ScrollReveal */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
+          {/* Product Cards Grid — Open, No White Box Background */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
             {filteredProducts.map((prod, idx) => {
               const isAdded = recentlyAddedId === prod.id;
               const margin = Math.round(((prod.msrp - prod.wholesalePrice) / prod.msrp) * 100);
@@ -261,10 +261,10 @@ export default function ProductShowcaseSection() {
                 >
                   <div
                     onClick={() => setSelectedProduct(prod)}
-                    className="group relative rounded-3xl bg-white border border-neutral-200/80 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden cursor-pointer h-full"
+                    className="group relative bg-transparent flex flex-col justify-between cursor-pointer h-full transition-transform duration-300 hover:-translate-y-1"
                   >
-                    {/* Image Container */}
-                    <div className="relative w-full aspect-square bg-[#f8f6f2] overflow-hidden">
+                    {/* Image Container — clean rounded media with no white box */}
+                    <div className="relative w-full aspect-square rounded-2xl sm:rounded-3xl overflow-hidden bg-neutral-200/40">
                       <Image
                         src={prod.image}
                         alt={prod.name}
@@ -274,11 +274,11 @@ export default function ProductShowcaseSection() {
                       />
 
                       {/* Brand Tag Top Left */}
-                      <div className="absolute top-4 left-4 flex flex-col gap-1 items-start">
+                      <div className="absolute top-3.5 left-3.5 flex flex-col gap-1 items-start">
                         <span className="px-2.5 py-1 rounded-full bg-[#2d3329]/90 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-md shadow-sm">
                           {prod.brand}
                         </span>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-bold uppercase tracking-wider shadow-sm">
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[9px] font-bold uppercase tracking-wider shadow-sm">
                           +{margin}% Margin
                         </span>
                       </div>
@@ -289,14 +289,14 @@ export default function ProductShowcaseSection() {
                           e.stopPropagation();
                           setSelectedProduct(prod);
                         }}
-                        className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/80 hover:bg-white backdrop-blur-md flex items-center justify-center text-neutral-700 shadow-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
+                        className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-neutral-900/60 hover:bg-neutral-900 backdrop-blur-md flex items-center justify-center text-white shadow-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                       >
-                        <Eye className="w-4 h-4" />
+                        <Eye className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
-                    {/* Body Content */}
-                    <div className="p-5 sm:p-6 flex flex-col justify-between flex-1">
+                    {/* Body Content — Sits directly on page bg */}
+                    <div className="pt-4 pb-2 px-0.5 flex flex-col justify-between flex-1">
                       <div>
                         {/* ASIN & Rating */}
                         <div className="flex items-center justify-between text-xs text-neutral-500 mb-1.5">
@@ -312,15 +312,15 @@ export default function ProductShowcaseSection() {
                           {prod.name}
                         </h4>
 
-                        <p className="text-xs text-neutral-500 mt-2 line-clamp-2">
+                        <p className="text-xs text-neutral-600 mt-2 line-clamp-2 leading-relaxed">
                           {prod.description}
                         </p>
                       </div>
 
                       {/* Bottom Pricing & Add to Cart Action */}
-                      <div className="mt-5 pt-4 border-t border-neutral-100 flex items-center justify-between gap-3">
+                      <div className="mt-5 pt-3.5 border-t border-neutral-300/70 flex items-center justify-between gap-3">
                         <div>
-                          <span className="text-[10px] text-neutral-400 uppercase font-bold block">Wholesale</span>
+                          <span className="text-[10px] text-neutral-500 uppercase font-bold block">Wholesale</span>
                           <div className="flex items-baseline gap-1.5">
                             <span className="text-lg font-black text-neutral-900">
                               ${prod.wholesalePrice.toFixed(2)}
