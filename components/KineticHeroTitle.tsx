@@ -4,7 +4,7 @@ import React from "react";
 
 export default function KineticHeroTitle() {
   return (
-    <h1 className="text-left font-black tracking-tight uppercase leading-[0.94] text-[40px] sm:text-[56px] md:text-[66px] xl:text-[78px] select-none">
+    <h1 className="text-left font-black tracking-tight uppercase leading-[0.96] sm:leading-[0.94] text-[29px] xs:text-[34px] sm:text-[50px] md:text-[62px] xl:text-[76px] select-none break-words">
       {/* Line 1: DISTRIBUTION with elegant continuous metallic gold/charcoal shimmer */}
       <span className="block animate-text-shimmer">
         DISTRIBUTION
