@@ -2,26 +2,227 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, ShoppingBag, Eye, Star, ShieldCheck, Sparkles, Filter, Check } from "lucide-react";
-import { PRODUCTS, Product } from "@/data/products";
+import { ShoppingBag, Eye, Star, Check, Sparkles } from "lucide-react";
+import { Product } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import ScrollReveal from "./ScrollReveal";
 
+interface StudioItem extends Product {
+  tag: string;
+}
+
+const BEST_SELLERS: StudioItem[] = [
+  {
+    id: "studio-1",
+    name: "illuminating dew essence",
+    tag: "ABSOLUTE",
+    brand: "bare.",
+    category: "skin",
+    wholesalePrice: 18.5,
+    msrp: 38.0,
+    asin: "B09X7K2M1L",
+    upc: "850021482910",
+    moq: 24,
+    rating: 4.9,
+    reviewsCount: 1420,
+    image: "/products/studio/item-1.jpg",
+    description: "Cold-pressed botanical illumination elixir with organic squalane. High-velocity Amazon beauty best seller with +51% distributor margin.",
+    inStock: true,
+    fbaReady: true,
+    ungatingGuaranteed: true,
+    specs: {
+      size: "100ml / 3.4 fl oz",
+      caseWeight: "14.2 lbs",
+      unitsPerCase: 24,
+      shelfLife: "36 Months",
+    },
+  },
+  {
+    id: "studio-2",
+    name: "purifying mineral mist",
+    tag: "DAY / TREATMENT",
+    brand: "Sage",
+    category: "skin",
+    wholesalePrice: 16.0,
+    msrp: 34.0,
+    asin: "B08Z1N4P7Q",
+    upc: "850021482927",
+    moq: 24,
+    rating: 4.8,
+    reviewsCount: 2190,
+    image: "/products/studio/item-2.jpg",
+    description: "Ultra-fine calming hydration facial mist infused with mountain glacier minerals and niacinamide.",
+    inStock: true,
+    fbaReady: true,
+    ungatingGuaranteed: true,
+    specs: {
+      size: "120ml / 4.0 fl oz",
+      caseWeight: "15.0 lbs",
+      unitsPerCase: 24,
+      shelfLife: "24 Months",
+    },
+  },
+  {
+    id: "studio-3",
+    name: "super glow duo set",
+    tag: "NATURAL GLOW",
+    brand: "Sage Luxe",
+    category: "sets",
+    wholesalePrice: 32.0,
+    msrp: 68.0,
+    asin: "B0BN4G8J1P",
+    upc: "850021482958",
+    moq: 12,
+    rating: 5.0,
+    reviewsCount: 980,
+    image: "/products/studio/item-3.jpg",
+    description: "Complete restorative duo: Botanical Nourishing Body Oil pump bottle and concentrated Glow Elixir rollerball.",
+    inStock: true,
+    fbaReady: true,
+    ungatingGuaranteed: true,
+    specs: {
+      size: "200ml + 30ml Roller",
+      caseWeight: "16.8 lbs",
+      unitsPerCase: 12,
+      shelfLife: "24 Months",
+    },
+  },
+  {
+    id: "studio-4",
+    name: "barrier recovery daily oil",
+    tag: "DEFENCE",
+    brand: "bare.",
+    category: "skin",
+    wholesalePrice: 19.5,
+    msrp: 42.0,
+    asin: "B0C1M9P3K8",
+    upc: "850021482965",
+    moq: 24,
+    rating: 4.9,
+    reviewsCount: 1650,
+    image: "/products/studio/item-4.jpg",
+    description: "Intense barrier defense treatment oil formulated with rosehip, cold-pressed chia seed, and pure ceramide complex.",
+    inStock: true,
+    fbaReady: true,
+    ungatingGuaranteed: true,
+    specs: {
+      size: "50ml / 1.7 fl oz",
+      caseWeight: "11.5 lbs",
+      unitsPerCase: 24,
+      shelfLife: "36 Months",
+    },
+  },
+];
+
+const SETS_ITEMS: StudioItem[] = [
+  {
+    id: "studio-3-set",
+    name: "super glow duo set",
+    tag: "NATURAL GLOW",
+    brand: "Sage Luxe",
+    category: "sets",
+    wholesalePrice: 32.0,
+    msrp: 68.0,
+    asin: "B0BN4G8J1P",
+    upc: "850021482958",
+    moq: 12,
+    rating: 5.0,
+    reviewsCount: 980,
+    image: "/products/studio/item-3.jpg",
+    description: "Complete restorative duo: Botanical Nourishing Body Oil pump bottle and concentrated Glow Elixir rollerball.",
+    inStock: true,
+    fbaReady: true,
+    ungatingGuaranteed: true,
+    specs: {
+      size: "200ml + 30ml Roller",
+      caseWeight: "16.8 lbs",
+      unitsPerCase: 12,
+      shelfLife: "24 Months",
+    },
+  },
+  {
+    id: "studio-set-box",
+    name: "ultimate 4-step barrier gift set",
+    tag: "BARRIER BUNDLE",
+    brand: "Sage Luxe",
+    category: "sets",
+    wholesalePrice: 24.0,
+    msrp: 75.0,
+    asin: "B0BN4G8J1P",
+    upc: "850021482958",
+    moq: 12,
+    rating: 5.0,
+    reviewsCount: 890,
+    image: "/products/cat-sets.jpg",
+    description: "Luxury embossed rigid gift box containing Cleanser, Serum, Cream, and Gua Sha stone. High holiday sales velocity.",
+    inStock: true,
+    fbaReady: true,
+    ungatingGuaranteed: true,
+    specs: {
+      size: "4-Piece Set",
+      caseWeight: "18.0 lbs",
+      unitsPerCase: 12,
+      shelfLife: "24 Months",
+    },
+  },
+  {
+    id: "studio-set-ceramide",
+    name: "ceramide soufflé & mist duo",
+    tag: "HYDRATION SET",
+    brand: "bare.",
+    category: "sets",
+    wholesalePrice: 26.5,
+    msrp: 62.0,
+    asin: "B09L5T8V2X",
+    upc: "850021482934",
+    moq: 16,
+    rating: 4.9,
+    reviewsCount: 1120,
+    image: "/products/cat-body.jpg",
+    description: "Multi-ceramide lipid repair cream combined with mineral face mist for total hydration regimen.",
+    inStock: true,
+    fbaReady: true,
+    ungatingGuaranteed: true,
+    specs: {
+      size: "200ml + 120ml",
+      caseWeight: "15.2 lbs",
+      unitsPerCase: 16,
+      shelfLife: "30 Months",
+    },
+  },
+  {
+    id: "studio-set-polish",
+    name: "botanical polish & butter set",
+    tag: "BODY RITUAL",
+    brand: "bare.",
+    category: "sets",
+    wholesalePrice: 21.0,
+    msrp: 52.0,
+    asin: "B09X7K2M1L",
+    upc: "850021482910",
+    moq: 20,
+    rating: 4.9,
+    reviewsCount: 1350,
+    image: "/products/scrub-open.jpg",
+    description: "Finely milled walnut polish paired with whipped raw shea butter soufflé for smooth, nourished skin.",
+    inStock: true,
+    fbaReady: true,
+    ungatingGuaranteed: true,
+    specs: {
+      size: "280g + 150g",
+      caseWeight: "17.0 lbs",
+      unitsPerCase: 20,
+      shelfLife: "36 Months",
+    },
+  },
+];
+
 export default function ProductShowcaseSection() {
   const { addToCart, setSelectedProduct } = useCart();
-  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [activeTab, setActiveTab] = useState<"bestsellers" | "sets">("bestsellers");
   const [recentlyAddedId, setRecentlyAddedId] = useState<string | null>(null);
 
-  const categories = [
-    { id: "skin", label: "( Skin )", count: "12 ASINs", image: "/products/cat-skin.jpg" },
-    { id: "body", label: "( Body )", count: "8 ASINs", image: "/products/cat-body.jpg" },
-    { id: "hair", label: "( Hair )", count: "10 ASINs", image: "/products/cat-hair.jpg" },
-    { id: "sets", label: "( Sets )", count: "6 Bundles", image: "/products/cat-sets.jpg" },
-  ];
-
-  const filteredProducts = activeCategory === "all"
-    ? PRODUCTS
-    : PRODUCTS.filter((p) => p.category === activeCategory);
+  const currentItems = activeTab === "bestsellers" ? BEST_SELLERS : SETS_ITEMS;
 
   const handleQuickAdd = (product: Product, e: React.MouseEvent) => {
     e.stopPropagation();
@@ -30,338 +231,180 @@ export default function ProductShowcaseSection() {
     setTimeout(() => setRecentlyAddedId(null), 1500);
   };
 
-  const bestSeller = PRODUCTS[0]; // bare. Exfoliating scrub
-
   return (
-    <section id="products" className="relative w-full bg-[#f4f1ec] text-neutral-900 py-16 sm:py-24 lg:py-32 px-4 sm:px-10 md:px-14 lg:px-20 border-t border-neutral-300/60 overflow-hidden">
+    <section id="products" className="relative w-full bg-[#f4f1ec] text-neutral-900 py-16 sm:py-24 lg:py-28 px-4 sm:px-8 md:px-12 lg:px-16 border-t border-neutral-300/60 overflow-hidden">
       
-      <div className="max-w-[1440px] mx-auto flex flex-col gap-14 sm:gap-20">
+      <div className="max-w-[1400px] mx-auto flex flex-col gap-10 sm:gap-14">
 
         {/* ========================================================
-            PART 1: 4 Category Cards Row with Touch-Scroll on Mobile & Reveal
+            HEADER: "● best sellers    sets" EXACTLY like reference screenshot
             ======================================================== */}
         <ScrollReveal direction="up">
-          <div className="flex md:grid md:grid-cols-4 gap-3.5 sm:gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 -mx-4 px-4 md:mx-0 md:px-0">
-            {categories.map((cat, idx) => (
-              <div
-                key={cat.id}
-                onClick={() => setActiveCategory(activeCategory === cat.id ? "all" : cat.id)}
-                className={`group relative flex-shrink-0 w-[170px] sm:w-[220px] md:w-auto aspect-[3/4] sm:aspect-[4/5] rounded-[22px] sm:rounded-[32px] overflow-hidden cursor-pointer shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 snap-center border ${
-                  activeCategory === cat.id
-                    ? "ring-2 ring-[#2d3329] border-[#2d3329]"
-                    : "border-white/80 hover:border-neutral-300"
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            
+            {/* Tabs */}
+            <div className="flex items-center gap-6 sm:gap-8 select-none">
+              
+              {/* "● best sellers" tab */}
+              <button
+                onClick={() => setActiveTab("bestsellers")}
+                className={`flex items-center gap-2.5 text-2xl sm:text-3xl md:text-4xl transition-colors tracking-tight ${
+                  activeTab === "bestsellers"
+                    ? "font-medium text-neutral-900"
+                    : "font-normal text-neutral-400 hover:text-neutral-700"
                 }`}
               >
-                {/* Product Category Photo */}
-                <Image
-                  src={cat.image}
-                  alt={cat.label}
-                  fill
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                />
-
-                {/* Ambient gradient */}
-                <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40 pointer-events-none" />
-
-                {/* Top Header inside card: Label on left, Arrow on right */}
-                <div className="absolute top-3.5 sm:top-5 inset-x-3.5 sm:inset-x-5 flex items-center justify-between text-white drop-shadow">
-                  <span className="text-xs sm:text-sm font-semibold tracking-wide">
-                    {cat.label}
-                  </span>
-                  <span className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                    <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white" />
-                  </span>
-                </div>
-
-                {/* Bottom pill inside card */}
-                <div className="absolute bottom-3.5 sm:bottom-4 inset-x-3.5 sm:inset-x-4 flex items-center justify-between">
-                  <span className="text-[10px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-white/90 text-neutral-800 backdrop-blur-md shadow-sm">
-                    {cat.count}
-                  </span>
-                  {activeCategory === cat.id && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#2d3329] text-white">
-                      Active
-                    </span>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </ScrollReveal>
-
-        {/* ========================================================
-            PART 2: Giant Bestseller Banner (Matching bare. Screenshot)
-            ======================================================== */}
-        <ScrollReveal direction="scale">
-          <div className="relative w-full rounded-[28px] sm:rounded-[38px] lg:rounded-[48px] bg-[#ebe6dd] border border-white/80 overflow-hidden shadow-xl p-5 sm:p-10 lg:p-14">
-            
-            {/* Top Tag & Badges Row */}
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-neutral-700 bg-white/70 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-neutral-300/60 shadow-sm">
-                Best seller
-              </span>
-
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <span className="text-[10px] sm:text-xs font-semibold px-2.5 sm:px-3 py-1 rounded-full bg-white/75 text-neutral-700 backdrop-blur-md border border-white/80">
-                  100% Authentic
-                </span>
-                <span className="text-[10px] sm:text-xs font-semibold px-2.5 sm:px-3 py-1 rounded-full bg-white/75 text-neutral-700 backdrop-blur-md border border-white/80">
-                  FBA Ready
-                </span>
-                <span className="text-[10px] sm:text-xs font-semibold px-2.5 sm:px-3 py-1 rounded-full bg-white/75 text-neutral-700 backdrop-blur-md border border-white/80">
-                  Ungated Brand
-                </span>
-              </div>
-            </div>
-
-            {/* Banner Content Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              
-              {/* Left Column: Brand Name & Details */}
-              <div className="lg:col-span-7 flex flex-col items-start z-10">
-                {/* Giant Stylized Brand Title matching the "bare." typography */}
-                <h2 className="text-[55px] sm:text-[90px] md:text-[120px] lg:text-[140px] font-serif font-black tracking-tighter leading-none text-neutral-900 select-none">
-                  bare.
-                </h2>
-
-                <div className="mt-4 sm:mt-6 max-w-lg">
-                  <span className="text-xs font-bold text-amber-800 uppercase tracking-widest block mb-1">
-                    Distributed by Rehman Global Trading LLC
-                  </span>
-                  <h3 className="text-lg sm:text-2xl font-bold text-neutral-900 leading-tight">
-                    Exfoliating Botanical Body Polish &amp; Scrub
-                  </h3>
-                  <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                    Finely milled organic walnut shell with cold-pressed jojoba and vitamin E. High inventory turnover, 100% brand ungating LOA included, and case-ready for immediate Amazon FBA prep.
-                  </p>
-
-                  {/* Pricing & Margin info */}
-                  <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3 sm:gap-6 p-3.5 sm:p-4 rounded-2xl bg-neutral-900/5 border border-neutral-300/60">
-                    <div>
-                      <span className="text-[9px] sm:text-[10px] font-bold text-neutral-400 uppercase block">Wholesale Price</span>
-                      <span className="text-xl sm:text-2xl font-black text-neutral-900">$8.50 <span className="text-xs font-normal text-neutral-500">/ unit</span></span>
-                    </div>
-                    <div className="h-7 w-px bg-neutral-300/70" />
-                    <div>
-                      <span className="text-[9px] sm:text-[10px] font-bold text-neutral-400 uppercase block">Amazon MSRP</span>
-                      <span className="text-base sm:text-lg font-bold text-neutral-600 line-through">$28.00</span>
-                    </div>
-                    <div className="h-7 w-px bg-neutral-300/70" />
-                    <div>
-                      <span className="text-[9px] sm:text-[10px] font-bold text-emerald-700 uppercase block">Profit Margin</span>
-                      <span className="text-base sm:text-lg font-black text-emerald-600">+69% ROI</span>
-                    </div>
-                  </div>
-
-                  {/* CTAs */}
-                  <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
-                    <button
-                      onClick={() => addToCart(bestSeller, 1)}
-                      className="px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#2d3329] hover:bg-[#1c2219] text-white text-xs sm:text-sm font-bold tracking-wide shadow-md inline-flex items-center gap-2 transition-all duration-200 hover:shadow-lg active:scale-[0.98]"
-                    >
-                      <ShoppingBag className="w-4 h-4" />
-                      <span>Add 1 Case Pack (24 Units)</span>
-                    </button>
-
-                    <button
-                      onClick={() => setSelectedProduct(bestSeller)}
-                      className="px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-neutral-900/10 hover:bg-neutral-900/20 text-neutral-900 text-xs sm:text-sm font-semibold tracking-wide border border-neutral-300/80 transition-all"
-                    >
-                      View ASIN Specs
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: Hero Scrub Open Jar Packshot */}
-              <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                <div
-                  onClick={() => setSelectedProduct(bestSeller)}
-                  className="relative w-full max-w-[420px] aspect-square rounded-3xl overflow-hidden shadow-xl bg-neutral-300/30 border border-neutral-300/40 cursor-pointer group transition-transform duration-500 hover:scale-[1.02]"
-                >
-                  <Image
-                    src="/products/scrub-open.jpg"
-                    alt="bare. Exfoliating body scrub"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
-                  
-                  {/* Floating Quick View hint */}
-                  <div className="absolute bottom-4 inset-x-4 flex items-center justify-between">
-                    <span className="px-3 py-1.5 rounded-full bg-neutral-900/80 backdrop-blur-md text-[11px] font-bold text-white shadow-sm">
-                      Open Jar View • Pure Texture
-                    </span>
-                    <span className="w-8 h-8 rounded-full bg-neutral-900/80 backdrop-blur-md flex items-center justify-center text-white shadow-sm">
-                      <Eye className="w-4 h-4" />
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-        </ScrollReveal>
-
-        {/* ========================================================
-            PART 3: Full Wholesale Catalog Grid with Filtering & Add to Cart
-            ======================================================== */}
-        <div className="flex flex-col gap-8">
-          
-          {/* Header & Filter Controls */}
-          <ScrollReveal direction="up" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-500 block">
-                Direct Brand Allocations
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight">
-                Wholesale Inventory Roster
-              </h3>
-            </div>
-
-            {/* Filter Pills */}
-            <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-full bg-neutral-200/60 border border-neutral-300/60 text-xs font-semibold">
-              {[
-                { id: "all", label: "All Lines" },
-                { id: "skin", label: "Skin" },
-                { id: "body", label: "Body" },
-                { id: "hair", label: "Hair" },
-                { id: "sets", label: "Bundles" },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveCategory(tab.id)}
-                  className={`px-3.5 py-1.5 rounded-full transition-all ${
-                    activeCategory === tab.id
-                      ? "bg-[#2d3329] text-white font-bold shadow-sm"
-                      : "text-neutral-600 hover:text-neutral-900"
+                <span
+                  className={`w-2.5 h-2.5 rounded-full transition-opacity ${
+                    activeTab === "bestsellers" ? "bg-neutral-900 opacity-100" : "bg-transparent opacity-0"
                   }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          </ScrollReveal>
+                />
+                <span>best sellers</span>
+              </button>
 
-          {/* Product Cards Grid — Open, No White Box Background */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
-            {filteredProducts.map((prod, idx) => {
-              const isAdded = recentlyAddedId === prod.id;
-              const margin = Math.round(((prod.msrp - prod.wholesalePrice) / prod.msrp) * 100);
+              {/* "sets" tab */}
+              <button
+                onClick={() => setActiveTab("sets")}
+                className={`flex items-center gap-2.5 text-2xl sm:text-3xl md:text-4xl transition-colors tracking-tight ${
+                  activeTab === "sets"
+                    ? "font-medium text-neutral-900"
+                    : "font-normal text-neutral-400 hover:text-neutral-700"
+                }`}
+              >
+                <span
+                  className={`w-2.5 h-2.5 rounded-full transition-opacity ${
+                    activeTab === "sets" ? "bg-neutral-900 opacity-100" : "bg-transparent opacity-0"
+                  }`}
+                />
+                <span>sets</span>
+              </button>
+
+            </div>
+
+            {/* Subtle B2B notice */}
+            <div className="flex items-center gap-2 text-xs text-neutral-500">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#7a8575]" />
+              <span className="tracking-wide">Direct Authorized Distribution • Fast Amazon AWD / FC Dispatch</span>
+            </div>
+
+          </div>
+        </ScrollReveal>
+
+        {/* ========================================================
+            4-COLUMN STUDIO GALLERY (Delicate vertical lines, no card box)
+            ======================================================== */}
+        <ScrollReveal direction="up" delay={150}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-neutral-300/40 border-y border-neutral-300/40">
+            {currentItems.map((item, idx) => {
+              const isAdded = recentlyAddedId === item.id;
+              const margin = Math.round(((item.msrp - item.wholesalePrice) / item.msrp) * 100);
 
               return (
-                <ScrollReveal
-                  key={prod.id}
-                  direction="up"
-                  delay={(idx % 3) * 100}
-                  className="h-full"
+                <div
+                  key={item.id}
+                  onClick={() => setSelectedProduct(item)}
+                  className="group relative flex flex-col justify-between py-8 sm:py-10 px-4 sm:px-6 lg:px-8 cursor-pointer transition-colors hover:bg-neutral-900/[0.015]"
                 >
-                  <div
-                    onClick={() => setSelectedProduct(prod)}
-                    className="group relative bg-transparent flex flex-col justify-between cursor-pointer h-full transition-transform duration-300 hover:-translate-y-1"
-                  >
-                    {/* Image Container — clean rounded media with no white box */}
-                    <div className="relative w-full aspect-square rounded-2xl sm:rounded-3xl overflow-hidden bg-neutral-200/40">
+                  {/* TOP: Category tag in crisp small uppercase */}
+                  <div className="flex items-center justify-between mb-4 sm:mb-6">
+                    <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] text-neutral-500 uppercase">
+                      {item.tag}
+                    </span>
+                    <span className="text-[9px] font-semibold text-emerald-800 bg-emerald-700/10 px-2 py-0.5 rounded-full">
+                      +{margin}% margin
+                    </span>
+                  </div>
+
+                  {/* CENTER: Studio Bottle Image — controlled, sleek, NOT huge */}
+                  <div className="relative w-full h-[220px] sm:h-[260px] md:h-[280px] lg:h-[300px] flex items-center justify-center my-4">
+                    <div className="relative w-full h-full max-w-[170px] sm:max-w-[190px] flex items-center justify-center">
                       <Image
-                        src={prod.image}
-                        alt={prod.name}
+                        src={item.image}
+                        alt={item.name}
                         fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        sizes="(max-width: 640px) 170px, 190px"
+                        className="object-contain object-center drop-shadow-md transition-transform duration-500 group-hover:scale-105"
+                        priority={idx < 2}
                       />
+                    </div>
+                  </div>
 
-                      {/* Brand Tag Top Left */}
-                      <div className="absolute top-3.5 left-3.5 flex flex-col gap-1 items-start">
-                        <span className="px-2.5 py-1 rounded-full bg-[#2d3329]/90 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-md shadow-sm">
-                          {prod.brand}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[9px] font-bold uppercase tracking-wider shadow-sm">
-                          +{margin}% Margin
-                        </span>
-                      </div>
+                  {/* BOTTOM: Minimal Title & Price + Add Button */}
+                  <div className="mt-4 sm:mt-6 flex flex-col items-center text-center gap-2">
+                    {/* Lowercase elegant title */}
+                    <h4 className="text-[13px] sm:text-[14px] font-normal text-neutral-800 tracking-normal hover:text-neutral-950 transition-colors">
+                      {item.name}
+                    </h4>
 
-                      {/* Quick View Eye Top Right */}
+                    {/* Price row */}
+                    <div className="flex items-center gap-2 text-[12px] sm:text-[13px] text-neutral-500 font-mono">
+                      <span className="font-semibold text-neutral-900">
+                        ${item.wholesalePrice.toFixed(2)}
+                      </span>
+                      <span className="line-through text-neutral-400">
+                        ${item.msrp.toFixed(2)}
+                      </span>
+                    </div>
+
+                    {/* Quick Add action button */}
+                    <div className="mt-2 w-full flex justify-center">
                       <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedProduct(prod);
-                        }}
-                        className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-neutral-900/60 hover:bg-neutral-900 backdrop-blur-md flex items-center justify-center text-white shadow-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
+                        onClick={(e) => handleQuickAdd(item, e)}
+                        className={`px-4 py-1.5 rounded-full text-[11px] font-medium tracking-wide transition-all duration-200 flex items-center gap-1.5 ${
+                          isAdded
+                            ? "bg-emerald-700 text-white shadow-sm"
+                            : "bg-neutral-900/10 hover:bg-neutral-900 hover:text-white text-neutral-800 active:scale-95"
+                        }`}
                       >
-                        <Eye className="w-3.5 h-3.5" />
+                        {isAdded ? (
+                          <>
+                            <Check className="w-3 h-3" />
+                            <span>Added to Cart</span>
+                          </>
+                        ) : (
+                          <>
+                            <ShoppingBag className="w-3 h-3" />
+                            <span>Add Case (MOQ {item.moq})</span>
+                          </>
+                        )}
                       </button>
                     </div>
 
-                    {/* Body Content — Sits directly on page bg */}
-                    <div className="pt-4 pb-2 px-0.5 flex flex-col justify-between flex-1">
-                      <div>
-                        {/* ASIN & Rating */}
-                        <div className="flex items-center justify-between text-xs text-neutral-500 mb-1.5">
-                          <span className="font-mono font-medium">ASIN: {prod.asin}</span>
-                          <div className="flex items-center gap-1 text-amber-500">
-                            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                            <span className="text-neutral-800 font-bold">{prod.rating}</span>
-                          </div>
-                        </div>
-
-                        {/* Product Name */}
-                        <h4 className="text-base font-bold text-neutral-900 group-hover:text-neutral-700 leading-snug line-clamp-2">
-                          {prod.name}
-                        </h4>
-
-                        <p className="text-xs text-neutral-600 mt-2 line-clamp-2 leading-relaxed">
-                          {prod.description}
-                        </p>
-                      </div>
-
-                      {/* Bottom Pricing & Add to Cart Action */}
-                      <div className="mt-5 pt-3.5 border-t border-neutral-300/70 flex items-center justify-between gap-3">
-                        <div>
-                          <span className="text-[10px] text-neutral-500 uppercase font-bold block">Wholesale</span>
-                          <div className="flex items-baseline gap-1.5">
-                            <span className="text-lg font-black text-neutral-900">
-                              ${prod.wholesalePrice.toFixed(2)}
-                            </span>
-                            <span className="text-xs text-neutral-400 line-through">
-                              ${prod.msrp.toFixed(2)}
-                            </span>
-                          </div>
-                          <span className="text-[10px] text-neutral-500 block">
-                            Case pack: {prod.specs.unitsPerCase} units
-                          </span>
-                        </div>
-
-                        {/* Add Button */}
-                        <button
-                          onClick={(e) => handleQuickAdd(prod, e)}
-                          className={`px-4 py-2.5 rounded-full text-xs font-bold tracking-wide shadow-sm flex items-center gap-1.5 transition-all ${
-                            isAdded
-                              ? "bg-emerald-600 text-white"
-                              : "bg-[#2d3329] hover:bg-[#1a1f18] text-white hover:shadow active:scale-95"
-                          }`}
-                        >
-                          {isAdded ? (
-                            <>
-                              <Check className="w-3.5 h-3.5" />
-                              <span>Added</span>
-                            </>
-                          ) : (
-                            <>
-                              <ShoppingBag className="w-3.5 h-3.5" />
-                              <span>Add Case</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-
-                    </div>
                   </div>
-                </ScrollReveal>
+                </div>
               );
             })}
+          </div>
+        </ScrollReveal>
+
+        {/* ========================================================
+            BOTTOM SLIDER / PROGRESS INDICATOR (Matching screenshot)
+            ======================================================== */}
+        <div className="flex flex-col items-center gap-6 pt-2">
+          
+          {/* Subtle slider bar indicator */}
+          <div className="w-32 sm:w-40 h-[3px] bg-neutral-300/60 rounded-full overflow-hidden flex items-center">
+            <div
+              className={`h-full bg-neutral-800 rounded-full transition-all duration-500 ${
+                activeTab === "bestsellers" ? "w-1/2 translate-x-0" : "w-1/2 translate-x-full"
+              }`}
+            />
+          </div>
+
+          {/* Quick wholesale info row */}
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-[11px] text-neutral-500">
+            <span className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-neutral-400" />
+              Direct Brand Invoices
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-neutral-400" />
+              Ungating LOA Included
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-neutral-400" />
+              72hr Dispatch to Amazon FBA
+            </span>
           </div>
 
         </div>
