@@ -134,7 +134,7 @@ export default function BrandShowcaseSection() {
         </div>
 
         {/* ========================================================
-            PART 3: Product Spotlight — "Meet Relief Sun" annotation card style
+            PART 3: Product Spotlight — Clean centered annotation card
             ======================================================== */}
         <ScrollReveal direction="up" delay={100}>
           <div className="relative w-full">
@@ -145,186 +145,146 @@ export default function BrandShowcaseSection() {
               <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-500">Featured Product Spotlight</span>
             </div>
 
-            {/* Main Spotlight Card */}
-            <div className="relative w-full rounded-[32px] bg-gradient-to-br from-[#f5f3ef] via-[#f9f7f4] to-[#eceae5] border border-white/70 shadow-2xl overflow-hidden">
-              
-              {/* Subtle inner glow */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-transparent pointer-events-none" />
+            {/* Main Spotlight Card — full width, tall, centered product */}
+            <div className="relative w-full rounded-[32px] bg-[#f8f7f3] border border-white/80 shadow-xl overflow-hidden px-6 sm:px-10 py-14 sm:py-20">
 
-              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 min-h-[480px] sm:min-h-[560px]">
+              {/* Top heading — centered above card */}
+              <div className="text-center mb-10 sm:mb-14">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#7a8575] mb-2 block">
+                  Authorized Distributor • Amazon FBA Ready
+                </span>
+                <h3 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-neutral-900 leading-tight">
+                  Meet Relief Sun
+                </h3>
+                <p className="text-xl sm:text-2xl font-light italic text-neutral-400 mt-1">Aqua-Fresh</p>
+                <p className="mt-4 text-neutral-500 text-sm max-w-sm mx-auto leading-relaxed">
+                  Lightweight, non-greasy UV protection with rice seed water &amp; panthenol. Available wholesale through Rehman Global Trading LLC.
+                </p>
+              </div>
 
-                {/* ---- LEFT SIDE: Text block ---- */}
-                <div className="lg:col-span-4 flex flex-col justify-center px-8 sm:px-10 lg:px-12 py-10 lg:py-14">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#7a8575] mb-3 block">
-                    Authorized Distributor • Amazon FBA Ready
-                  </span>
-                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-neutral-900 leading-[1.1]">
-                    Meet Relief Sun<br />
-                    <span className="font-light italic text-neutral-500">Aqua-Fresh</span>
-                  </h3>
-                  <p className="mt-4 text-neutral-600 text-xs sm:text-[13px] leading-relaxed max-w-[280px]">
-                    Relief Sun Aqua-Fresh offers lightweight, non-greasy UV protection with rice seed water and panthenol — now available for wholesale through Rehman Global Trading LLC.
-                  </p>
+              {/* Annotation layout — 3 columns: left labels | product | right labels */}
+              <div className="grid grid-cols-1 md:grid-cols-[1fr_280px_1fr] lg:grid-cols-[1fr_320px_1fr] gap-0 items-center max-w-5xl mx-auto">
 
-                  {/* Feature Badges */}
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {["SPF 50+ PA++++", "Rice Seed Water", "Panthenol"].map((tag) => (
-                      <span key={tag} className="px-3 py-1 rounded-full bg-white/80 border border-neutral-200 text-[11px] font-medium text-neutral-700 shadow-sm">
-                        {tag}
-                      </span>
-                    ))}
+                {/* LEFT annotations */}
+                <div className="hidden md:flex flex-col gap-10 items-end pr-6 lg:pr-10">
+                  {/* Label 1 */}
+                  <div className="flex flex-col items-end gap-1.5">
+                    <span className="text-[12px] sm:text-[13px] font-semibold text-neutral-800 text-right leading-snug">
+                      Hydrating &amp; Calming<br />UV Defense
+                    </span>
+                    <div className="flex items-center gap-2 self-end">
+                      <div className="w-12 lg:w-20 h-px bg-neutral-300" />
+                      <div className="w-2 h-2 rounded-full bg-[#7a8575]" />
+                    </div>
                   </div>
-
-                  {/* CTAs */}
-                  <div className="mt-8 flex flex-wrap gap-3">
-                    <a
-                      href="#products"
-                      className="px-5 py-2.5 rounded-full bg-[#7a8575] hover:bg-[#687363] text-white text-xs font-medium tracking-wide transition-all duration-200 shadow-sm hover:shadow active:scale-[0.98]"
-                    >
-                      Add to Wholesale Cart
-                    </a>
-                    <a
-                      href="#contact"
-                      className="px-5 py-2.5 rounded-full border border-neutral-300 text-xs font-medium text-neutral-700 hover:bg-white transition-all duration-200 hover:shadow-sm active:scale-[0.98]"
-                    >
-                      Bulk Inquiry
-                    </a>
+                  {/* Label 2 */}
+                  <div className="flex flex-col items-end gap-1.5">
+                    <span className="text-[12px] sm:text-[13px] font-semibold text-neutral-800 text-right leading-snug">
+                      No Greasiness
+                    </span>
+                    <div className="flex items-center gap-2 self-end">
+                      <div className="w-12 lg:w-20 h-px bg-neutral-300" />
+                      <div className="w-2 h-2 rounded-full bg-[#7a8575]" />
+                    </div>
+                  </div>
+                  {/* Label 3 */}
+                  <div className="flex flex-col items-end gap-1.5">
+                    <span className="text-[12px] sm:text-[13px] font-semibold text-neutral-800 text-right leading-snug">
+                      No White Cast
+                    </span>
+                    <div className="flex items-center gap-2 self-end">
+                      <div className="w-12 lg:w-20 h-px bg-neutral-300" />
+                      <div className="w-2 h-2 rounded-full bg-[#7a8575]" />
+                    </div>
                   </div>
                 </div>
 
-                {/* ---- CENTER: Product Image with radiating annotations ---- */}
-                <div className="lg:col-span-5 relative flex items-center justify-center py-10 lg:py-0">
-                  
-                  {/* Soft radial glow behind product */}
+                {/* CENTER — product image */}
+                <div className="flex justify-center items-center relative py-6 md:py-0">
+                  {/* soft circular glow */}
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-white/60 blur-3xl" />
+                    <div className="w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-white/70 blur-2xl" />
                   </div>
-
-                  {/* Product image */}
-                  <div className="relative z-10 w-[160px] sm:w-[200px] lg:w-[220px] aspect-[9/16] drop-shadow-2xl">
+                  <div className="relative z-10 w-40 sm:w-52 md:w-60 lg:w-72 aspect-[3/5] drop-shadow-2xl">
                     <Image
-                      src="/showcase/relief-sun-ref.png"
-                      alt="Relief Sun Aqua-Fresh UV Protection"
+                      src="/products/studio/item-2.jpg"
+                      alt="Featured wholesale product"
                       fill
-                      sizes="220px"
+                      sizes="(max-width: 768px) 160px, 288px"
                       className="object-contain"
                       priority
                     />
                   </div>
-
-                  {/* ---- ANNOTATION CALLOUT LABELS (positioned around the product) ---- */}
-
-                  {/* Top-left annotation */}
-                  <div className="absolute top-[14%] left-[4%] flex items-center gap-2 group">
-                    <div className="flex flex-col items-end">
-                      <span className="text-[10px] sm:text-[11px] font-semibold text-neutral-800 leading-tight text-right max-w-[110px]">
-                        Hydrating &amp; Calming<br />UV Defense
-                      </span>
-                      <div className="mt-1 flex items-center gap-1 self-end">
-                        <div className="w-8 sm:w-12 h-px bg-neutral-400/60" />
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#7a8575] flex-shrink-0" />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Top-right annotation */}
-                  <div className="absolute top-[14%] right-[4%] flex items-center gap-2 group">
-                    <div className="flex flex-col items-start">
-                      <div className="mb-1 flex items-center gap-1">
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#7a8575] flex-shrink-0" />
-                        <div className="w-8 sm:w-12 h-px bg-neutral-400/60" />
-                      </div>
-                      <span className="text-[10px] sm:text-[11px] font-semibold text-neutral-800 leading-tight max-w-[100px]">
-                        Fast-Absorbing
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Mid-left annotation */}
-                  <div className="absolute top-[42%] left-[2%] flex items-center gap-2">
-                    <div className="flex flex-col items-end">
-                      <span className="text-[10px] sm:text-[11px] font-semibold text-neutral-800 leading-tight text-right max-w-[90px]">
-                        No Greasiness
-                      </span>
-                      <div className="mt-1 flex items-center gap-1 self-end">
-                        <div className="w-10 sm:w-14 h-px bg-neutral-400/60" />
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#7a8575] flex-shrink-0" />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Mid-right annotation */}
-                  <div className="absolute top-[42%] right-[2%] flex items-center gap-2">
-                    <div className="flex flex-col items-start">
-                      <div className="mb-1 flex items-center gap-1">
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#7a8575] flex-shrink-0" />
-                        <div className="w-10 sm:w-14 h-px bg-neutral-400/60" />
-                      </div>
-                      <span className="text-[10px] sm:text-[11px] font-semibold text-neutral-800 leading-tight max-w-[90px]">
-                        Lightweight<br />Texture
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Bottom-left annotation */}
-                  <div className="absolute bottom-[16%] left-[4%] flex items-center gap-2">
-                    <div className="flex flex-col items-end">
-                      <span className="text-[10px] sm:text-[11px] font-semibold text-neutral-800 leading-tight text-right max-w-[90px]">
-                        No White Cast
-                      </span>
-                      <div className="mt-1 flex items-center gap-1 self-end">
-                        <div className="w-8 sm:w-12 h-px bg-neutral-400/60" />
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#7a8575] flex-shrink-0" />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Bottom-right annotation */}
-                  <div className="absolute bottom-[16%] right-[4%] flex items-center gap-2">
-                    <div className="flex flex-col items-start">
-                      <div className="mb-1 flex items-center gap-1">
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#7a8575] flex-shrink-0" />
-                        <div className="w-8 sm:w-12 h-px bg-neutral-400/60" />
-                      </div>
-                      <span className="text-[10px] sm:text-[11px] font-semibold text-neutral-800 leading-tight max-w-[100px]">
-                        Perfect for<br />Daily Use
-                      </span>
-                    </div>
-                  </div>
-
                 </div>
 
-                {/* ---- RIGHT SIDE: Stats / wholesale specs ---- */}
-                <div className="lg:col-span-3 flex flex-col justify-center px-6 sm:px-8 lg:px-10 py-10 lg:py-14 border-t lg:border-t-0 lg:border-l border-white/60">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-5 block">
-                    Wholesale Specs
-                  </span>
-                  <div className="flex flex-col gap-5">
-                    {[
-                      { label: "MOQ", value: "12 Units" },
-                      { label: "Margin", value: "38–52%" },
-                      { label: "Dispatch", value: "72 hrs" },
-                      { label: "FBA Ready", value: "Yes" },
-                      { label: "LOA", value: "Included" },
-                      { label: "ASIN", value: "Available" },
-                    ].map(({ label, value }) => (
-                      <div key={label} className="flex items-baseline justify-between gap-2 border-b border-neutral-200/70 pb-3">
-                        <span className="text-[11px] text-neutral-500 font-medium">{label}</span>
-                        <span className="text-[13px] font-semibold text-neutral-900">{value}</span>
-                      </div>
-                    ))}
+                {/* RIGHT annotations */}
+                <div className="hidden md:flex flex-col gap-10 items-start pl-6 lg:pl-10">
+                  {/* Label 4 */}
+                  <div className="flex flex-col items-start gap-1.5">
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 rounded-full bg-[#7a8575]" />
+                      <div className="w-12 lg:w-20 h-px bg-neutral-300" />
+                    </div>
+                    <span className="text-[12px] sm:text-[13px] font-semibold text-neutral-800 leading-snug">
+                      Fast-Absorbing
+                    </span>
                   </div>
+                  {/* Label 5 */}
+                  <div className="flex flex-col items-start gap-1.5">
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 rounded-full bg-[#7a8575]" />
+                      <div className="w-12 lg:w-20 h-px bg-neutral-300" />
+                    </div>
+                    <span className="text-[12px] sm:text-[13px] font-semibold text-neutral-800 leading-snug">
+                      Lightweight Texture
+                    </span>
+                  </div>
+                  {/* Label 6 */}
+                  <div className="flex flex-col items-start gap-1.5">
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 rounded-full bg-[#7a8575]" />
+                      <div className="w-12 lg:w-20 h-px bg-neutral-300" />
+                    </div>
+                    <span className="text-[12px] sm:text-[13px] font-semibold text-neutral-800 leading-snug">
+                      Perfect for Daily Use
+                    </span>
+                  </div>
+                </div>
 
-                  <a
-                    href="#contact"
-                    className="mt-7 inline-flex items-center gap-1.5 text-xs font-medium text-[#7a8575] hover:text-[#687363] underline underline-offset-4 transition-colors"
-                  >
-                    Request Full Catalog
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
+                {/* Mobile: show all labels stacked below on small screens */}
+                <div className="md:hidden col-span-1 mt-6 flex flex-wrap justify-center gap-3">
+                  {["Hydrating &amp; UV Defense", "Fast-Absorbing", "No Greasiness", "Lightweight Texture", "No White Cast", "Perfect for Daily Use"].map((l) => (
+                    <span key={l} className="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[11px] font-medium text-neutral-700 shadow-sm" dangerouslySetInnerHTML={{ __html: l }} />
+                  ))}
                 </div>
 
               </div>
+
+              {/* Bottom badges + CTA */}
+              <div className="mt-12 sm:mt-16 flex flex-col items-center gap-5">
+                <div className="flex flex-wrap justify-center gap-2">
+                  {["SPF 50+ PA++++", "Rice Seed Water", "Panthenol", "FBA Ready", "LOA Included"].map((tag) => (
+                    <span key={tag} className="px-4 py-1.5 rounded-full bg-white border border-neutral-200/80 text-[11px] font-medium text-neutral-600 shadow-sm">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex flex-wrap justify-center gap-3 mt-2">
+                  <a
+                    href="#products"
+                    className="px-7 py-3 rounded-full bg-[#7a8575] hover:bg-[#687363] text-white text-xs font-medium tracking-wide transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98]"
+                  >
+                    Add to Wholesale Cart
+                  </a>
+                  <a
+                    href="#contact"
+                    className="px-7 py-3 rounded-full border border-neutral-300 bg-white/60 text-xs font-medium text-neutral-700 hover:bg-white transition-all duration-200 hover:shadow-sm active:scale-[0.98]"
+                  >
+                    Bulk Inquiry
+                  </a>
+                </div>
+              </div>
+
             </div>
 
           </div>
