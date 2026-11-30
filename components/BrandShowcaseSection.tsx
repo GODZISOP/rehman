@@ -165,10 +165,7 @@ export default function BrandShowcaseSection() {
             {/* Annotation layout — no box, open background */}
             <div className="relative grid grid-cols-1 md:grid-cols-[1fr_300px_1fr] lg:grid-cols-[1fr_340px_1fr] gap-0 items-center min-h-[500px] sm:min-h-[600px]">
 
-              {/* Soft ambient glow behind product — blends with page bg */}
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div className="w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-white/50 blur-3xl" />
-              </div>
+              {/* No background — open page bg only */}
 
               {/* LEFT annotations */}
               <div className="hidden md:flex flex-col justify-center gap-12 lg:gap-16 items-end pr-8 lg:pr-14 h-full py-10">
