@@ -134,157 +134,128 @@ export default function BrandShowcaseSection() {
         </div>
 
         {/* ========================================================
-            PART 3: Product Spotlight — Clean centered annotation card
+            PART 3: Product Spotlight — Open layout, no box, theme-matched
             ======================================================== */}
         <ScrollReveal direction="up" delay={100}>
           <div className="relative w-full">
 
-            {/* Section Label */}
-            <div className="mb-8 flex items-center gap-3">
+            {/* Section label */}
+            <div className="mb-10 flex items-center gap-3">
               <span className="w-6 h-px bg-neutral-400" />
-              <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-500">Featured Product Spotlight</span>
+              <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-500">Featured Product</span>
             </div>
 
-            {/* Main Spotlight Card — full width, tall, centered product */}
-            <div className="relative w-full rounded-[32px] bg-[#f8f7f3] border border-white/80 shadow-xl overflow-hidden px-6 sm:px-10 py-14 sm:py-20">
+            {/* Top heading — left aligned, editorial */}
+            <div className="mb-14">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7a8575] mb-3 block">
+                Authorized Distributor • Amazon FBA Ready
+              </span>
+              <h3 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-neutral-900 leading-[1.05]">
+                the act:
+              </h3>
+              <p className="text-2xl sm:text-3xl font-light italic text-neutral-400 mt-1 tracking-tight">
+                Skincare — Radiant Skin Everyday
+              </p>
+              <p className="mt-5 text-neutral-500 text-sm sm:text-[15px] max-w-md leading-relaxed">
+                Premium skincare tube — lightweight, non-greasy formula. Net Wt. 30g.
+                Available for wholesale through Rehman Global Trading LLC with FBA prep &amp; LOA included.
+              </p>
+            </div>
 
-              {/* Top heading — centered above card */}
-              <div className="text-center mb-10 sm:mb-14">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#7a8575] mb-2 block">
-                  Authorized Distributor • Amazon FBA Ready
-                </span>
-                <h3 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-neutral-900 leading-tight">
-                  Meet Relief Sun
-                </h3>
-                <p className="text-xl sm:text-2xl font-light italic text-neutral-400 mt-1">Aqua-Fresh</p>
-                <p className="mt-4 text-neutral-500 text-sm max-w-sm mx-auto leading-relaxed">
-                  Lightweight, non-greasy UV protection with rice seed water &amp; panthenol. Available wholesale through Rehman Global Trading LLC.
-                </p>
+            {/* Annotation layout — no box, open background */}
+            <div className="relative grid grid-cols-1 md:grid-cols-[1fr_300px_1fr] lg:grid-cols-[1fr_340px_1fr] gap-0 items-center min-h-[500px] sm:min-h-[600px]">
+
+              {/* Soft ambient glow behind product — blends with page bg */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div className="w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-white/50 blur-3xl" />
               </div>
 
-              {/* Annotation layout — 3 columns: left labels | product | right labels */}
-              <div className="grid grid-cols-1 md:grid-cols-[1fr_280px_1fr] lg:grid-cols-[1fr_320px_1fr] gap-0 items-center max-w-5xl mx-auto">
-
-                {/* LEFT annotations */}
-                <div className="hidden md:flex flex-col gap-10 items-end pr-6 lg:pr-10">
-                  {/* Label 1 */}
-                  <div className="flex flex-col items-end gap-1.5">
-                    <span className="text-[12px] sm:text-[13px] font-semibold text-neutral-800 text-right leading-snug">
-                      Hydrating &amp; Calming<br />UV Defense
+              {/* LEFT annotations */}
+              <div className="hidden md:flex flex-col justify-center gap-12 lg:gap-16 items-end pr-8 lg:pr-14 h-full py-10">
+                {[
+                  { text: "Radiant Skin\nFormula", sub: "Clinically tested, daily use" },
+                  { text: "No Greasiness", sub: "Absorbs instantly" },
+                  { text: "No White Cast", sub: "Even on all skin tones" },
+                ].map(({ text, sub }) => (
+                  <div key={text} className="flex flex-col items-end gap-2">
+                    <span className="text-[13px] sm:text-[14px] font-semibold text-neutral-800 text-right leading-snug whitespace-pre-line">
+                      {text}
                     </span>
-                    <div className="flex items-center gap-2 self-end">
-                      <div className="w-12 lg:w-20 h-px bg-neutral-300" />
-                      <div className="w-2 h-2 rounded-full bg-[#7a8575]" />
+                    <span className="text-[11px] text-neutral-400 text-right">{sub}</span>
+                    <div className="flex items-center gap-2 self-end mt-0.5">
+                      <div className="w-16 lg:w-28 h-px bg-neutral-300/80" />
+                      <div className="w-2 h-2 rounded-full bg-[#7a8575] flex-shrink-0" />
                     </div>
                   </div>
-                  {/* Label 2 */}
-                  <div className="flex flex-col items-end gap-1.5">
-                    <span className="text-[12px] sm:text-[13px] font-semibold text-neutral-800 text-right leading-snug">
-                      No Greasiness
-                    </span>
-                    <div className="flex items-center gap-2 self-end">
-                      <div className="w-12 lg:w-20 h-px bg-neutral-300" />
-                      <div className="w-2 h-2 rounded-full bg-[#7a8575]" />
-                    </div>
-                  </div>
-                  {/* Label 3 */}
-                  <div className="flex flex-col items-end gap-1.5">
-                    <span className="text-[12px] sm:text-[13px] font-semibold text-neutral-800 text-right leading-snug">
-                      No White Cast
-                    </span>
-                    <div className="flex items-center gap-2 self-end">
-                      <div className="w-12 lg:w-20 h-px bg-neutral-300" />
-                      <div className="w-2 h-2 rounded-full bg-[#7a8575]" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* CENTER — product image */}
-                <div className="flex justify-center items-center relative py-6 md:py-0">
-                  {/* soft circular glow */}
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-white/70 blur-2xl" />
-                  </div>
-                  <div className="relative z-10 w-40 sm:w-52 md:w-60 lg:w-72 aspect-[3/5] drop-shadow-2xl">
-                    <Image
-                      src="/products/studio/item-2.jpg"
-                      alt="Featured wholesale product"
-                      fill
-                      sizes="(max-width: 768px) 160px, 288px"
-                      className="object-contain"
-                      priority
-                    />
-                  </div>
-                </div>
-
-                {/* RIGHT annotations */}
-                <div className="hidden md:flex flex-col gap-10 items-start pl-6 lg:pl-10">
-                  {/* Label 4 */}
-                  <div className="flex flex-col items-start gap-1.5">
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 rounded-full bg-[#7a8575]" />
-                      <div className="w-12 lg:w-20 h-px bg-neutral-300" />
-                    </div>
-                    <span className="text-[12px] sm:text-[13px] font-semibold text-neutral-800 leading-snug">
-                      Fast-Absorbing
-                    </span>
-                  </div>
-                  {/* Label 5 */}
-                  <div className="flex flex-col items-start gap-1.5">
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 rounded-full bg-[#7a8575]" />
-                      <div className="w-12 lg:w-20 h-px bg-neutral-300" />
-                    </div>
-                    <span className="text-[12px] sm:text-[13px] font-semibold text-neutral-800 leading-snug">
-                      Lightweight Texture
-                    </span>
-                  </div>
-                  {/* Label 6 */}
-                  <div className="flex flex-col items-start gap-1.5">
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 rounded-full bg-[#7a8575]" />
-                      <div className="w-12 lg:w-20 h-px bg-neutral-300" />
-                    </div>
-                    <span className="text-[12px] sm:text-[13px] font-semibold text-neutral-800 leading-snug">
-                      Perfect for Daily Use
-                    </span>
-                  </div>
-                </div>
-
-                {/* Mobile: show all labels stacked below on small screens */}
-                <div className="md:hidden col-span-1 mt-6 flex flex-wrap justify-center gap-3">
-                  {["Hydrating &amp; UV Defense", "Fast-Absorbing", "No Greasiness", "Lightweight Texture", "No White Cast", "Perfect for Daily Use"].map((l) => (
-                    <span key={l} className="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[11px] font-medium text-neutral-700 shadow-sm" dangerouslySetInnerHTML={{ __html: l }} />
-                  ))}
-                </div>
-
+                ))}
               </div>
 
-              {/* Bottom badges + CTA */}
-              <div className="mt-12 sm:mt-16 flex flex-col items-center gap-5">
-                <div className="flex flex-wrap justify-center gap-2">
-                  {["SPF 50+ PA++++", "Rice Seed Water", "Panthenol", "FBA Ready", "LOA Included"].map((tag) => (
-                    <span key={tag} className="px-4 py-1.5 rounded-full bg-white border border-neutral-200/80 text-[11px] font-medium text-neutral-600 shadow-sm">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap justify-center gap-3 mt-2">
-                  <a
-                    href="#products"
-                    className="px-7 py-3 rounded-full bg-[#7a8575] hover:bg-[#687363] text-white text-xs font-medium tracking-wide transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98]"
-                  >
-                    Add to Wholesale Cart
-                  </a>
-                  <a
-                    href="#contact"
-                    className="px-7 py-3 rounded-full border border-neutral-300 bg-white/60 text-xs font-medium text-neutral-700 hover:bg-white transition-all duration-200 hover:shadow-sm active:scale-[0.98]"
-                  >
-                    Bulk Inquiry
-                  </a>
+              {/* CENTER — product image, no box, floats freely */}
+              <div className="relative z-10 flex justify-center items-center py-8 md:py-0">
+                <div className="w-44 sm:w-56 md:w-64 lg:w-80 aspect-[2/3] relative drop-shadow-[0_32px_48px_rgba(0,0,0,0.12)]">
+                  <Image
+                    src="/showcase/the-act-tube.png"
+                    alt="the act: Skincare — Radiant Skin Everyday"
+                    fill
+                    sizes="(max-width: 768px) 176px, 320px"
+                    className="object-contain"
+                    priority
+                  />
                 </div>
               </div>
 
+              {/* RIGHT annotations */}
+              <div className="hidden md:flex flex-col justify-center gap-12 lg:gap-16 items-start pl-8 lg:pl-14 h-full py-10">
+                {[
+                  { text: "Fast-Absorbing", sub: "Lightweight texture" },
+                  { text: "SPF Protection", sub: "Daily UV defense" },
+                  { text: "Perfect for\nDaily Use", sub: "30g travel-ready size" },
+                ].map(({ text, sub }) => (
+                  <div key={text} className="flex flex-col items-start gap-2">
+                    <div className="flex items-center gap-2 mt-0.5">
+                      <div className="w-2 h-2 rounded-full bg-[#7a8575] flex-shrink-0" />
+                      <div className="w-16 lg:w-28 h-px bg-neutral-300/80" />
+                    </div>
+                    <span className="text-[13px] sm:text-[14px] font-semibold text-neutral-800 leading-snug whitespace-pre-line">
+                      {text}
+                    </span>
+                    <span className="text-[11px] text-neutral-400">{sub}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Mobile labels — pill tags below image */}
+              <div className="md:hidden mt-6 flex flex-wrap justify-center gap-2">
+                {["Radiant Formula", "Fast-Absorbing", "No Greasiness", "No White Cast", "SPF Protection", "Daily Use"].map((l) => (
+                  <span key={l} className="px-3 py-1.5 rounded-full bg-white/70 border border-neutral-200 text-[11px] font-medium text-neutral-700">
+                    {l}
+                  </span>
+                ))}
+              </div>
+
+            </div>
+
+            {/* Bottom CTA row — no box, just inline */}
+            <div className="mt-12 sm:mt-16 flex flex-wrap items-center gap-4">
+              <a
+                href="#products"
+                className="px-7 py-3 rounded-full bg-[#7a8575] hover:bg-[#687363] text-white text-sm font-medium tracking-wide transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98]"
+              >
+                Add to Wholesale Cart
+              </a>
+              <a
+                href="#contact"
+                className="px-7 py-3 rounded-full border border-neutral-400/60 text-sm font-medium text-neutral-700 hover:bg-neutral-100 transition-all duration-200 active:scale-[0.98]"
+              >
+                Bulk Inquiry
+              </a>
+              <div className="ml-auto hidden sm:flex flex-wrap gap-2">
+                {["FBA Ready", "LOA Included", "Net Wt. 30g"].map((tag) => (
+                  <span key={tag} className="px-3 py-1.5 rounded-full border border-neutral-300 text-[11px] font-medium text-neutral-500">
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
 
           </div>
