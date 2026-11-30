@@ -238,3 +238,94 @@ body {
 .animate-ambient-orb {
   animation: ambientPulse 8s ease-in-out infinite;
 }
+
+
+/* ============================================
+   8. Product Annotation Stagger Animations
+   ============================================ */
+
+/* Dot pops in */
+@keyframes dotPop {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.4); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Line draws left-to-right (for right-side lines: dot → text) */
+@keyframes drawLineRight {
+  0%   { width: 0; opacity: 0; }
+  100% { width: 100%; opacity: 1; }
+}
+
+/* Line draws right-to-left (for left-side lines: text ← dot) */
+@keyframes drawLineLeft {
+  0%   { width: 0; opacity: 0; }
+  100% { width: 100%; opacity: 1; }
+}
+
+/* Text fades in and slides slightly */
+@keyframes fadeInUp {
+  0%   { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Dot animation classes */
+.annot-dot {
+  transform: scale(0);
+  opacity: 0;
+  animation: dotPop 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+/* Line animation classes */
+.annot-line-r {
+  width: 0;
+  opacity: 0;
+  animation: drawLineRight 0.5s ease forwards;
+}
+.annot-line-l {
+  width: 0;
+  opacity: 0;
+  animation: drawLineLeft 0.5s ease forwards;
+}
+
+/* Text animation class */
+.annot-text {
+  opacity: 0;
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+/* Stagger delays — group 1 (first label) */
+.annot-g1 .annot-dot  { animation-delay: 0.3s; }
+.annot-g1 .annot-line-r,
+.annot-g1 .annot-line-l { animation-delay: 0.65s; }
+.annot-g1 .annot-text  { animation-delay: 1.05s; }
+
+/* group 2 */
+.annot-g2 .annot-dot  { animation-delay: 1.3s; }
+.annot-g2 .annot-line-r,
+.annot-g2 .annot-line-l { animation-delay: 1.65s; }
+.annot-g2 .annot-text  { animation-delay: 2.05s; }
+
+/* group 3 */
+.annot-g3 .annot-dot  { animation-delay: 2.3s; }
+.annot-g3 .annot-line-r,
+.annot-g3 .annot-line-l { animation-delay: 2.65s; }
+.annot-g3 .annot-text  { animation-delay: 3.05s; }
+
+/* group 4 */
+.annot-g4 .annot-dot  { animation-delay: 0.6s; }
+.annot-g4 .annot-line-r,
+.annot-g4 .annot-line-l { animation-delay: 0.95s; }
+.annot-g4 .annot-text  { animation-delay: 1.35s; }
+
+/* group 5 */
+.annot-g5 .annot-dot  { animation-delay: 1.6s; }
+.annot-g5 .annot-line-r,
+.annot-g5 .annot-line-l { animation-delay: 1.95s; }
+.annot-g5 .annot-text  { animation-delay: 2.35s; }
+
+/* group 6 */
+.annot-g6 .annot-dot  { animation-delay: 2.6s; }
+.annot-g6 .annot-line-r,
+.annot-g6 .annot-line-l { animation-delay: 2.95s; }
+.annot-g6 .annot-text  { animation-delay: 3.35s; }

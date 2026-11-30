@@ -134,7 +134,7 @@ export default function BrandShowcaseSection() {
         </div>
 
         {/* ========================================================
-            PART 3: Product Spotlight — Open layout, no box, theme-matched
+            PART 3: Product Spotlight — Open layout, stagger animations
             ======================================================== */}
         <ScrollReveal direction="up" delay={100}>
           <div className="relative w-full">
@@ -146,7 +146,7 @@ export default function BrandShowcaseSection() {
             </div>
 
             {/* Top heading — left aligned, editorial */}
-            <div className="mb-14">
+            <div className="mb-10">
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7a8575] mb-3 block">
                 Authorized Distributor • Amazon FBA Ready
               </span>
@@ -162,69 +162,121 @@ export default function BrandShowcaseSection() {
               </p>
             </div>
 
-            {/* Annotation layout — no box, open background */}
-            <div className="relative grid grid-cols-1 md:grid-cols-[1fr_300px_1fr] lg:grid-cols-[1fr_340px_1fr] gap-0 items-center min-h-[500px] sm:min-h-[600px]">
+            {/* Annotation layout — 3-col: left | big product | right */}
+            <div className="relative grid grid-cols-1 md:grid-cols-[1fr_380px_1fr] lg:grid-cols-[1fr_460px_1fr] gap-0 items-center min-h-[600px] sm:min-h-[720px]">
 
-              {/* No background — open page bg only */}
+              {/* LEFT annotations — groups 1,2,3 — dot then line then text */}
+              <div className="hidden md:flex flex-col justify-center gap-14 lg:gap-20 items-end pr-6 lg:pr-10 h-full py-10">
 
-              {/* LEFT annotations */}
-              <div className="hidden md:flex flex-col justify-center gap-12 lg:gap-16 items-end pr-8 lg:pr-14 h-full py-10">
-                {[
-                  { text: "Radiant Skin\nFormula", sub: "Clinically tested, daily use" },
-                  { text: "No Greasiness", sub: "Absorbs instantly" },
-                  { text: "No White Cast", sub: "Even on all skin tones" },
-                ].map(({ text, sub }) => (
-                  <div key={text} className="flex flex-col items-end gap-2">
-                    <span className="text-[13px] sm:text-[14px] font-semibold text-neutral-800 text-right leading-snug whitespace-pre-line">
-                      {text}
-                    </span>
-                    <span className="text-[11px] text-neutral-400 text-right">{sub}</span>
-                    <div className="flex items-center gap-2 self-end mt-0.5">
-                      <div className="w-16 lg:w-28 h-px bg-neutral-300/80" />
-                      <div className="w-2 h-2 rounded-full bg-[#7a8575] flex-shrink-0" />
-                    </div>
+                {/* Group 1 */}
+                <div className="annot-g1 flex flex-col items-end gap-1.5">
+                  <span className="annot-text text-[13px] sm:text-[15px] font-semibold text-neutral-800 text-right leading-snug">
+                    Radiant Skin Formula
+                  </span>
+                  <span className="annot-text text-[11px] text-neutral-400 text-right" style={{animationDelay:"1.15s"}}>
+                    Clinically tested, daily use
+                  </span>
+                  <div className="flex items-center gap-1.5 self-end mt-1">
+                    <div className="annot-line-l h-px bg-neutral-300/90 w-16 lg:w-24 overflow-hidden" />
+                    <div className="annot-dot w-2.5 h-2.5 rounded-full bg-[#7a8575] flex-shrink-0" />
                   </div>
-                ))}
+                </div>
+
+                {/* Group 2 */}
+                <div className="annot-g2 flex flex-col items-end gap-1.5">
+                  <span className="annot-text text-[13px] sm:text-[15px] font-semibold text-neutral-800 text-right leading-snug">
+                    No Greasiness
+                  </span>
+                  <span className="annot-text text-[11px] text-neutral-400 text-right" style={{animationDelay:"2.15s"}}>
+                    Absorbs instantly
+                  </span>
+                  <div className="flex items-center gap-1.5 self-end mt-1">
+                    <div className="annot-line-l h-px bg-neutral-300/90 w-16 lg:w-24 overflow-hidden" />
+                    <div className="annot-dot w-2.5 h-2.5 rounded-full bg-[#7a8575] flex-shrink-0" />
+                  </div>
+                </div>
+
+                {/* Group 3 */}
+                <div className="annot-g3 flex flex-col items-end gap-1.5">
+                  <span className="annot-text text-[13px] sm:text-[15px] font-semibold text-neutral-800 text-right leading-snug">
+                    No White Cast
+                  </span>
+                  <span className="annot-text text-[11px] text-neutral-400 text-right" style={{animationDelay:"3.15s"}}>
+                    Even on all skin tones
+                  </span>
+                  <div className="flex items-center gap-1.5 self-end mt-1">
+                    <div className="annot-line-l h-px bg-neutral-300/90 w-16 lg:w-24 overflow-hidden" />
+                    <div className="annot-dot w-2.5 h-2.5 rounded-full bg-[#7a8575] flex-shrink-0" />
+                  </div>
+                </div>
+
               </div>
 
-              {/* CENTER — product image, no box, floats freely */}
-              <div className="relative z-10 flex justify-center items-center py-8 md:py-0">
-                <div className="w-44 sm:w-56 md:w-64 lg:w-80 aspect-[2/3] relative drop-shadow-[0_32px_48px_rgba(0,0,0,0.12)]">
+              {/* CENTER — BIGGER product image, transparent PNG, no box */}
+              <div className="relative z-10 flex justify-center items-center py-6 md:py-0">
+                <div className="w-56 sm:w-72 md:w-[340px] lg:w-[420px] xl:w-[460px] aspect-[2/3] relative drop-shadow-[0_40px_60px_rgba(0,0,0,0.13)]">
                   <Image
                     src="/showcase/the-act-tube.png"
                     alt="the act: Skincare — Radiant Skin Everyday"
                     fill
-                    sizes="(max-width: 768px) 176px, 320px"
+                    sizes="(max-width: 768px) 224px, 460px"
                     className="object-contain"
                     priority
                   />
                 </div>
               </div>
 
-              {/* RIGHT annotations */}
-              <div className="hidden md:flex flex-col justify-center gap-12 lg:gap-16 items-start pl-8 lg:pl-14 h-full py-10">
-                {[
-                  { text: "Fast-Absorbing", sub: "Lightweight texture" },
-                  { text: "SPF Protection", sub: "Daily UV defense" },
-                  { text: "Perfect for\nDaily Use", sub: "30g travel-ready size" },
-                ].map(({ text, sub }) => (
-                  <div key={text} className="flex flex-col items-start gap-2">
-                    <div className="flex items-center gap-2 mt-0.5">
-                      <div className="w-2 h-2 rounded-full bg-[#7a8575] flex-shrink-0" />
-                      <div className="w-16 lg:w-28 h-px bg-neutral-300/80" />
-                    </div>
-                    <span className="text-[13px] sm:text-[14px] font-semibold text-neutral-800 leading-snug whitespace-pre-line">
-                      {text}
-                    </span>
-                    <span className="text-[11px] text-neutral-400">{sub}</span>
+              {/* RIGHT annotations — groups 4,5,6 */}
+              <div className="hidden md:flex flex-col justify-center gap-14 lg:gap-20 items-start pl-6 lg:pl-10 h-full py-10">
+
+                {/* Group 4 */}
+                <div className="annot-g4 flex flex-col items-start gap-1.5">
+                  <div className="flex items-center gap-1.5 mt-1">
+                    <div className="annot-dot w-2.5 h-2.5 rounded-full bg-[#7a8575] flex-shrink-0" />
+                    <div className="annot-line-r h-px bg-neutral-300/90 w-16 lg:w-24 overflow-hidden" />
                   </div>
-                ))}
+                  <span className="annot-text text-[13px] sm:text-[15px] font-semibold text-neutral-800 leading-snug">
+                    Fast-Absorbing
+                  </span>
+                  <span className="annot-text text-[11px] text-neutral-400" style={{animationDelay:"1.45s"}}>
+                    Lightweight texture
+                  </span>
+                </div>
+
+                {/* Group 5 */}
+                <div className="annot-g5 flex flex-col items-start gap-1.5">
+                  <div className="flex items-center gap-1.5 mt-1">
+                    <div className="annot-dot w-2.5 h-2.5 rounded-full bg-[#7a8575] flex-shrink-0" />
+                    <div className="annot-line-r h-px bg-neutral-300/90 w-16 lg:w-24 overflow-hidden" />
+                  </div>
+                  <span className="annot-text text-[13px] sm:text-[15px] font-semibold text-neutral-800 leading-snug">
+                    SPF Protection
+                  </span>
+                  <span className="annot-text text-[11px] text-neutral-400" style={{animationDelay:"2.45s"}}>
+                    Daily UV defense
+                  </span>
+                </div>
+
+                {/* Group 6 */}
+                <div className="annot-g6 flex flex-col items-start gap-1.5">
+                  <div className="flex items-center gap-1.5 mt-1">
+                    <div className="annot-dot w-2.5 h-2.5 rounded-full bg-[#7a8575] flex-shrink-0" />
+                    <div className="annot-line-r h-px bg-neutral-300/90 w-16 lg:w-24 overflow-hidden" />
+                  </div>
+                  <span className="annot-text text-[13px] sm:text-[15px] font-semibold text-neutral-800 leading-snug">
+                    Perfect for Daily Use
+                  </span>
+                  <span className="annot-text text-[11px] text-neutral-400" style={{animationDelay:"3.45s"}}>
+                    30g travel-ready size
+  </span>
+                </div>
+
               </div>
 
-              {/* Mobile labels — pill tags below image */}
+              {/* Mobile — pill badges */}
               <div className="md:hidden mt-6 flex flex-wrap justify-center gap-2">
                 {["Radiant Formula", "Fast-Absorbing", "No Greasiness", "No White Cast", "SPF Protection", "Daily Use"].map((l) => (
-                  <span key={l} className="px-3 py-1.5 rounded-full bg-white/70 border border-neutral-200 text-[11px] font-medium text-neutral-700">
+                  <span key={l} className="px-3 py-1.5 rounded-full border border-neutral-300 text-[11px] font-medium text-neutral-600">
                     {l}
                   </span>
                 ))}
@@ -232,8 +284,8 @@ export default function BrandShowcaseSection() {
 
             </div>
 
-            {/* Bottom CTA row — no box, just inline */}
-            <div className="mt-12 sm:mt-16 flex flex-wrap items-center gap-4">
+            {/* Bottom CTA */}
+            <div className="mt-10 sm:mt-14 flex flex-wrap items-center gap-4">
               <a
                 href="#products"
                 className="px-7 py-3 rounded-full bg-[#7a8575] hover:bg-[#687363] text-white text-sm font-medium tracking-wide transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98]"
