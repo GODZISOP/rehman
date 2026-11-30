@@ -232,30 +232,30 @@ export default function ProductShowcaseSection() {
   };
 
   return (
-    <section id="products" className="relative w-full bg-[#f4f1ec] text-neutral-900 py-16 sm:py-24 lg:py-28 px-4 sm:px-8 md:px-12 lg:px-16 border-t border-neutral-300/60 overflow-hidden">
+    <section id="products" className="relative w-full bg-[#f4f1ec] text-neutral-900 py-12 sm:py-24 lg:py-28 px-3.5 sm:px-8 md:px-12 lg:px-16 border-t border-neutral-300/60 overflow-hidden">
       
-      <div className="max-w-[1400px] mx-auto flex flex-col gap-10 sm:gap-14">
+      <div className="max-w-[1400px] mx-auto flex flex-col gap-8 sm:gap-14">
 
         {/* ========================================================
             HEADER: "● best sellers    sets" EXACTLY like reference screenshot
             ======================================================== */}
         <ScrollReveal direction="up">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
             
             {/* Tabs */}
-            <div className="flex items-center gap-6 sm:gap-8 select-none">
+            <div className="flex items-center gap-5 sm:gap-8 select-none">
               
               {/* "● best sellers" tab */}
               <button
                 onClick={() => setActiveTab("bestsellers")}
-                className={`flex items-center gap-2.5 text-2xl sm:text-3xl md:text-4xl transition-colors tracking-tight ${
+                className={`flex items-center gap-2 sm:gap-2.5 text-xl xs:text-2xl sm:text-3xl md:text-4xl transition-colors tracking-tight ${
                   activeTab === "bestsellers"
                     ? "font-medium text-neutral-900"
                     : "font-normal text-neutral-400 hover:text-neutral-700"
                 }`}
               >
                 <span
-                  className={`w-2.5 h-2.5 rounded-full transition-opacity ${
+                  className={`w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full transition-opacity ${
                     activeTab === "bestsellers" ? "bg-neutral-900 opacity-100" : "bg-transparent opacity-0"
                   }`}
                 />
@@ -265,14 +265,14 @@ export default function ProductShowcaseSection() {
               {/* "sets" tab */}
               <button
                 onClick={() => setActiveTab("sets")}
-                className={`flex items-center gap-2.5 text-2xl sm:text-3xl md:text-4xl transition-colors tracking-tight ${
+                className={`flex items-center gap-2 sm:gap-2.5 text-xl xs:text-2xl sm:text-3xl md:text-4xl transition-colors tracking-tight ${
                   activeTab === "sets"
                     ? "font-medium text-neutral-900"
                     : "font-normal text-neutral-400 hover:text-neutral-700"
                 }`}
               >
                 <span
-                  className={`w-2.5 h-2.5 rounded-full transition-opacity ${
+                  className={`w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full transition-opacity ${
                     activeTab === "sets" ? "bg-neutral-900 opacity-100" : "bg-transparent opacity-0"
                   }`}
                 />
@@ -282,8 +282,8 @@ export default function ProductShowcaseSection() {
             </div>
 
             {/* Subtle B2B notice */}
-            <div className="flex items-center gap-2 text-xs text-neutral-500">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#7a8575]" />
+            <div className="flex items-center gap-2 text-[11px] sm:text-xs text-neutral-500">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#7a8575] flex-shrink-0" />
               <span className="tracking-wide">Direct Authorized Distribution • Fast Amazon AWD / FC Dispatch</span>
             </div>
 
@@ -291,10 +291,10 @@ export default function ProductShowcaseSection() {
         </ScrollReveal>
 
         {/* ========================================================
-            4-COLUMN STUDIO GALLERY (Delicate vertical lines, no card box)
+            4-COLUMN STUDIO GALLERY (Responsive 2-col on mobile, 4-col on desktop)
             ======================================================== */}
         <ScrollReveal direction="up" delay={150}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-neutral-300/40 border-y border-neutral-300/40">
+          <div className="grid grid-cols-2 lg:grid-cols-4 border-y border-neutral-300/40 divide-x divide-y lg:divide-y-0 divide-neutral-300/40">
             {currentItems.map((item, idx) => {
               const isAdded = recentlyAddedId === item.id;
               const margin = Math.round(((item.msrp - item.wholesalePrice) / item.msrp) * 100);
@@ -303,26 +303,26 @@ export default function ProductShowcaseSection() {
                 <div
                   key={item.id}
                   onClick={() => setSelectedProduct(item)}
-                  className="group relative flex flex-col justify-between py-8 sm:py-10 px-4 sm:px-6 lg:px-8 cursor-pointer transition-colors hover:bg-neutral-900/[0.015]"
+                  className="group relative flex flex-col justify-between py-6 sm:py-10 px-2.5 xs:px-4 sm:px-6 lg:px-8 cursor-pointer transition-colors hover:bg-neutral-900/[0.015]"
                 >
                   {/* TOP: Category tag in crisp small uppercase */}
-                  <div className="flex items-center justify-between mb-4 sm:mb-6">
-                    <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.18em] text-neutral-500 uppercase">
+                  <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-1 mb-2 sm:mb-6">
+                    <span className="text-[9px] xs:text-[10px] sm:text-[11px] font-bold tracking-[0.14em] sm:tracking-[0.18em] text-neutral-500 uppercase truncate">
                       {item.tag}
                     </span>
-                    <span className="text-[9px] font-semibold text-emerald-800 bg-emerald-700/10 px-2 py-0.5 rounded-full">
-                      +{margin}% margin
+                    <span className="text-[8.5px] xs:text-[9px] font-semibold text-emerald-800 bg-emerald-700/10 px-1.5 py-0.5 rounded-full self-start xs:self-auto flex-shrink-0">
+                      +{margin}%
                     </span>
                   </div>
 
                   {/* CENTER: Studio Bottle Image — controlled, sleek, NOT huge */}
-                  <div className="relative w-full h-[220px] sm:h-[260px] md:h-[280px] lg:h-[300px] flex items-center justify-center my-4">
-                    <div className="relative w-full h-full max-w-[170px] sm:max-w-[190px] flex items-center justify-center">
+                  <div className="relative w-full h-[160px] xs:h-[190px] sm:h-[240px] md:h-[280px] lg:h-[300px] flex items-center justify-center my-2 sm:my-4">
+                    <div className="relative w-full h-full max-w-[130px] xs:max-w-[150px] sm:max-w-[190px] flex items-center justify-center">
                       <Image
                         src={item.image}
                         alt={item.name}
                         fill
-                        sizes="(max-width: 640px) 170px, 190px"
+                        sizes="(max-width: 640px) 150px, 190px"
                         className="object-contain object-center drop-shadow-md transition-transform duration-500 group-hover:scale-105"
                         priority={idx < 2}
                       />
@@ -330,27 +330,27 @@ export default function ProductShowcaseSection() {
                   </div>
 
                   {/* BOTTOM: Minimal Title & Price + Add Button */}
-                  <div className="mt-4 sm:mt-6 flex flex-col items-center text-center gap-2">
+                  <div className="mt-2 sm:mt-6 flex flex-col items-center text-center gap-1.5 sm:gap-2">
                     {/* Lowercase elegant title */}
-                    <h4 className="text-[13px] sm:text-[14px] font-normal text-neutral-800 tracking-normal hover:text-neutral-950 transition-colors">
+                    <h4 className="text-[11.5px] xs:text-[13px] sm:text-[14px] font-normal text-neutral-800 tracking-normal hover:text-neutral-950 transition-colors line-clamp-1 sm:line-clamp-none">
                       {item.name}
                     </h4>
 
                     {/* Price row */}
-                    <div className="flex items-center gap-2 text-[12px] sm:text-[13px] text-neutral-500 font-mono">
+                    <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] xs:text-[12px] sm:text-[13px] text-neutral-500 font-mono">
                       <span className="font-semibold text-neutral-900">
                         ${item.wholesalePrice.toFixed(2)}
                       </span>
-                      <span className="line-through text-neutral-400">
+                      <span className="line-through text-neutral-400 text-[10px] sm:text-xs">
                         ${item.msrp.toFixed(2)}
                       </span>
                     </div>
 
                     {/* Quick Add action button */}
-                    <div className="mt-2 w-full flex justify-center">
+                    <div className="mt-1.5 sm:mt-2 w-full flex justify-center">
                       <button
                         onClick={(e) => handleQuickAdd(item, e)}
-                        className={`px-4 py-1.5 rounded-full text-[11px] font-medium tracking-wide transition-all duration-200 flex items-center gap-1.5 ${
+                        className={`w-full xs:w-auto px-3 sm:px-4 py-1.5 rounded-full text-[10px] sm:text-[11px] font-medium tracking-wide transition-all duration-200 flex items-center justify-center gap-1 sm:gap-1.5 ${
                           isAdded
                             ? "bg-emerald-700 text-white shadow-sm"
                             : "bg-neutral-900/10 hover:bg-neutral-900 hover:text-white text-neutral-800 active:scale-95"
@@ -358,13 +358,13 @@ export default function ProductShowcaseSection() {
                       >
                         {isAdded ? (
                           <>
-                            <Check className="w-3 h-3" />
-                            <span>Added to Cart</span>
+                            <Check className="w-3 h-3 flex-shrink-0" />
+                            <span>Added</span>
                           </>
                         ) : (
                           <>
-                            <ShoppingBag className="w-3 h-3" />
-                            <span>Add Case (MOQ {item.moq})</span>
+                            <ShoppingBag className="w-3 h-3 flex-shrink-0" />
+                            <span>Add Case</span>
                           </>
                         )}
                       </button>

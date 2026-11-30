@@ -22,21 +22,21 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative w-full bg-[#eeeae3] text-neutral-900 py-16 sm:py-24 lg:py-32 px-6 sm:px-10 md:px-14 lg:px-20 border-t border-neutral-300/60 overflow-hidden">
+    <section id="contact" className="relative w-full bg-[#eeeae3] text-neutral-900 py-12 sm:py-24 lg:py-32 px-4 sm:px-10 md:px-14 lg:px-20 border-t border-neutral-300/60 overflow-hidden">
       <div className="max-w-[1440px] mx-auto">
         
         {/* Section Heading */}
-        <ScrollReveal direction="up" className="flex flex-col items-center text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-neutral-300/70 text-[11px] font-bold text-neutral-700 uppercase tracking-wider mb-4 shadow-sm">
+        <ScrollReveal direction="up" className="flex flex-col items-center text-center max-w-2xl mx-auto mb-10 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/80 border border-neutral-300/70 text-[10px] sm:text-[11px] font-bold text-neutral-700 uppercase tracking-wider mb-3 sm:mb-4 shadow-sm">
             <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
             <span>Direct B2B Onboarding</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-neutral-900 tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-neutral-900 tracking-tight leading-tight">
             Partner With Rehman Global Trading LLC
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base text-neutral-600 leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-xs sm:text-base text-neutral-600 leading-relaxed">
             Apply for direct brand allocations, official invoices for Amazon ungating, and dedicated wholesale pricing tailored to your marketplace volume.
           </p>
         </ScrollReveal>

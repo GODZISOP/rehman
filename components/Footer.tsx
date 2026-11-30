@@ -6,7 +6,7 @@ import { Mail, Phone, MapPin, ArrowUpRight, ShieldCheck, CheckCircle2 } from "lu
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#181d15] text-white pt-16 sm:pt-20 pb-12 px-6 sm:px-10 md:px-14 lg:px-20 border-t border-neutral-800">
+    <footer className="w-full bg-[#181d15] text-white pt-12 sm:pt-20 pb-12 px-4 sm:px-10 md:px-14 lg:px-20 border-t border-neutral-800">
       <div className="max-w-[1440px] mx-auto flex flex-col gap-12 sm:gap-16">
         
         {/* Top Footer Grid */}
