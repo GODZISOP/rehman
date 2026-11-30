@@ -134,97 +134,201 @@ export default function BrandShowcaseSection() {
         </div>
 
         {/* ========================================================
-            PART 3: Bottom Block with Giant "new" Watermark Typography
+            PART 3: Product Spotlight — "Meet Relief Sun" annotation card style
             ======================================================== */}
-        <div className="relative pt-6 sm:pt-10">
-          
-          {/* Giant Artistic Watermark Serif Typography " n e w " */}
-          <div className="absolute -top-12 sm:-top-20 lg:-top-28 left-0 w-full flex justify-between select-none pointer-events-none opacity-30 sm:opacity-40 z-0">
-            <span className="font-serif italic text-[110px] sm:text-[180px] md:text-[230px] lg:text-[290px] text-[#9ba896] leading-none">
-              n
-            </span>
-            <span className="font-serif italic text-[110px] sm:text-[180px] md:text-[230px] lg:text-[290px] text-[#9ba896] leading-none">
-              e
-            </span>
-            <span className="font-serif italic text-[110px] sm:text-[180px] md:text-[230px] lg:text-[290px] text-[#9ba896] leading-none">
-              w
-            </span>
-          </div>
+        <ScrollReveal direction="up" delay={100}>
+          <div className="relative w-full">
 
-          <div className="relative z-10 flex flex-col gap-10 sm:gap-14">
-            
-            {/* Top Sub-Row: Heading on Left, Trio Pastel Bottles on Right */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              
-              <ScrollReveal direction="left" className="lg:col-span-5 flex flex-col">
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-tight text-neutral-900 leading-snug">
-                  All-in-One <br />
-                  Skincare Complex
-                </h3>
-                <p className="mt-4 text-neutral-600 text-xs sm:text-sm leading-relaxed max-w-md">
-                  Multifunctional line distributed by Rehman Global Trading LLC, designed to simplify replenishment without compromising margins.
-                </p>
-              </ScrollReveal>
-
-              <ScrollReveal direction="right" delay={100} className="lg:col-span-7 flex justify-end">
-                <div className="relative w-full max-w-[560px] aspect-[16/9] rounded-3xl overflow-hidden shadow-2xl bg-neutral-200/60 border border-white/50 group transition-transform duration-500 hover:-translate-y-1">
-                  <Image
-                    src="/showcase/collection.jpg"
-                    alt="Sage Tri-Balancing Pastel Set"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 55vw"
-                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md text-[11px] font-semibold text-neutral-800 shadow-sm">
-                    Ceramide Trio Collection
-                  </div>
-                </div>
-              </ScrollReveal>
-
+            {/* Section Label */}
+            <div className="mb-8 flex items-center gap-3">
+              <span className="w-6 h-px bg-neutral-400" />
+              <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-500">Featured Product Spotlight</span>
             </div>
 
-            {/* Bottom Sub-Row: Quad Amber Bottles on Left, Paragraph + CTA on Right */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Main Spotlight Card */}
+            <div className="relative w-full rounded-[32px] bg-gradient-to-br from-[#f5f3ef] via-[#f9f7f4] to-[#eceae5] border border-white/70 shadow-2xl overflow-hidden">
               
-              <ScrollReveal direction="left" delay={150} className="lg:col-span-6 flex justify-start">
-                <div className="relative w-full max-w-[520px] aspect-[16/9] rounded-3xl overflow-hidden shadow-xl bg-neutral-200/60 border border-white/50 group transition-transform duration-500 hover:-translate-y-1">
-                  <Image
-                    src="/showcase/bottles-row.jpg"
-                    alt="Sage Quad Essential Infusions"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  />
+              {/* Subtle inner glow */}
+              <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-transparent pointer-events-none" />
+
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 min-h-[480px] sm:min-h-[560px]">
+
+                {/* ---- LEFT SIDE: Text block ---- */}
+                <div className="lg:col-span-4 flex flex-col justify-center px-8 sm:px-10 lg:px-12 py-10 lg:py-14">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#7a8575] mb-3 block">
+                    Authorized Distributor • Amazon FBA Ready
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-neutral-900 leading-[1.1]">
+                    Meet Relief Sun<br />
+                    <span className="font-light italic text-neutral-500">Aqua-Fresh</span>
+                  </h3>
+                  <p className="mt-4 text-neutral-600 text-xs sm:text-[13px] leading-relaxed max-w-[280px]">
+                    Relief Sun Aqua-Fresh offers lightweight, non-greasy UV protection with rice seed water and panthenol — now available for wholesale through Rehman Global Trading LLC.
+                  </p>
+
+                  {/* Feature Badges */}
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {["SPF 50+ PA++++", "Rice Seed Water", "Panthenol"].map((tag) => (
+                      <span key={tag} className="px-3 py-1 rounded-full bg-white/80 border border-neutral-200 text-[11px] font-medium text-neutral-700 shadow-sm">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* CTAs */}
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <a
+                      href="#products"
+                      className="px-5 py-2.5 rounded-full bg-[#7a8575] hover:bg-[#687363] text-white text-xs font-medium tracking-wide transition-all duration-200 shadow-sm hover:shadow active:scale-[0.98]"
+                    >
+                      Add to Wholesale Cart
+                    </a>
+                    <a
+                      href="#contact"
+                      className="px-5 py-2.5 rounded-full border border-neutral-300 text-xs font-medium text-neutral-700 hover:bg-white transition-all duration-200 hover:shadow-sm active:scale-[0.98]"
+                    >
+                      Bulk Inquiry
+                    </a>
+                  </div>
                 </div>
-              </ScrollReveal>
 
-              <ScrollReveal direction="right" delay={200} className="lg:col-span-6 flex flex-col items-start max-w-lg lg:pl-6">
-                <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                  Each formula combines hydration, barrier support, and skin-balancing ingredients to work in one effortless step. The collection focuses on smart minimalism — fewer products, more impact, and consistent care for healthy-looking skin.
-                </p>
+                {/* ---- CENTER: Product Image with radiating annotations ---- */}
+                <div className="lg:col-span-5 relative flex items-center justify-center py-10 lg:py-0">
+                  
+                  {/* Soft radial glow behind product */}
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div className="w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-white/60 blur-3xl" />
+                  </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-4">
-                  <a
-                    href="#products"
-                    className="px-6 py-2.5 rounded-full bg-[#7a8575] hover:bg-[#687363] text-white text-xs sm:text-sm font-medium tracking-wide transition-all duration-200 shadow-sm hover:shadow active:scale-[0.98]"
-                  >
-                    Explore Full Line
-                  </a>
+                  {/* Product image */}
+                  <div className="relative z-10 w-[160px] sm:w-[200px] lg:w-[220px] aspect-[9/16] drop-shadow-2xl">
+                    <Image
+                      src="/showcase/relief-sun-ref.png"
+                      alt="Relief Sun Aqua-Fresh UV Protection"
+                      fill
+                      sizes="220px"
+                      className="object-contain"
+                      priority
+                    />
+                  </div>
+
+                  {/* ---- ANNOTATION CALLOUT LABELS (positioned around the product) ---- */}
+
+                  {/* Top-left annotation */}
+                  <div className="absolute top-[14%] left-[4%] flex items-center gap-2 group">
+                    <div className="flex flex-col items-end">
+                      <span className="text-[10px] sm:text-[11px] font-semibold text-neutral-800 leading-tight text-right max-w-[110px]">
+                        Hydrating &amp; Calming<br />UV Defense
+                      </span>
+                      <div className="mt-1 flex items-center gap-1 self-end">
+                        <div className="w-8 sm:w-12 h-px bg-neutral-400/60" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#7a8575] flex-shrink-0" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Top-right annotation */}
+                  <div className="absolute top-[14%] right-[4%] flex items-center gap-2 group">
+                    <div className="flex flex-col items-start">
+                      <div className="mb-1 flex items-center gap-1">
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#7a8575] flex-shrink-0" />
+                        <div className="w-8 sm:w-12 h-px bg-neutral-400/60" />
+                      </div>
+                      <span className="text-[10px] sm:text-[11px] font-semibold text-neutral-800 leading-tight max-w-[100px]">
+                        Fast-Absorbing
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Mid-left annotation */}
+                  <div className="absolute top-[42%] left-[2%] flex items-center gap-2">
+                    <div className="flex flex-col items-end">
+                      <span className="text-[10px] sm:text-[11px] font-semibold text-neutral-800 leading-tight text-right max-w-[90px]">
+                        No Greasiness
+                      </span>
+                      <div className="mt-1 flex items-center gap-1 self-end">
+                        <div className="w-10 sm:w-14 h-px bg-neutral-400/60" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#7a8575] flex-shrink-0" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Mid-right annotation */}
+                  <div className="absolute top-[42%] right-[2%] flex items-center gap-2">
+                    <div className="flex flex-col items-start">
+                      <div className="mb-1 flex items-center gap-1">
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#7a8575] flex-shrink-0" />
+                        <div className="w-10 sm:w-14 h-px bg-neutral-400/60" />
+                      </div>
+                      <span className="text-[10px] sm:text-[11px] font-semibold text-neutral-800 leading-tight max-w-[90px]">
+                        Lightweight<br />Texture
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Bottom-left annotation */}
+                  <div className="absolute bottom-[16%] left-[4%] flex items-center gap-2">
+                    <div className="flex flex-col items-end">
+                      <span className="text-[10px] sm:text-[11px] font-semibold text-neutral-800 leading-tight text-right max-w-[90px]">
+                        No White Cast
+                      </span>
+                      <div className="mt-1 flex items-center gap-1 self-end">
+                        <div className="w-8 sm:w-12 h-px bg-neutral-400/60" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#7a8575] flex-shrink-0" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Bottom-right annotation */}
+                  <div className="absolute bottom-[16%] right-[4%] flex items-center gap-2">
+                    <div className="flex flex-col items-start">
+                      <div className="mb-1 flex items-center gap-1">
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#7a8575] flex-shrink-0" />
+                        <div className="w-8 sm:w-12 h-px bg-neutral-400/60" />
+                      </div>
+                      <span className="text-[10px] sm:text-[11px] font-semibold text-neutral-800 leading-tight max-w-[100px]">
+                        Perfect for<br />Daily Use
+                      </span>
+                    </div>
+                  </div>
+
+                </div>
+
+                {/* ---- RIGHT SIDE: Stats / wholesale specs ---- */}
+                <div className="lg:col-span-3 flex flex-col justify-center px-6 sm:px-8 lg:px-10 py-10 lg:py-14 border-t lg:border-t-0 lg:border-l border-white/60">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-5 block">
+                    Wholesale Specs
+                  </span>
+                  <div className="flex flex-col gap-5">
+                    {[
+                      { label: "MOQ", value: "12 Units" },
+                      { label: "Margin", value: "38–52%" },
+                      { label: "Dispatch", value: "72 hrs" },
+                      { label: "FBA Ready", value: "Yes" },
+                      { label: "LOA", value: "Included" },
+                      { label: "ASIN", value: "Available" },
+                    ].map(({ label, value }) => (
+                      <div key={label} className="flex items-baseline justify-between gap-2 border-b border-neutral-200/70 pb-3">
+                        <span className="text-[11px] text-neutral-500 font-medium">{label}</span>
+                        <span className="text-[13px] font-semibold text-neutral-900">{value}</span>
+                      </div>
+                    ))}
+                  </div>
+
                   <a
                     href="#contact"
-                    className="text-xs sm:text-sm font-medium text-neutral-800 hover:text-neutral-950 inline-flex items-center gap-1.5 underline underline-offset-4"
+                    className="mt-7 inline-flex items-center gap-1.5 text-xs font-medium text-[#7a8575] hover:text-[#687363] underline underline-offset-4 transition-colors"
                   >
-                    <span>Wholesale Inquiries</span>
+                    Request Full Catalog
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 </div>
-              </ScrollReveal>
 
+              </div>
             </div>
 
           </div>
-
-        </div>
+        </ScrollReveal>
 
       </div>
 
