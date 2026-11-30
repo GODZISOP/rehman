@@ -21,18 +21,18 @@ body {
 
 /* Glassmorphism utilities */
 .glass-card {
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.95);
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
 }
 
 .glass-pill {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.85);
 }
 
 /* Hide scrollbar for clean horizontal snap lists on mobile */
@@ -44,25 +44,116 @@ body {
   scrollbar-width: none;
 }
 
-/* Keyframe Animations */
+/* ========================================================
+   NEXT-LEVEL TEXT & COMPONENT ANIMATION KEYFRAMES
+   ======================================================== */
+
+/* 1. Kinetic Text Gradient Shimmer */
+@keyframes textShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.animate-text-shimmer {
+  background: linear-gradient(
+    90deg,
+    #171717 0%,
+    #404040 25%,
+    #b45309 50%,
+    #404040 75%,
+    #171717 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: textShimmer 6s linear infinite;
+}
+
+.animate-gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    #b45309 0%,
+    #d97706 20%,
+    #fef08a 50%,
+    #d97706 80%,
+    #b45309 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: textShimmer 4s linear infinite;
+}
+
+/* 2. Light Shine Sweep across buttons & cards */
+@keyframes shineSweep {
+  0% {
+    transform: translateX(-150%) skewX(-25deg);
+  }
+  30%, 100% {
+    transform: translateX(250%) skewX(-25deg);
+  }
+}
+
+.shine-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shineSweep 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 3. Floating Continuous Animations */
 @keyframes floatSlow {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-10px) rotate(0.4deg);
   }
 }
 
 @keyframes floatReverse {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: translateY(8px);
+    transform: translateY(10px) rotate(-0.4deg);
   }
 }
 
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatReverse 6.5s ease-in-out infinite 0.8s;
+}
+
+.animate-float-fast {
+  animation: floatSlow 4s ease-in-out infinite 1.5s;
+}
+
+/* 4. Infinite Smooth Marquee */
 @keyframes marquee {
   0% {
     transform: translateX(0%);
@@ -72,52 +163,78 @@ body {
   }
 }
 
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.08);
-  }
-}
-
-.animate-float-slow {
-  animation: floatSlow 6s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: floatReverse 7s ease-in-out infinite 1s;
-}
-
-.animate-float-fast {
-  animation: floatSlow 4s ease-in-out infinite 0.5s;
-}
-
 .animate-marquee {
   display: flex;
   width: 200%;
-  animation: marquee 25s linear infinite;
+  animation: marquee 20s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-.animate-pulse-glow {
-  animation: pulseGlow 4s ease-in-out infinite;
+/* 5. Glowing Border Beam for Featured Cards */
+@keyframes borderBeam {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
-/* Scroll reveal helper classes */
-.reveal-hidden {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+.animated-border-card {
+  position: relative;
+  background: #ffffff;
 }
 
-.reveal-visible {
-  opacity: 1;
-  transform: translateY(0);
+.animated-border-card::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(60deg, #d4af37, #10b981, #d4af37, #3b82f6);
+  background-size: 300% 300%;
+  animation: borderBeam 6s ease alternate infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* 6. Text Flip Rotator */
+@keyframes textFlip {
+  0%, 20% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  25%, 45% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50%, 70% {
+    transform: translateY(-200%);
+    opacity: 0;
+  }
+  75%, 95% {
+    transform: translateY(-300%);
+    opacity: 0;
+  }
+}
+
+/* 7. Ambient Pulsing Orbs */
+@keyframes ambientPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.15) translate(15px, -10px);
+  }
+}
+
+.animate-ambient-orb {
+  animation: ambientPulse 8s ease-in-out infinite;
 }

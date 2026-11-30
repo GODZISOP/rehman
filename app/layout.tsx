@@ -7,6 +7,11 @@ import ProductDetailModal from "@/components/ProductDetailModal";
 export const metadata: Metadata = {
   title: "Rehman Global Trading LLC | Authorized Amazon Brand Distributor",
   description: "Official wholesale distribution, verified brand authorizations (LOAs), guaranteed ungating invoices, and seamless Amazon FBA prep and fulfillment.",
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({
