@@ -1467,25 +1467,6 @@ export default function AdminPanel({ onExitAdmin }) {
                     Manage all storefronts, custom domains, and client owners from one database.
                   </p>
                 </div>
-                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                  {websites.length < 20 && (
-                    <button
-                      type="button"
-                      disabled={saving}
-                      className="adm-btn adm-btn-secondary"
-                      onClick={handleGenerate20Slots}
-                    >
-                      <span>Initialize 20 Slots</span>
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    className="adm-btn adm-btn-primary"
-                    onClick={() => setShowNewModal(true)}
-                  >
-                    <span>Add Website</span>
-                  </button>
-                </div>
               </div>
 
               <div className="adm-table-wrap">
