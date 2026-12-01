@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import Logo from "./Logo";
 import { ShoppingBag, Menu, X, ArrowUpRight, Phone, Mail } from "lucide-react";
 import { useCart } from "@/context/CartContext";
@@ -14,65 +15,71 @@ export default function Navbar() {
   const primaryBg = config.theme?.primaryNavy || "#2d3329";
 
   return (
-    <header className="relative z-30 w-full px-4 sm:px-10 md:px-14 lg:px-20 pt-4 sm:pt-8 flex items-center justify-between">
+    <header className="relative z-30 w-full px-4 sm:px-10 md:px-14 lg:px-20 pt-3 sm:pt-5 flex items-center justify-between">
       {/* Brand Logo */}
-      <a href="#" className="flex-shrink-0 transition-transform duration-300 hover:scale-[1.02]">
+      <Link href="/" className="flex-shrink-0 transition-opacity hover:opacity-90">
         <Logo />
-      </a>
+      </Link>
 
-      {/* Center Nav Links - Modern Frosted Pill */}
-      <nav className="hidden lg:flex items-center gap-1 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-white/95 shadow-sm text-xs font-semibold text-neutral-700">
-        <a
-          href="#brands"
-          className="px-3.5 py-1.5 rounded-full hover:text-neutral-900 hover:bg-neutral-100/80 transition-all hover:scale-105 active:scale-95"
+      {/* Center Nav Links */}
+      <nav className="hidden lg:flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-neutral-200/80 shadow-sm text-xs font-semibold text-neutral-700">
+        <Link
+          href="/"
+          className="px-3.5 py-1.5 rounded-full hover:text-neutral-900 hover:bg-neutral-100/80 transition-colors"
+        >
+          Home
+        </Link>
+        <Link
+          href="/#brands"
+          className="px-3.5 py-1.5 rounded-full hover:text-neutral-900 hover:bg-neutral-100/80 transition-colors"
         >
           Brand Focus
-        </a>
-        <a
-          href="#products"
-          className="px-3.5 py-1.5 rounded-full hover:text-neutral-900 hover:bg-neutral-100/80 transition-all hover:scale-105 active:scale-95"
+        </Link>
+        <Link
+          href="/products"
+          className="px-3.5 py-1.5 rounded-full hover:text-neutral-900 hover:bg-neutral-100/80 transition-colors"
         >
           Products
-        </a>
-        <a
-          href="#fba"
-          className="px-3.5 py-1.5 rounded-full hover:text-neutral-900 hover:bg-neutral-100/80 transition-all hover:scale-105 active:scale-95"
+        </Link>
+        <Link
+          href="/#fba"
+          className="px-3.5 py-1.5 rounded-full hover:text-neutral-900 hover:bg-neutral-100/80 transition-colors"
         >
-          Our Model
-        </a>
-        <a
-          href="#contact"
-          className="px-3.5 py-1.5 rounded-full hover:text-neutral-900 hover:bg-neutral-100/80 transition-all hover:scale-105 active:scale-95"
+          Scope &amp; Services
+        </Link>
+        <Link
+          href="/#contact"
+          className="px-3.5 py-1.5 rounded-full hover:text-neutral-900 hover:bg-neutral-100/80 transition-colors"
         >
           Contact Us
-        </a>
+        </Link>
       </nav>
 
       {/* Right Actions: Inquiry List Pill + Partner CTA */}
-      <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+      <div className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
         {/* Saved List Drawer Button */}
         <button
           onClick={() => setIsCartOpen(true)}
-          className="relative px-3 sm:px-4 py-2 sm:py-2.5 rounded-full bg-white/85 hover:bg-white text-neutral-800 text-xs font-bold tracking-wide border border-white/95 shadow-sm backdrop-blur-md transition-all hover:shadow-md active:scale-95 flex items-center gap-1.5 sm:gap-2 group"
+          className="relative px-3 sm:px-4 py-2 rounded-full bg-white/90 hover:bg-white text-neutral-800 text-xs font-semibold tracking-wide border border-neutral-200/80 shadow-sm transition-colors flex items-center gap-1.5 sm:gap-2"
           aria-label="View Saved Products"
         >
-          <ShoppingBag className="w-4 h-4 text-neutral-800 group-hover:text-amber-600 transition-colors" />
+          <ShoppingBag className="w-4 h-4 text-neutral-700" />
           <span className="hidden sm:inline">Inquiry List</span>
           {cartCount > 0 && (
-            <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#2d3329] text-white text-[9px] sm:text-[10px] font-black flex items-center justify-center animate-bounce">
+            <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#2d3329] text-white text-[9px] sm:text-[10px] font-bold flex items-center justify-center">
               {cartCount}
             </span>
           )}
         </button>
 
-        {/* Primary CTA with Shine Beam */}
-        <a
-          href="#contact"
+        {/* Primary CTA */}
+        <Link
+          href="/#contact"
           style={{ backgroundColor: primaryBg }}
-          className="shine-button hidden sm:inline-flex px-5 py-2.5 rounded-full hover:opacity-90 text-white text-xs font-semibold tracking-wide shadow-md transition-all hover:scale-105 hover:shadow-xl active:scale-[0.98]"
+          className="hidden sm:inline-flex px-5 py-2 rounded-full hover:opacity-90 text-white text-xs font-semibold tracking-wide shadow-sm transition-opacity"
         >
           <span>Partner With Us</span>
-        </a>
+        </Link>
 
         {/* Mobile Hamburger Button */}
         <button
@@ -98,38 +105,38 @@ export default function Navbar() {
           </div>
 
           <nav className="flex flex-col gap-1 font-medium text-sm text-neutral-800">
-            <a
-              href="#brands"
+            <Link
+              href="/"
               onClick={() => setMobileMenuOpen(false)}
               className="p-3 rounded-xl hover:bg-white active:bg-neutral-100 transition-colors flex items-center justify-between"
             >
-              <span>Brand Focus</span>
+              <span>Home</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400" />
-            </a>
-            <a
-              href="#products"
+            </Link>
+            <Link
+              href="/products"
               onClick={() => setMobileMenuOpen(false)}
               className="p-3 rounded-xl hover:bg-white active:bg-neutral-100 transition-colors flex items-center justify-between"
             >
-              <span>Product Portfolio</span>
+              <span>Products</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400" />
-            </a>
-            <a
-              href="#fba"
+            </Link>
+            <Link
+              href="/#fba"
               onClick={() => setMobileMenuOpen(false)}
               className="p-3 rounded-xl hover:bg-white active:bg-neutral-100 transition-colors flex items-center justify-between"
             >
-              <span>Our Business Model</span>
+              <span>Scope &amp; Services</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400" />
-            </a>
-            <a
-              href="#contact"
+            </Link>
+            <Link
+              href="/#contact"
               onClick={() => setMobileMenuOpen(false)}
               className="p-3 rounded-xl hover:bg-white active:bg-neutral-100 transition-colors flex items-center justify-between"
             >
-              <span>B2B &amp; Supplier Contact</span>
+              <span>Contact Us</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400" />
-            </a>
+            </Link>
           </nav>
 
           <div className="pt-3 border-t border-neutral-200/70 flex flex-col gap-2 text-xs text-neutral-600">

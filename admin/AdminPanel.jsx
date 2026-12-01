@@ -33,6 +33,7 @@ const CONFIG_TABS = [
   { id: 'about', label: '03. Scope & Services' },
   { id: 'contact-page', label: '04. Contact Us Section' },
   { id: 'footer', label: '05. Footer Section' },
+  { id: 'products', label: '06. Products Catalog' },
 ];
 
 const SUPER_ADMIN_TABS = [
@@ -96,6 +97,17 @@ export default function AdminPanel({ onExitAdmin }) {
   const [showSql, setShowSql] = useState(false);
   const [copiedSql, setCopiedSql] = useState(false);
   const [showSecondaryPhone, setShowSecondaryPhone] = useState(false);
+
+  // New Product Form State
+  const [newProduct, setNewProduct] = useState({
+    name: '',
+    category: '',
+    sku: '',
+    price: '',
+    description: '',
+    image: '',
+    featured: true,
+  });
 
   const showNotice = useCallback((text, type = 'info') => {
     setNotice({ text, type });
@@ -257,6 +269,171 @@ export default function AdminPanel({ onExitAdmin }) {
     });
   };
 
+  const persistDraftConfig = async (nextConfig, successMsg) => {
+    setDraftConfig(nextConfig);
+    if (!session) return;
+    const targetSlug = session.role === 'client' ? session.assignedSlug : selectedSlug;
+    if (!targetSlug) return;
+    setSaving(true);
+    try {
+      const res = await saveWebsiteConfig(
+        targetSlug,
+        nextConfig,
+        session.role === 'super_admin' ? { domain: draftDomain } : {},
+        session
+      );
+      setWebsites((prev) => prev.map((w) => (w.slug === targetSlug ? res.website : w)));
+      showNotice(successMsg);
+    } catch (err) {
+      showNotice(err.message || 'Saved locally, but failed to sync to Supabase.', 'error');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleAddProduct = async () => {
+    const name = String(newProduct.name || '').trim();
+    if (!name) {
+      showNotice('Please enter a product name before adding.', 'error');
+      return;
+    }
+    const item = {
+      id: `prod-${Date.now()}`,
+      name,
+      category: String(newProduct.category || 'Consumer Goods').trim(),
+      sku: String(newProduct.sku || '').trim(),
+      price: String(newProduct.price || '').replace(/[^0-9.]/g, '').trim(),
+      description: String(newProduct.description || '').trim(),
+      image: String(newProduct.image || '/products/studio/item-1.jpg').trim(),
+      featured: Boolean(newProduct.featured),
+    };
+    const nextConfig = {
+      ...draftConfig,
+      products: [item, ...(Array.isArray(draftConfig.products) ? draftConfig.products : [])],
+    };
+    setNewProduct({
+      name: '',
+      category: '',
+      sku: '',
+      price: '',
+      description: '',
+      image: '',
+      featured: true,
+    });
+    await persistDraftConfig(nextConfig, `"${name}" added and published to website.`);
+  };
+
+  const updateProductField = (index, field, value) => {
+    setDraftConfig((prev) => {
+      const products = Array.isArray(prev.products) ? [...prev.products] : [];
+      if (!products[index]) return prev;
+      products[index] = { ...products[index], [field]: value };
+      return { ...prev, products };
+    });
+  };
+
+  const toggleProductFeatured = async (index) => {
+    const products = Array.isArray(draftConfig.products) ? [...draftConfig.products] : [];
+    if (!products[index]) return;
+    const nextFeatured = !products[index].featured;
+    products[index] = { ...products[index], featured: nextFeatured };
+    const nextConfig = { ...draftConfig, products };
+    await persistDraftConfig(
+      nextConfig,
+      nextFeatured
+        ? `"${products[index].name}" is now Featured on the homepage.`
+        : `"${products[index].name}" removed from Featured homepage.`
+    );
+  };
+
+  const removeProductAt = async (index) => {
+    const products = Array.isArray(draftConfig.products) ? [...draftConfig.products] : [];
+    const removedName = products[index]?.name || 'Product';
+    products.splice(index, 1);
+    const nextConfig = { ...draftConfig, products };
+    await persistDraftConfig(nextConfig, `"${removedName}" removed and website updated.`);
+  };
+
+  const optimizeImageFile = (file) =>
+    new Promise((resolve, reject) => {
+      if (!file) {
+        reject(new Error('No file selected.'));
+        return;
+      }
+      if (file.size > 20 * 1024 * 1024) {
+        reject(new Error('Image is larger than 20 MB. Please choose a smaller file.'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Could not read the selected image file.'));
+      reader.onload = () => {
+        const rawDataUrl = typeof reader.result === 'string' ? reader.result : '';
+        if (!rawDataUrl) {
+          reject(new Error('Empty image data.'));
+          return;
+        }
+        // Keep SVG and animated GIF untouched
+        if (file.type === 'image/svg+xml' || file.type === 'image/gif') {
+          resolve(rawDataUrl);
+          return;
+        }
+        const img = new window.Image();
+        img.onload = () => {
+          try {
+            const maxDim = 1200;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width >= height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width || 800;
+            canvas.height = height || 800;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              resolve(rawDataUrl);
+              return;
+            }
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            // WebP preserves PNG transparency while keeping file size small
+            let out = canvas.toDataURL('image/webp', 0.85);
+            if (!out || !out.startsWith('data:image/webp')) {
+              out = canvas.toDataURL('image/jpeg', 0.85);
+            }
+            resolve(out || rawDataUrl);
+          } catch {
+            resolve(rawDataUrl);
+          }
+        };
+        img.onerror = () => resolve(rawDataUrl);
+        img.src = rawDataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+
+  const handleProductImageUpload = async (event, targetIndex = null) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      const dataUrl = await optimizeImageFile(file);
+      if (targetIndex === null) {
+        setNewProduct((prev) => ({ ...prev, image: dataUrl }));
+        showNotice('Image uploaded and optimized.');
+      } else {
+        updateProductField(targetIndex, 'image', dataUrl);
+        showNotice('Product image updated. Click "Save Changes" to publish.');
+      }
+    } catch (err) {
+      showNotice(err.message || 'Unable to process image.', 'error');
+    }
+  };
+
   const updateSocialUrl = (index, url) => {
     setDraftConfig((prev) => {
       const next = JSON.parse(JSON.stringify(prev));
@@ -354,9 +531,38 @@ export default function AdminPanel({ onExitAdmin }) {
     setSaving(true);
     setNotice(null);
     try {
+      let configToSave = draftConfig;
+      const pendingName = String(newProduct.name || '').trim();
+      if (pendingName) {
+        const pendingItem = {
+          id: `prod-${Date.now()}`,
+          name: pendingName,
+          category: String(newProduct.category || 'Consumer Goods').trim(),
+          sku: String(newProduct.sku || '').trim(),
+          price: String(newProduct.price || '').replace(/[^0-9.]/g, '').trim(),
+          description: String(newProduct.description || '').trim(),
+          image: String(newProduct.image || '/products/studio/item-1.jpg').trim(),
+          featured: Boolean(newProduct.featured),
+        };
+        configToSave = {
+          ...draftConfig,
+          products: [pendingItem, ...(Array.isArray(draftConfig.products) ? draftConfig.products : [])],
+        };
+        setDraftConfig(configToSave);
+        setNewProduct({
+          name: '',
+          category: '',
+          sku: '',
+          price: '',
+          description: '',
+          image: '',
+          featured: true,
+        });
+      }
+
       const res = await saveWebsiteConfig(
         targetSlug,
-        draftConfig,
+        configToSave,
         session.role === 'super_admin' ? { domain: draftDomain } : {},
         session
       );
@@ -1454,6 +1660,234 @@ export default function AdminPanel({ onExitAdmin }) {
                   />
                 </div>
               </div>
+            </form>
+          )}
+
+          {/* 06. Products Catalog */}
+          {activeTab === 'products' && (
+            <form onSubmit={handleSaveCurrentSite} className="adm-card">
+              <div className="adm-card-header">
+                <div>
+                  <h2 className="adm-card-title">06. Products Catalog ({(draftConfig.products || []).length})</h2>
+                  <p className="adm-card-subtitle">
+                    Add, edit, or remove products. Products marked <strong>Featured</strong> appear on the homepage; all products appear on the Products page.
+                  </p>
+                </div>
+              </div>
+
+              {/* Add New Product Box */}
+              <div className="adm-subblock" style={{ marginBottom: '20px' }}>
+                <div className="adm-subblock-title">Add New Product</div>
+                <div className="adm-form-grid">
+                  <div className="adm-field">
+                    <label className="adm-label">Product Name *</label>
+                    <input
+                      className="adm-input"
+                      placeholder="e.g. Organic Cotton Towel Pack"
+                      value={newProduct.name}
+                      onChange={(e) => setNewProduct({ ...newProduct, name: e.target.value })}
+                    />
+                  </div>
+                  <div className="adm-field">
+                    <label className="adm-label">Category</label>
+                    <input
+                      className="adm-input"
+                      placeholder="e.g. Consumer Goods, Personal Care"
+                      value={newProduct.category}
+                      onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })}
+                    />
+                  </div>
+                  <div className="adm-field">
+                    <label className="adm-label">SKU / Reference (Optional)</label>
+                    <input
+                      className="adm-input adm-mono"
+                      placeholder="e.g. RGT-105"
+                      value={newProduct.sku}
+                      onChange={(e) => setNewProduct({ ...newProduct, sku: e.target.value })}
+                    />
+                  </div>
+                  <div className="adm-field">
+                    <label className="adm-label">Price (USD $)</label>
+                    <input
+                      className="adm-input adm-mono"
+                      placeholder="e.g. 24.99"
+                      value={newProduct.price}
+                      onChange={(e) => setNewProduct({ ...newProduct, price: e.target.value })}
+                    />
+                  </div>
+                  <div className="adm-field">
+                    <label className="adm-label">Product Image URL or Upload (Any Format)</label>
+                    <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                      {newProduct.image && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={newProduct.image}
+                          alt="Preview"
+                          style={{ width: '36px', height: '36px', objectFit: 'cover', borderRadius: '6px', border: '1px solid #e4e4e7', flexShrink: 0 }}
+                        />
+                      )}
+                      <input
+                        className="adm-input adm-mono"
+                        style={{ flex: 1 }}
+                        placeholder="https://... or upload any image"
+                        value={newProduct.image}
+                        onChange={(e) => setNewProduct({ ...newProduct, image: e.target.value })}
+                      />
+                      <label className="adm-btn adm-btn-secondary adm-btn-sm" style={{ cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                        <span>Upload</span>
+                        <input
+                          type="file"
+                          accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.svg,.avif,.bmp,.ico"
+                          onChange={(e) => handleProductImageUpload(e, null)}
+                          style={{ display: 'none' }}
+                        />
+                      </label>
+                    </div>
+                  </div>
+                  <div className="adm-field adm-field-full">
+                    <label className="adm-label">Short Description</label>
+                    <textarea
+                      className="adm-textarea"
+                      rows={2}
+                      placeholder="Brief wholesale or product specification..."
+                      value={newProduct.description}
+                      onChange={(e) => setNewProduct({ ...newProduct, description: e.target.value })}
+                    />
+                  </div>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '12px', flexWrap: 'wrap', gap: '10px' }}>
+                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 500, cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={Boolean(newProduct.featured)}
+                      onChange={(e) => setNewProduct({ ...newProduct, featured: e.target.checked })}
+                    />
+                    <span>Show as Featured on Homepage</span>
+                  </label>
+                  <button
+                    type="button"
+                    className="adm-btn adm-btn-primary"
+                    onClick={handleAddProduct}
+                  >
+                    <span>+ Add Product</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Existing Products List */}
+              {(draftConfig.products || []).length === 0 ? (
+                <div style={{ padding: '24px', textAlign: 'center', color: '#71717a', border: '1px dashed #d4d4d8', borderRadius: '8px' }}>
+                  No products yet. Add your first product above and click Save Changes.
+                </div>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  {(draftConfig.products || []).map((prod, idx) => (
+                    <div key={prod.id || idx} className="adm-subblock">
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '12px', flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                          {prod.image && (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={prod.image}
+                              alt={prod.name || 'Product'}
+                              style={{ width: '42px', height: '42px', objectFit: 'cover', borderRadius: '6px', border: '1px solid #e4e4e7' }}
+                            />
+                          )}
+                          <div>
+                            <div style={{ fontWeight: 600, fontSize: '14px' }}>{prod.name || `Product ${idx + 1}`}</div>
+                            <div style={{ fontSize: '12px', color: '#71717a' }}>{prod.category || 'Uncategorized'}{prod.sku ? ` • ${prod.sku}` : ''}</div>
+                          </div>
+                        </div>
+
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <button
+                            type="button"
+                            disabled={saving}
+                            className={`adm-btn adm-btn-sm ${prod.featured ? 'adm-btn-primary' : 'adm-btn-secondary'}`}
+                            onClick={() => toggleProductFeatured(idx)}
+                          >
+                            <span>{prod.featured ? '★ Featured' : 'Set Featured'}</span>
+                          </button>
+                          <button
+                            type="button"
+                            disabled={saving}
+                            className="adm-btn adm-btn-secondary adm-btn-sm"
+                            style={{ color: '#b91c1c', borderColor: '#fecaca' }}
+                            onClick={() => removeProductAt(idx)}
+                          >
+                            <span>Remove</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="adm-form-grid">
+                        <div className="adm-field">
+                          <label className="adm-label">Product Name</label>
+                          <input
+                            className="adm-input"
+                            value={prod.name || ''}
+                            onChange={(e) => updateProductField(idx, 'name', e.target.value)}
+                          />
+                        </div>
+                        <div className="adm-field">
+                          <label className="adm-label">Category</label>
+                          <input
+                            className="adm-input"
+                            value={prod.category || ''}
+                            onChange={(e) => updateProductField(idx, 'category', e.target.value)}
+                          />
+                        </div>
+                        <div className="adm-field">
+                          <label className="adm-label">SKU / Reference</label>
+                          <input
+                            className="adm-input adm-mono"
+                            value={prod.sku || ''}
+                            onChange={(e) => updateProductField(idx, 'sku', e.target.value)}
+                          />
+                        </div>
+                        <div className="adm-field">
+                          <label className="adm-label">Price (USD $)</label>
+                          <input
+                            className="adm-input adm-mono"
+                            placeholder="24.99"
+                            value={prod.price || ''}
+                            onChange={(e) => updateProductField(idx, 'price', e.target.value)}
+                          />
+                        </div>
+                        <div className="adm-field">
+                          <label className="adm-label">Image URL or Upload (Any Format)</label>
+                          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                            <input
+                              className="adm-input adm-mono"
+                              style={{ flex: 1 }}
+                              value={prod.image || ''}
+                              onChange={(e) => updateProductField(idx, 'image', e.target.value)}
+                            />
+                            <label className="adm-btn adm-btn-secondary adm-btn-sm" style={{ cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                              <span>Upload</span>
+                              <input
+                                type="file"
+                                accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.svg,.avif,.bmp,.ico"
+                                onChange={(e) => handleProductImageUpload(e, idx)}
+                                style={{ display: 'none' }}
+                              />
+                            </label>
+                          </div>
+                        </div>
+                        <div className="adm-field adm-field-full">
+                          <label className="adm-label">Description</label>
+                          <textarea
+                            className="adm-textarea"
+                            rows={2}
+                            value={prod.description || ''}
+                            onChange={(e) => updateProductField(idx, 'description', e.target.value)}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </form>
           )}
 

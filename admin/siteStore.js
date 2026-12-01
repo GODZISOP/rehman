@@ -148,6 +148,49 @@ export const baseSiteConfig = {
   currencySymbol: '$',
   logo: '',
 
+  products: [
+    {
+      id: 'prod-wholesale-1',
+      name: 'Personal Care & Daily Essentials',
+      category: 'Personal Care',
+      sku: 'RGT-PC-01',
+      price: '24.99',
+      description: 'Authorized brand-sourced personal care and daily household essentials distributed for Amazon FBA and wholesale retail.',
+      image: '/products/studio/item-1.jpg',
+      featured: true,
+    },
+    {
+      id: 'prod-wholesale-2',
+      name: 'Skincare & Hydration Line',
+      category: 'Health & Beauty',
+      sku: 'RGT-HB-02',
+      price: '32.00',
+      description: 'Verified consumer skincare products procured directly from brand owners and authorized wholesale distributors.',
+      image: '/products/studio/item-2.jpg',
+      featured: true,
+    },
+    {
+      id: 'prod-wholesale-3',
+      name: 'Multi-Pack Retail Bundles',
+      category: 'Consumer Goods',
+      sku: 'RGT-CG-03',
+      price: '45.00',
+      description: 'Retail-ready multipacks and FBA-compliant bundles curated for consistent marketplace availability.',
+      image: '/products/studio/item-3.jpg',
+      featured: true,
+    },
+    {
+      id: 'prod-wholesale-4',
+      name: 'Private Label Consumer Line',
+      category: 'Private Label',
+      sku: 'RGT-PL-04',
+      price: '19.50',
+      description: 'Private label consumer goods developed alongside our import, export, and general trading operations.',
+      image: '/products/studio/item-4.jpg',
+      featured: true,
+    },
+  ],
+
   theme: {
     primaryNavy: '#2d3329',
     secondaryTeal: '#3d4537',
@@ -292,6 +335,7 @@ export function mergeWithDefaultConfig(partialConfig = {}) {
       ...base.testimonial,
       ...(incoming.testimonial || {}),
     },
+    products: Array.isArray(incoming.products) ? incoming.products : base.products,
     theme: {
       ...base.theme,
       ...(incoming.theme || {}),

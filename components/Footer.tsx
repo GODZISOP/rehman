@@ -65,16 +65,16 @@ export default function Footer() {
             <h4 className="text-xs font-bold text-neutral-300 uppercase tracking-widest mb-1">
               Navigation
             </h4>
-            <a href="#brands" className="text-xs sm:text-sm text-neutral-400 hover:text-white transition-colors">
-              Brand Focus
+            <a href="/" className="text-xs sm:text-sm text-neutral-400 hover:text-white transition-colors">
+              Home
             </a>
-            <a href="#products" className="text-xs sm:text-sm text-neutral-400 hover:text-white transition-colors">
-              Product Portfolio
+            <a href="/products" className="text-xs sm:text-sm text-neutral-400 hover:text-white transition-colors">
+              Products Catalog
             </a>
-            <a href="#fba" className="text-xs sm:text-sm text-neutral-400 hover:text-white transition-colors">
-              Our Business Model
+            <a href="/#fba" className="text-xs sm:text-sm text-neutral-400 hover:text-white transition-colors">
+              Scope &amp; Services
             </a>
-            <a href="#contact" className="text-xs sm:text-sm text-neutral-400 hover:text-white transition-colors">
+            <a href="/#contact" className="text-xs sm:text-sm text-neutral-400 hover:text-white transition-colors">
               Contact Us
             </a>
             <a href="/admin" className="text-xs sm:text-sm text-neutral-500 hover:text-neutral-300 transition-colors">

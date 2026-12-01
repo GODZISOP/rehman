@@ -25,8 +25,8 @@ export default function Logo({ variant = "dark" }: LogoProps) {
 
   if (config.logo) {
     return (
-      <div className="flex items-center gap-3 select-none group">
-        <div className="relative h-10 sm:h-12 max-w-[180px] flex items-center justify-center flex-shrink-0">
+      <div className="flex items-center gap-2.5 select-none group">
+        <div className="relative h-8 sm:h-10 max-w-[140px] flex items-center justify-center flex-shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={config.logo}
@@ -39,13 +39,13 @@ export default function Logo({ variant = "dark" }: LogoProps) {
   }
 
   return (
-    <div className="inline-flex items-center gap-2.5 sm:gap-3.5 select-none group">
+    <div className="inline-flex items-center gap-2 sm:gap-2.5 select-none group">
       {/* Exact RG + Globe + Dual Gold Swoosh Monogram matching the box logo */}
       <svg
         viewBox="0 0 170 102"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-[78px] h-[49px] sm:w-[98px] sm:h-[60px] flex-shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
+        className="w-[54px] h-[33px] sm:w-[66px] sm:h-[40px] flex-shrink-0 transition-transform duration-300 group-hover:scale-[1.02]"
         aria-hidden="true"
       >
         <defs>
@@ -100,14 +100,14 @@ export default function Logo({ variant = "dark" }: LogoProps) {
 
       {/* Crisp Vertical Divider */}
       <div
-        className="w-[1.5px] h-8 sm:h-10 flex-shrink-0 rounded-full opacity-75"
+        className="w-[1px] h-7 sm:h-8 flex-shrink-0 rounded-full opacity-70"
         style={{ backgroundColor: primaryColor }}
       />
 
       {/* Stacked Serif Company Name */}
       <div className="flex flex-col justify-center min-w-0">
         <span
-          className="font-serif font-bold tracking-tight text-[15px] sm:text-[19px] leading-[1.08] truncate"
+          className="font-serif font-bold tracking-tight text-[13px] sm:text-[15px] leading-[1.1] truncate"
           style={{
             color: primaryColor,
             fontFamily: "Georgia, 'Times New Roman', serif",
@@ -117,7 +117,7 @@ export default function Logo({ variant = "dark" }: LogoProps) {
         </span>
         {line2 && (
           <span
-            className="font-serif font-bold tracking-tight text-[15px] sm:text-[19px] leading-[1.08] truncate"
+            className="font-serif font-bold tracking-tight text-[13px] sm:text-[15px] leading-[1.1] truncate"
             style={{
               color: primaryColor,
               fontFamily: "Georgia, 'Times New Roman', serif",

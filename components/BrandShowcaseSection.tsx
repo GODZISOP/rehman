@@ -10,9 +10,9 @@ export default function BrandShowcaseSection() {
   const companyName = config.companyName || "Rehman Global Trading LLC";
 
   return (
-    <section id="brands" className="relative w-full bg-[#eeeae3] text-neutral-900 py-12 sm:py-24 lg:py-32 px-4 sm:px-10 md:px-14 lg:px-20 overflow-hidden border-t border-neutral-300/60">
+    <section id="brands" className="relative w-full bg-[#eeeae3] text-neutral-900 py-14 sm:py-20 px-4 sm:px-10 md:px-14 lg:px-20 overflow-hidden border-t border-neutral-300/60">
       
-      <div className="max-w-[1440px] mx-auto flex flex-col gap-14 sm:gap-24 lg:gap-32">
+      <div className="max-w-[1440px] mx-auto flex flex-col gap-14 sm:gap-20">
 
         {/* ========================================================
             PART 1: Top Row - Editorial Intro + Featured Hero Product Jar
@@ -166,7 +166,7 @@ export default function BrandShowcaseSection() {
             </div>
 
             {/* Annotation layout — 3-col: left | big product | right */}
-            <div className="relative grid grid-cols-1 md:grid-cols-[1fr_360px_1fr] lg:grid-cols-[1fr_440px_1fr] gap-0 items-center min-h-0 md:min-h-[580px] lg:min-h-[660px]">
+            <div className="relative grid grid-cols-1 md:grid-cols-[1fr_340px_1fr] lg:grid-cols-[1fr_420px_1fr] gap-0 items-center min-h-0 md:min-h-[480px] lg:min-h-[540px]">
 
               {/* LEFT annotations — groups 1,2,3 — dot then line then text */}
               <div className="hidden md:flex flex-col justify-center gap-12 lg:gap-18 items-end pr-6 lg:pr-10 h-full py-8">
