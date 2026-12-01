@@ -10,27 +10,27 @@ export default function BrandShowcaseSection() {
   const companyName = config.companyName || "Rehman Global Trading LLC";
 
   return (
-    <section id="brands" className="relative w-full bg-[#eeeae3] text-neutral-900 py-14 sm:py-20 px-4 sm:px-10 md:px-14 lg:px-20 overflow-hidden border-t border-neutral-300/60">
+    <section id="brands" className="relative w-full bg-[#eeeae3] text-neutral-900 py-12 sm:py-16 px-4 sm:px-10 md:px-14 lg:px-20 overflow-hidden border-t border-neutral-300/60">
       
-      <div className="max-w-[1440px] mx-auto flex flex-col gap-14 sm:gap-20">
+      <div className="max-w-[1340px] mx-auto flex flex-col gap-12 sm:gap-16">
 
         {/* ========================================================
             PART 1: Top Row - Editorial Intro + Featured Hero Product Jar
             ======================================================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Left Text Block */}
           <ScrollReveal direction="left" className="lg:col-span-6 flex flex-col items-start max-w-xl">
-            <span className="text-[10px] sm:text-[11px] font-bold text-neutral-500 uppercase tracking-widest block mb-2 sm:mb-3">
+            <span className="text-[10px] sm:text-[11px] font-bold text-neutral-500 uppercase tracking-widest block mb-2.5">
               {companyName} • Brand Portfolio
             </span>
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight text-neutral-900 leading-[1.15] sm:leading-[1.12]">
+            <h2 className="text-2xl sm:text-4xl md:text-[42px] font-medium tracking-tight text-neutral-900 leading-[1.15]">
               New philosophy <br />
               of selfcare: healthy <br />
               skin&amp;hair
             </h2>
 
-            <div className="mt-4 sm:mt-6 space-y-3 text-neutral-600 text-xs sm:text-[15px] leading-relaxed">
+            <div className="mt-4 space-y-2.5 text-neutral-600 text-xs sm:text-[15px] leading-relaxed">
               <p>
                 Sage is about conscious simplicity — effective formulas, thoughtful ingredients, and soft textures designed for real everyday life.
               </p>
@@ -39,10 +39,10 @@ export default function BrandShowcaseSection() {
               </p>
             </div>
 
-            <div className="mt-6 sm:mt-8">
+            <div className="mt-6">
               <a
                 href="#products"
-                className="px-6 py-2.5 rounded-full bg-[#7a8575] hover:bg-[#687363] text-white text-xs sm:text-sm font-medium tracking-wide transition-all duration-200 shadow-sm hover:shadow active:scale-[0.98] inline-block"
+                className="px-6 py-2.5 rounded-full bg-[#7a8575] hover:bg-[#687363] text-white text-xs sm:text-sm font-medium tracking-wide transition-all duration-200 shadow-sm inline-block"
               >
                 More about Sage
               </a>
@@ -51,7 +51,7 @@ export default function BrandShowcaseSection() {
 
           {/* Right Product Jar Card */}
           <ScrollReveal direction="right" delay={150} className="lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[480px] aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl sm:shadow-2xl bg-neutral-200/60 border border-white/50 group transition-transform duration-500 hover:-translate-y-1">
+            <div className="relative w-full max-w-[440px] aspect-[4/3] rounded-2xl overflow-hidden shadow-lg bg-neutral-200/60 border border-white/50 group">
               <Image
                 src="/showcase/jar.jpg"
                 alt="Sage Skincare Whipped Soufflé Cream"
@@ -71,11 +71,11 @@ export default function BrandShowcaseSection() {
         {/* ========================================================
             PART 2: Middle 3-Column / Asymmetric Composition
             ======================================================== */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
           
           {/* Card 1: Amber Bottle 1 on stone */}
           <ScrollReveal direction="up" delay={50} className="md:col-span-4 flex flex-col">
-            <div className="relative w-full aspect-[3/4] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg sm:shadow-xl bg-neutral-200/60 border border-white/50 group transition-transform duration-500 hover:-translate-y-1">
+            <div className="relative w-full aspect-[10/9] rounded-2xl overflow-hidden shadow-md bg-neutral-200/60 border border-white/50 group">
               <Image
                 src="/showcase/bottle1.jpg"
                 alt="Sage Botanical Face Mist & Toner"
@@ -91,7 +91,7 @@ export default function BrandShowcaseSection() {
 
           {/* Card 2: Amber Bottle 2 pump dispenser */}
           <ScrollReveal direction="up" delay={150} className="md:col-span-4 flex flex-col">
-            <div className="relative w-full aspect-[3/4] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg sm:shadow-xl bg-neutral-200/60 border border-white/50 group transition-transform duration-500 hover:-translate-y-1">
+            <div className="relative w-full aspect-[10/9] rounded-2xl overflow-hidden shadow-md bg-neutral-200/60 border border-white/50 group">
               <Image
                 src="/showcase/bottle2.jpg"
                 alt="Sage Nourishing Hair & Body Oil"
@@ -150,23 +150,23 @@ export default function BrandShowcaseSection() {
             </div>
 
             {/* Top heading — left aligned, editorial */}
-            <div className="mb-8 sm:mb-10">
-              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#7a8575] mb-2 sm:mb-3 block">
+            <div className="mb-8">
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#7a8575] mb-2 block">
                 {companyName} • Product Category Focus
               </span>
-              <h3 className="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-neutral-900 leading-[1.08] sm:leading-[1.05]">
+              <h3 className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-tight">
                 the act:
               </h3>
-              <p className="text-xl sm:text-2xl md:text-3xl font-light italic text-neutral-400 mt-1 tracking-tight">
+              <p className="text-xl sm:text-2xl font-light italic text-neutral-400 mt-1 tracking-tight">
                 Skincare — Radiant Skin Everyday
               </p>
-              <p className="mt-3 sm:mt-5 text-neutral-500 text-xs sm:text-[15px] max-w-md leading-relaxed">
+              <p className="mt-3 text-neutral-500 text-xs sm:text-[15px] max-w-md leading-relaxed">
                 Everyday personal care &amp; skincare essentials (Net Wt. 30g) — an example of the consumer product categories {companyName} sources from brands and distributors for Amazon retail.
               </p>
             </div>
 
-            {/* Annotation layout — 3-col: left | big product | right */}
-            <div className="relative grid grid-cols-1 md:grid-cols-[1fr_340px_1fr] lg:grid-cols-[1fr_420px_1fr] gap-0 items-center min-h-0 md:min-h-[480px] lg:min-h-[540px]">
+            {/* Annotation layout — 3-col: left | product | right */}
+            <div className="relative grid grid-cols-1 md:grid-cols-[1fr_300px_1fr] lg:grid-cols-[1fr_360px_1fr] gap-0 items-center min-h-0 md:min-h-[420px] lg:min-h-[460px]">
 
               {/* LEFT annotations — groups 1,2,3 — dot then line then text */}
               <div className="hidden md:flex flex-col justify-center gap-12 lg:gap-18 items-end pr-6 lg:pr-10 h-full py-8">
@@ -215,9 +215,9 @@ export default function BrandShowcaseSection() {
 
               </div>
 
-              {/* CENTER — BIGGER product image, transparent PNG, no box */}
-              <div className="relative z-10 flex justify-center items-center py-4 sm:py-6 md:py-0">
-                <div className="w-48 sm:w-64 md:w-[320px] lg:w-[380px] aspect-[2/3] relative drop-shadow-[0_24px_40px_rgba(0,0,0,0.12)] sm:drop-shadow-[0_40px_60px_rgba(0,0,0,0.13)]">
+              {/* CENTER — balanced product image, transparent PNG */}
+              <div className="relative z-10 flex justify-center items-center py-4 md:py-0">
+                <div className="w-48 sm:w-60 md:w-[290px] lg:w-[340px] aspect-[2/3] relative drop-shadow-[0_24px_40px_rgba(0,0,0,0.12)]">
                   <Image
                     src="/showcase/the-act-tube.png"
                     alt="the act: Skincare — Radiant Skin Everyday"
