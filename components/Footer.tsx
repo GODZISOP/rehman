@@ -8,7 +8,7 @@ import { useSiteConfig } from "@/context/SiteConfigContext";
 export default function Footer() {
   const { config } = useSiteConfig();
   const companyName = config.companyName || "Rehman Global Trading LLC";
-  const ownerName = config.ownerFullName || config.ownerName || "Mr Ateeq ul Rehman";
+  const ownerName = config.ownerFullName || config.ownerName || "Mr Ateeq Ul Rehman";
   const email = config.email || "info@rehmanglobaltradingllc.com";
   const phone = config.phonePrimary || "0301 7457786";
   const phoneTel = config.phonePrimaryTel || "03017457786";
