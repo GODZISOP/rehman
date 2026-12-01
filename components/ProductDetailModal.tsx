@@ -2,27 +2,22 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { X, Star, ShieldCheck, Box, PackageCheck, TrendingUp, Check, ShoppingBag, ArrowUpRight } from "lucide-react";
+import { X, Box, Check, Bookmark, ArrowUpRight } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
 export default function ProductDetailModal() {
   const { selectedProduct, setSelectedProduct, addToCart } = useCart();
-  const [caseQuantity, setCaseQuantity] = useState(1);
   const [addedNotice, setAddedNotice] = useState(false);
 
   if (!selectedProduct) return null;
 
-  const marginPercent = Math.round(
-    ((selectedProduct.msrp - selectedProduct.wholesalePrice) / selectedProduct.msrp) * 100
-  );
-
   const handleAdd = () => {
-    addToCart(selectedProduct, caseQuantity);
+    addToCart(selectedProduct, 1);
     setAddedNotice(true);
     setTimeout(() => {
       setAddedNotice(false);
       setSelectedProduct(null);
-    }, 1200);
+    }, 1000);
   };
 
   return (
@@ -46,119 +41,66 @@ export default function ProductDetailModal() {
 
         <div className="grid grid-cols-1 md:grid-cols-12 max-h-[90vh] overflow-y-auto">
           
-          {/* Left: Product Image & Badges */}
+          {/* Left: Product Image & Category Info */}
           <div className="md:col-span-5 relative bg-white p-6 sm:p-8 flex flex-col justify-center items-center border-b md:border-b-0 md:border-r border-neutral-200/80">
-            <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-neutral-100 shadow-inner">
+            <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-[#f8f6f2]">
               <Image
                 src={selectedProduct.image}
                 alt={selectedProduct.name}
                 fill
-                className="object-cover object-center"
+                className="object-contain object-center p-4"
               />
             </div>
 
-            {/* Quick Spec Pills */}
             <div className="w-full mt-4 grid grid-cols-2 gap-2 text-center">
               <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200/70">
-                <span className="block text-[10px] text-neutral-400 font-semibold uppercase">Amazon ASIN</span>
-                <span className="text-xs font-bold text-neutral-800">{selectedProduct.asin}</span>
+                <span className="block text-[10px] text-neutral-400 font-semibold uppercase">Category</span>
+                <span className="text-xs font-bold text-neutral-800 capitalize">{selectedProduct.category}</span>
               </div>
               <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200/70">
-                <span className="block text-[10px] text-neutral-400 font-semibold uppercase">Profit Margin</span>
-                <span className="text-xs font-black text-emerald-600">+{marginPercent}% ROI</span>
+                <span className="block text-[10px] text-neutral-400 font-semibold uppercase">Format</span>
+                <span className="text-xs font-bold text-neutral-800">{selectedProduct.specs.size}</span>
               </div>
             </div>
           </div>
 
-          {/* Right: Detailed Wholesale Specs & Order Action */}
+          {/* Right: Product Overview & Inquiry Action */}
           <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              {/* Brand & Category */}
+              {/* Brand & Channel */}
               <div className="flex items-center gap-2 mb-2">
                 <span className="px-2.5 py-1 rounded-full bg-[#3d4537] text-white text-[10px] font-bold uppercase tracking-wider">
                   {selectedProduct.brand}
                 </span>
                 <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
-                  {selectedProduct.category} Catalog
+                  Amazon FBA Wholesale
                 </span>
               </div>
 
               {/* Title */}
-              <h2 className="text-xl sm:text-2xl font-bold text-neutral-900 leading-tight">
+              <h2 className="text-xl sm:text-2xl font-bold text-neutral-900 leading-tight capitalize">
                 {selectedProduct.name}
               </h2>
-
-              {/* Rating */}
-              <div className="flex items-center gap-2 mt-2">
-                <div className="flex items-center text-amber-500">
-                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                </div>
-                <span className="text-xs font-bold text-neutral-800">{selectedProduct.rating}</span>
-                <span className="text-xs text-neutral-400">({selectedProduct.reviewsCount.toLocaleString()} Amazon reviews)</span>
-              </div>
-
-              {/* Pricing Grid */}
-              <div className="mt-5 p-4 rounded-2xl bg-white border border-neutral-200/80 shadow-sm flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] uppercase font-bold text-neutral-400 block">Wholesale Cost</span>
-                  <span className="text-2xl font-black text-neutral-900">
-                    ${selectedProduct.wholesalePrice.toFixed(2)}
-                    <span className="text-xs font-normal text-neutral-500"> / unit</span>
-                  </span>
-                </div>
-                <div className="text-right">
-                  <span className="text-[10px] uppercase font-bold text-neutral-400 block">Amazon BuyBox MSRP</span>
-                  <span className="text-base font-bold text-neutral-500 line-through">
-                    ${selectedProduct.msrp.toFixed(2)}
-                  </span>
-                </div>
-              </div>
 
               {/* Description */}
               <p className="mt-4 text-xs sm:text-sm text-neutral-600 leading-relaxed">
                 {selectedProduct.description}
               </p>
 
-              {/* Verified Badges */}
-              <div className="mt-4 space-y-2">
-                <div className="flex items-center gap-2 text-xs text-neutral-700 font-medium">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                  <span>Guaranteed Brand LOA & Authentic Invoice for Ungating</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs text-neutral-700 font-medium">
-                  <PackageCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                  <span>Amazon FBA Prep (FNSKU, Polybag, Palletizing) Available</span>
-                </div>
+              {/* Info Row */}
+              <div className="mt-5 p-4 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-2.5">
                 <div className="flex items-center gap-2 text-xs text-neutral-700 font-medium">
                   <Box className="w-4 h-4 text-neutral-600 flex-shrink-0" />
-                  <span>Case Pack: {selectedProduct.specs.unitsPerCase} Units • Weight: {selectedProduct.specs.caseWeight}</span>
+                  <span>Rehman Global Trading LLC — Sourcing for Amazon FBA Retail</span>
                 </div>
+                <p className="text-[11px] text-neutral-500 leading-relaxed">
+                  Are you a brand or authorized distributor supplying this product line? Save this item or contact our sourcing team directly.
+                </p>
               </div>
             </div>
 
             {/* Bottom Actions */}
             <div className="mt-6 pt-5 border-t border-neutral-200 flex flex-col sm:flex-row items-center gap-3">
-              {/* Quantity */}
-              <div className="flex items-center justify-between w-full sm:w-auto border border-neutral-300 rounded-full px-4 py-2.5 bg-white">
-                <span className="text-xs text-neutral-500 mr-3">Cases:</span>
-                <select
-                  value={caseQuantity}
-                  onChange={(e) => setCaseQuantity(Number(e.target.value))}
-                  className="bg-transparent text-sm font-bold text-neutral-900 focus:outline-none cursor-pointer"
-                >
-                  {[1, 2, 5, 10, 20, 50].map((num) => (
-                    <option key={num} value={num}>
-                      {num} ({num * selectedProduct.specs.unitsPerCase} units)
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Add to Cart Button */}
               <button
                 onClick={handleAdd}
                 disabled={addedNotice}
@@ -171,15 +113,24 @@ export default function ProductDetailModal() {
                 {addedNotice ? (
                   <>
                     <Check className="w-4 h-4" />
-                    <span>Added Case Pack to PO!</span>
+                    <span>Saved to Inquiry List</span>
                   </>
                 ) : (
                   <>
-                    <ShoppingBag className="w-4 h-4" />
-                    <span>Add to Wholesale Cart</span>
+                    <Bookmark className="w-4 h-4" />
+                    <span>Save to Inquiry List</span>
                   </>
                 )}
               </button>
+
+              <a
+                href="#contact"
+                onClick={() => setSelectedProduct(null)}
+                className="w-full sm:w-auto py-3 px-6 rounded-full border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <span>Contact Team</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
             </div>
 
           </div>

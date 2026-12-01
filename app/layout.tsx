@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { SiteConfigProvider } from "@/context/SiteConfigContext";
 import { CartProvider } from "@/context/CartContext";
 import CartDrawer from "@/components/CartDrawer";
 import ProductDetailModal from "@/components/ProductDetailModal";
 
 export const metadata: Metadata = {
-  title: "Rehman Global Trading LLC | Authorized Amazon Brand Distributor",
-  description: "Official wholesale distribution, verified brand authorizations (LOAs), guaranteed ungating invoices, and seamless Amazon FBA prep and fulfillment.",
+  title: "Rehman Global Trading LLC | Amazon FBA Wholesale",
+  description: "Rehman Global Trading LLC — Amazon FBA Wholesale business sourcing products from brands and distributors for retail on Amazon.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
@@ -22,11 +23,13 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className="antialiased min-h-screen m-0 p-0 overflow-x-hidden bg-[#dedad3] text-neutral-900 selection:bg-neutral-900 selection:text-white">
-        <CartProvider>
-          {children}
-          <CartDrawer />
-          <ProductDetailModal />
-        </CartProvider>
+        <SiteConfigProvider>
+          <CartProvider>
+            {children}
+            <CartDrawer />
+            <ProductDetailModal />
+          </CartProvider>
+        </SiteConfigProvider>
       </body>
     </html>
   );

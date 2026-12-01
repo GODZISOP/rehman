@@ -148,7 +148,7 @@ export default function BrandShowcaseSection() {
             {/* Top heading — left aligned, editorial */}
             <div className="mb-8 sm:mb-10">
               <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#7a8575] mb-2 sm:mb-3 block">
-                Authorized Distributor • Amazon FBA Ready
+                Rehman Global Trading LLC • Product Category Focus
               </span>
               <h3 className="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-neutral-900 leading-[1.08] sm:leading-[1.05]">
                 the act:
@@ -157,8 +157,7 @@ export default function BrandShowcaseSection() {
                 Skincare — Radiant Skin Everyday
               </p>
               <p className="mt-3 sm:mt-5 text-neutral-500 text-xs sm:text-[15px] max-w-md leading-relaxed">
-                Premium skincare tube — lightweight, non-greasy formula. Net Wt. 30g.
-                Available for wholesale through Rehman Global Trading LLC with FBA prep &amp; LOA included.
+                Everyday personal care &amp; skincare essentials (Net Wt. 30g) — an example of the consumer product categories Rehman Global Trading LLC sources from brands and distributors for Amazon retail.
               </p>
             </div>
 
@@ -298,16 +297,16 @@ export default function BrandShowcaseSection() {
                 href="#products"
                 className="w-full xs:w-auto text-center px-6 sm:px-7 py-3 rounded-full bg-[#7a8575] hover:bg-[#687363] text-white text-xs sm:text-sm font-medium tracking-wide transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98]"
               >
-                Add to Wholesale Cart
+                Explore Product Focus
               </a>
               <a
                 href="#contact"
                 className="w-full xs:w-auto text-center px-6 sm:px-7 py-3 rounded-full border border-neutral-400/60 text-xs sm:text-sm font-medium text-neutral-700 hover:bg-neutral-100 transition-all duration-200 active:scale-[0.98]"
               >
-                Bulk Inquiry
+                Partner With Us
               </a>
               <div className="ml-auto hidden sm:flex flex-wrap gap-2">
-                {["FBA Ready", "LOA Included", "Net Wt. 30g"].map((tag) => (
+                {["Amazon FBA Wholesale", "Skincare Category", "Net Wt. 30g"].map((tag) => (
                   <span key={tag} className="px-3 py-1.5 rounded-full border border-neutral-300 text-[11px] font-medium text-neutral-500">
                     {tag}
                   </span>

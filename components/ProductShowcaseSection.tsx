@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { ShoppingBag, Eye, Star, Check, Sparkles } from "lucide-react";
+import { Bookmark, Eye, Check } from "lucide-react";
 import { Product } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import ScrollReveal from "./ScrollReveal";
@@ -15,101 +15,101 @@ const BEST_SELLERS: StudioItem[] = [
   {
     id: "studio-1",
     name: "illuminating dew essence",
-    tag: "ABSOLUTE",
+    tag: "SKINCARE",
     brand: "bare.",
     category: "skin",
-    wholesalePrice: 18.5,
-    msrp: 38.0,
-    asin: "B09X7K2M1L",
-    upc: "850021482910",
-    moq: 24,
-    rating: 4.9,
-    reviewsCount: 1420,
+    wholesalePrice: 0,
+    msrp: 0,
+    asin: "Category: Skincare",
+    upc: "Retail Portfolio",
+    moq: 1,
+    rating: 0,
+    reviewsCount: 0,
     image: "/products/studio/item-1.jpg",
-    description: "Cold-pressed botanical illumination elixir with organic squalane. High-velocity Amazon beauty best seller with +51% distributor margin.",
+    description: "Skincare serum & essence category sourced from authorized brand partners and distributors for Amazon retail.",
     inStock: true,
     fbaReady: true,
-    ungatingGuaranteed: true,
+    ungatingGuaranteed: false,
     specs: {
       size: "100ml / 3.4 fl oz",
-      caseWeight: "14.2 lbs",
-      unitsPerCase: 24,
-      shelfLife: "36 Months",
+      caseWeight: "Standard Retail Pack",
+      unitsPerCase: 1,
+      shelfLife: "Standard Brand Spec",
     },
   },
   {
     id: "studio-2",
     name: "purifying mineral mist",
-    tag: "DAY / TREATMENT",
+    tag: "DAILY CARE",
     brand: "Sage",
     category: "skin",
-    wholesalePrice: 16.0,
-    msrp: 34.0,
-    asin: "B08Z1N4P7Q",
-    upc: "850021482927",
-    moq: 24,
-    rating: 4.8,
-    reviewsCount: 2190,
+    wholesalePrice: 0,
+    msrp: 0,
+    asin: "Category: Facial Care",
+    upc: "Retail Portfolio",
+    moq: 1,
+    rating: 0,
+    reviewsCount: 0,
     image: "/products/studio/item-2.jpg",
-    description: "Ultra-fine calming hydration facial mist infused with mountain glacier minerals and niacinamide.",
+    description: "Facial hydration mist and daily skincare essentials sourced through brand & distributor partnerships.",
     inStock: true,
     fbaReady: true,
-    ungatingGuaranteed: true,
+    ungatingGuaranteed: false,
     specs: {
       size: "120ml / 4.0 fl oz",
-      caseWeight: "15.0 lbs",
-      unitsPerCase: 24,
-      shelfLife: "24 Months",
+      caseWeight: "Standard Retail Pack",
+      unitsPerCase: 1,
+      shelfLife: "Standard Brand Spec",
     },
   },
   {
     id: "studio-3",
     name: "super glow duo set",
-    tag: "NATURAL GLOW",
+    tag: "PERSONAL CARE",
     brand: "Sage Luxe",
     category: "sets",
-    wholesalePrice: 32.0,
-    msrp: 68.0,
-    asin: "B0BN4G8J1P",
-    upc: "850021482958",
-    moq: 12,
-    rating: 5.0,
-    reviewsCount: 980,
+    wholesalePrice: 0,
+    msrp: 0,
+    asin: "Category: Beauty Sets",
+    upc: "Retail Portfolio",
+    moq: 1,
+    rating: 0,
+    reviewsCount: 0,
     image: "/products/studio/item-3.jpg",
-    description: "Complete restorative duo: Botanical Nourishing Body Oil pump bottle and concentrated Glow Elixir rollerball.",
+    description: "Multi-item skincare and body care bundles managed in our Amazon FBA retail catalog.",
     inStock: true,
     fbaReady: true,
-    ungatingGuaranteed: true,
+    ungatingGuaranteed: false,
     specs: {
-      size: "200ml + 30ml Roller",
-      caseWeight: "16.8 lbs",
-      unitsPerCase: 12,
-      shelfLife: "24 Months",
+      size: "200ml + 30ml",
+      caseWeight: "Standard Retail Pack",
+      unitsPerCase: 1,
+      shelfLife: "Standard Brand Spec",
     },
   },
   {
     id: "studio-4",
     name: "barrier recovery daily oil",
-    tag: "DEFENCE",
+    tag: "ESSENTIALS",
     brand: "bare.",
     category: "skin",
-    wholesalePrice: 19.5,
-    msrp: 42.0,
-    asin: "B0C1M9P3K8",
-    upc: "850021482965",
-    moq: 24,
-    rating: 4.9,
-    reviewsCount: 1650,
+    wholesalePrice: 0,
+    msrp: 0,
+    asin: "Category: Skin Oil",
+    upc: "Retail Portfolio",
+    moq: 1,
+    rating: 0,
+    reviewsCount: 0,
     image: "/products/studio/item-4.jpg",
-    description: "Intense barrier defense treatment oil formulated with rosehip, cold-pressed chia seed, and pure ceramide complex.",
+    description: "Daily skincare oil category focused on consistent inventory purchasing from authorized suppliers.",
     inStock: true,
     fbaReady: true,
-    ungatingGuaranteed: true,
+    ungatingGuaranteed: false,
     specs: {
       size: "50ml / 1.7 fl oz",
-      caseWeight: "11.5 lbs",
-      unitsPerCase: 24,
-      shelfLife: "36 Months",
+      caseWeight: "Standard Retail Pack",
+      unitsPerCase: 1,
+      shelfLife: "Standard Brand Spec",
     },
   },
 ];
@@ -118,101 +118,101 @@ const SETS_ITEMS: StudioItem[] = [
   {
     id: "studio-3-set",
     name: "super glow duo set",
-    tag: "NATURAL GLOW",
+    tag: "GIFT & DUO",
     brand: "Sage Luxe",
     category: "sets",
-    wholesalePrice: 32.0,
-    msrp: 68.0,
-    asin: "B0BN4G8J1P",
-    upc: "850021482958",
-    moq: 12,
-    rating: 5.0,
-    reviewsCount: 980,
+    wholesalePrice: 0,
+    msrp: 0,
+    asin: "Category: Skincare Sets",
+    upc: "Retail Portfolio",
+    moq: 1,
+    rating: 0,
+    reviewsCount: 0,
     image: "/products/studio/item-3.jpg",
-    description: "Complete restorative duo: Botanical Nourishing Body Oil pump bottle and concentrated Glow Elixir rollerball.",
+    description: "Coordinated skincare duo sets sourced from authorized distributors for Amazon FBA retail.",
     inStock: true,
     fbaReady: true,
-    ungatingGuaranteed: true,
+    ungatingGuaranteed: false,
     specs: {
-      size: "200ml + 30ml Roller",
-      caseWeight: "16.8 lbs",
-      unitsPerCase: 12,
-      shelfLife: "24 Months",
+      size: "200ml + 30ml",
+      caseWeight: "Standard Retail Pack",
+      unitsPerCase: 1,
+      shelfLife: "Standard Brand Spec",
     },
   },
   {
     id: "studio-set-box",
     name: "ultimate 4-step barrier gift set",
-    tag: "BARRIER BUNDLE",
+    tag: "CURATED SET",
     brand: "Sage Luxe",
     category: "sets",
-    wholesalePrice: 24.0,
-    msrp: 75.0,
-    asin: "B0BN4G8J1P",
-    upc: "850021482958",
-    moq: 12,
-    rating: 5.0,
-    reviewsCount: 890,
+    wholesalePrice: 0,
+    msrp: 0,
+    asin: "Category: Gift Sets",
+    upc: "Retail Portfolio",
+    moq: 1,
+    rating: 0,
+    reviewsCount: 0,
     image: "/products/cat-sets.jpg",
-    description: "Luxury embossed rigid gift box containing Cleanser, Serum, Cream, and Gua Sha stone. High holiday sales velocity.",
+    description: "Multi-piece beauty gift sets purchased from brand suppliers for Amazon marketplace retail.",
     inStock: true,
     fbaReady: true,
-    ungatingGuaranteed: true,
+    ungatingGuaranteed: false,
     specs: {
       size: "4-Piece Set",
-      caseWeight: "18.0 lbs",
-      unitsPerCase: 12,
-      shelfLife: "24 Months",
+      caseWeight: "Standard Retail Pack",
+      unitsPerCase: 1,
+      shelfLife: "Standard Brand Spec",
     },
   },
   {
     id: "studio-set-ceramide",
     name: "ceramide soufflé & mist duo",
-    tag: "HYDRATION SET",
+    tag: "HYDRATION",
     brand: "bare.",
     category: "sets",
-    wholesalePrice: 26.5,
-    msrp: 62.0,
-    asin: "B09L5T8V2X",
-    upc: "850021482934",
-    moq: 16,
-    rating: 4.9,
-    reviewsCount: 1120,
+    wholesalePrice: 0,
+    msrp: 0,
+    asin: "Category: Body & Face",
+    upc: "Retail Portfolio",
+    moq: 1,
+    rating: 0,
+    reviewsCount: 0,
     image: "/products/cat-body.jpg",
-    description: "Multi-ceramide lipid repair cream combined with mineral face mist for total hydration regimen.",
+    description: "Body cream and facial mist product line represented within our Amazon FBA wholesale business.",
     inStock: true,
     fbaReady: true,
-    ungatingGuaranteed: true,
+    ungatingGuaranteed: false,
     specs: {
       size: "200ml + 120ml",
-      caseWeight: "15.2 lbs",
-      unitsPerCase: 16,
-      shelfLife: "30 Months",
+      caseWeight: "Standard Retail Pack",
+      unitsPerCase: 1,
+      shelfLife: "Standard Brand Spec",
     },
   },
   {
     id: "studio-set-polish",
     name: "botanical polish & butter set",
-    tag: "BODY RITUAL",
+    tag: "BODY CARE",
     brand: "bare.",
     category: "sets",
-    wholesalePrice: 21.0,
-    msrp: 52.0,
-    asin: "B09X7K2M1L",
-    upc: "850021482910",
-    moq: 20,
-    rating: 4.9,
-    reviewsCount: 1350,
+    wholesalePrice: 0,
+    msrp: 0,
+    asin: "Category: Body Care",
+    upc: "Retail Portfolio",
+    moq: 1,
+    rating: 0,
+    reviewsCount: 0,
     image: "/products/scrub-open.jpg",
-    description: "Finely milled walnut polish paired with whipped raw shea butter soufflé for smooth, nourished skin.",
+    description: "Exfoliating body care products sourced directly from brands and authorized distributors.",
     inStock: true,
     fbaReady: true,
-    ungatingGuaranteed: true,
+    ungatingGuaranteed: false,
     specs: {
       size: "280g + 150g",
-      caseWeight: "17.0 lbs",
-      unitsPerCase: 20,
-      shelfLife: "36 Months",
+      caseWeight: "Standard Retail Pack",
+      unitsPerCase: 1,
+      shelfLife: "Standard Brand Spec",
     },
   },
 ];
@@ -237,7 +237,7 @@ export default function ProductShowcaseSection() {
       <div className="max-w-[1400px] mx-auto flex flex-col gap-8 sm:gap-14">
 
         {/* ========================================================
-            HEADER: "● best sellers    sets" EXACTLY like reference screenshot
+            HEADER: "● best sellers    sets"
             ======================================================== */}
         <ScrollReveal direction="up">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
@@ -281,10 +281,10 @@ export default function ProductShowcaseSection() {
 
             </div>
 
-            {/* Subtle B2B notice */}
+            {/* Subtle factual note */}
             <div className="flex items-center gap-2 text-[11px] sm:text-xs text-neutral-500">
               <span className="w-1.5 h-1.5 rounded-full bg-[#7a8575] flex-shrink-0" />
-              <span className="tracking-wide">Direct Authorized Distribution • Fast Amazon AWD / FC Dispatch</span>
+              <span className="tracking-wide">Rehman Global Trading LLC • Amazon FBA Wholesale Categories</span>
             </div>
 
           </div>
@@ -297,7 +297,6 @@ export default function ProductShowcaseSection() {
           <div className="grid grid-cols-2 lg:grid-cols-4 border-y border-neutral-300/40 divide-x divide-y lg:divide-y-0 divide-neutral-300/40">
             {currentItems.map((item, idx) => {
               const isAdded = recentlyAddedId === item.id;
-              const margin = Math.round(((item.msrp - item.wholesalePrice) / item.msrp) * 100);
 
               return (
                 <div
@@ -306,16 +305,14 @@ export default function ProductShowcaseSection() {
                   className="group relative flex flex-col justify-between py-6 sm:py-10 px-2.5 xs:px-4 sm:px-6 lg:px-8 cursor-pointer transition-colors hover:bg-neutral-900/[0.015]"
                 >
                   {/* TOP: Category tag in crisp small uppercase */}
-                  <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-1 mb-2 sm:mb-6">
+                  <div className="flex items-center justify-between gap-1 mb-2 sm:mb-6">
                     <span className="text-[9px] xs:text-[10px] sm:text-[11px] font-bold tracking-[0.14em] sm:tracking-[0.18em] text-neutral-500 uppercase truncate">
                       {item.tag}
                     </span>
-                    <span className="text-[8.5px] xs:text-[9px] font-semibold text-emerald-800 bg-emerald-700/10 px-1.5 py-0.5 rounded-full self-start xs:self-auto flex-shrink-0">
-                      +{margin}%
-                    </span>
+                    <Eye className="w-3.5 h-3.5 text-neutral-400 group-hover:text-neutral-700 transition-colors flex-shrink-0" />
                   </div>
 
-                  {/* CENTER: Studio Bottle Image — controlled, sleek, NOT huge */}
+                  {/* CENTER: Studio Bottle Image */}
                   <div className="relative w-full h-[160px] xs:h-[190px] sm:h-[240px] md:h-[280px] lg:h-[300px] flex items-center justify-center my-2 sm:my-4">
                     <div className="relative w-full h-full max-w-[130px] xs:max-w-[150px] sm:max-w-[190px] flex items-center justify-center">
                       <Image
@@ -329,24 +326,17 @@ export default function ProductShowcaseSection() {
                     </div>
                   </div>
 
-                  {/* BOTTOM: Minimal Title & Price + Add Button */}
+                  {/* BOTTOM: Minimal Title & Category + Save Button */}
                   <div className="mt-2 sm:mt-6 flex flex-col items-center text-center gap-1.5 sm:gap-2">
-                    {/* Lowercase elegant title */}
                     <h4 className="text-[11.5px] xs:text-[13px] sm:text-[14px] font-normal text-neutral-800 tracking-normal hover:text-neutral-950 transition-colors line-clamp-1 sm:line-clamp-none">
                       {item.name}
                     </h4>
 
-                    {/* Price row */}
-                    <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] xs:text-[12px] sm:text-[13px] text-neutral-500 font-mono">
-                      <span className="font-semibold text-neutral-900">
-                        ${item.wholesalePrice.toFixed(2)}
-                      </span>
-                      <span className="line-through text-neutral-400 text-[10px] sm:text-xs">
-                        ${item.msrp.toFixed(2)}
-                      </span>
+                    <div className="text-[11px] sm:text-[12px] text-neutral-500">
+                      <span>{item.specs.size}</span>
                     </div>
 
-                    {/* Quick Add action button */}
+                    {/* Quick Save for Inquiry action button */}
                     <div className="mt-1.5 sm:mt-2 w-full flex justify-center">
                       <button
                         onClick={(e) => handleQuickAdd(item, e)}
@@ -359,12 +349,12 @@ export default function ProductShowcaseSection() {
                         {isAdded ? (
                           <>
                             <Check className="w-3 h-3 flex-shrink-0" />
-                            <span>Added</span>
+                            <span>Saved</span>
                           </>
                         ) : (
                           <>
-                            <ShoppingBag className="w-3 h-3 flex-shrink-0" />
-                            <span>Add Case</span>
+                            <Bookmark className="w-3 h-3 flex-shrink-0" />
+                            <span>Save to Inquiry</span>
                           </>
                         )}
                       </button>
@@ -378,7 +368,7 @@ export default function ProductShowcaseSection() {
         </ScrollReveal>
 
         {/* ========================================================
-            BOTTOM SLIDER / PROGRESS INDICATOR (Matching screenshot)
+            BOTTOM SLIDER INDICATOR
             ======================================================== */}
         <div className="flex flex-col items-center gap-6 pt-2">
           
@@ -391,19 +381,19 @@ export default function ProductShowcaseSection() {
             />
           </div>
 
-          {/* Quick wholesale info row */}
+          {/* Factual model summary row */}
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-[11px] text-neutral-500">
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-neutral-400" />
-              Direct Brand Invoices
+              Amazon FBA Wholesale
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-neutral-400" />
-              Ungating LOA Included
+              Sourcing From Brands &amp; Distributors
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-neutral-400" />
-              72hr Dispatch to Amazon FBA
+              Rehman Global Trading LLC
             </span>
           </div>
 

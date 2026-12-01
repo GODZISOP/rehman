@@ -1,33 +1,46 @@
 "use client";
 
 import React from "react";
-import { ShieldCheck, Truck, Package, CheckCircle2, ArrowRight, FileCheck, Layers } from "lucide-react";
+import { ShieldCheck, Truck, CheckCircle2, ArrowRight, FileCheck, Layers } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
+import { useSiteConfig } from "@/context/SiteConfigContext";
 
 export default function FbaSection() {
+  const { config } = useSiteConfig();
+  const aboutCards = config.about?.cards || [];
+  const companyName = config.companyName || "Rehman Global Trading LLC";
+
   const steps = [
     {
       step: "01",
-      title: "Direct Brand Allocation",
-      desc: "Authorized purchasing from official brand factories with valid commercial invoices matching your Rehman Global account.",
+      title: aboutCards[0]?.title || "Finding Brands & Distributors",
+      desc:
+        aboutCards[0]?.description ||
+        "We research and reach out to brands, suppliers, and authorized distributors to build direct purchasing partnerships.",
       icon: FileCheck,
     },
     {
       step: "02",
-      title: "Full FBA & AWD Prep",
-      desc: "Our automated warehouse inspects, applies FNSKU barcodes, polybags, bundle-labels, and palletizes to Amazon specs.",
+      title: aboutCards[1]?.title || "Wholesale Purchasing",
+      desc:
+        aboutCards[1]?.description ||
+        "We purchase inventory directly from approved brands and distributors for our own Amazon FBA Wholesale operations.",
       icon: Layers,
     },
     {
       step: "03",
-      title: "Guaranteed Ungating Support",
-      desc: "We provide compliant manufacturer LOAs and packing slips with 100% approval rate for gated categories and brands.",
+      title: aboutCards[2]?.title || "Amazon FBA Retail",
+      desc:
+        aboutCards[2]?.description ||
+        "We manage our own product listings and sell directly on Amazon using Fulfillment by Amazon (FBA).",
       icon: ShieldCheck,
     },
     {
       step: "04",
-      title: "Direct Amazon Dispatch",
-      desc: "Scheduled LTL/FTL carrier appointments into Amazon AWD and regional Fulfillment Centers within 48-72 hours.",
+      title: "Long-Term Brand Growth",
+      desc:
+        config.about?.sourcingNote ||
+        "We focus on reliable replenishment and maintaining consistent brand representation on Amazon.",
       icon: Truck,
     },
   ];
@@ -39,17 +52,18 @@ export default function FbaSection() {
         {/* Header */}
         <ScrollReveal direction="up" className="flex flex-col items-center text-center max-w-2xl mx-auto">
           <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-neutral-500 block mb-2">
-            Turnkey Distribution Infrastructure
+            Our Business Model
           </span>
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-neutral-900 tracking-tight leading-tight">
-            Seamless FBA Prep &amp; Guaranteed Brand Ungating
+            How We Work in Amazon FBA Wholesale
           </h2>
           <p className="mt-3 sm:mt-4 text-xs sm:text-base text-neutral-600 leading-relaxed">
-            Eliminate middleman friction. Rehman Global Trading LLC handles everything from brand authorization documentation to final delivery at Amazon fulfillment centers.
+            {config.about?.mission ||
+              `${companyName} is an Amazon FBA Wholesale business. We do not supply other sellers — we partner with brands and distributors to purchase inventory and run our business on Amazon.`}
           </p>
         </ScrollReveal>
 
-        {/* 4 Feature Steps Grid */}
+        {/* 4 Process Steps Grid */}
         <div id="ungating" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {steps.map((st, idx) => {
             const Icon = st.icon;
@@ -82,7 +96,7 @@ export default function FbaSection() {
 
                   <div className="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-neutral-100 flex items-center gap-1.5 text-xs font-bold text-neutral-800">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Amazon Compliant</span>
+                    <span>Amazon FBA Wholesale</span>
                   </div>
                 </div>
               </ScrollReveal>
@@ -95,10 +109,10 @@ export default function FbaSection() {
           <div className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-[#2d3329] text-white flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6 shadow-xl">
             <div className="max-w-xl text-center md:text-left">
               <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest block mb-1">
-                Need immediate category ungating?
+                Brands &amp; Authorized Distributors
               </span>
               <h3 className="text-lg sm:text-2xl font-bold leading-tight">
-                Get official brand authorization LOAs and direct invoices for your seller account.
+                Looking for a reliable Amazon FBA Wholesale buyer for your brand or catalog?
               </h3>
             </div>
 
@@ -106,7 +120,7 @@ export default function FbaSection() {
               href="#contact"
               className="px-7 py-3.5 rounded-full bg-white text-neutral-900 hover:bg-neutral-100 text-xs sm:text-sm font-bold tracking-wide shadow-md transition-all flex items-center gap-2 flex-shrink-0"
             >
-              <span>Request Ungating Pack</span>
+              <span>Connect With Us</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>

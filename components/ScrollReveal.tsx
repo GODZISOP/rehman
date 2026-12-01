@@ -15,32 +15,73 @@ export default function ScrollReveal({
   className = "",
   delay = 0,
   direction = "up",
-  threshold = 0.15,
+  threshold = 0,
 }: ScrollRevealProps) {
   const [isVisible, setIsVisible] = useState(false);
   const elementRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      {
-        threshold,
-        rootMargin: "0px 0px -40px 0px",
-      }
-    );
-
     const current = elementRef.current;
-    if (current) {
+    if (!current) {
+      setIsVisible(true);
+      return;
+    }
+
+    const checkAndReveal = () => {
+      if (!elementRef.current) return false;
+      const rect = elementRef.current.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 180 && rect.bottom >= -180) {
+        setIsVisible(true);
+        return true;
+      }
+      if (rect.top < 0) {
+        // Already scrolled past
+        setIsVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (checkAndReveal()) return;
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 180) {
+            setIsVisible(true);
+            observer?.disconnect();
+          }
+        },
+        {
+          threshold,
+          rootMargin: "180px 0px 180px 0px",
+        }
+      );
       observer.observe(current);
     }
 
+    const onScroll = () => {
+      if (checkAndReveal()) {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+        observer?.disconnect();
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    // Failsafe: never stay invisible longer than 1.2s if user is near or browser skips observer
+    const failsafe = window.setTimeout(() => {
+      checkAndReveal();
+    }, 350);
+
     return () => {
-      if (current) observer.unobserve(current);
+      observer?.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.clearTimeout(failsafe);
     };
   }, [threshold]);
 
@@ -49,13 +90,13 @@ export default function ScrollReveal({
 
     switch (direction) {
       case "up":
-        return "opacity-0 translate-y-8 sm:translate-y-12";
+        return "opacity-0 translate-y-6 sm:translate-y-8";
       case "down":
-        return "opacity-0 -translate-y-8 sm:-translate-y-12";
+        return "opacity-0 -translate-y-6 sm:-translate-y-8";
       case "left":
-        return "opacity-0 translate-x-8 sm:translate-x-12";
+        return "opacity-0 translate-x-6 sm:translate-x-8";
       case "right":
-        return "opacity-0 -translate-x-8 sm:-translate-x-12";
+        return "opacity-0 -translate-x-6 sm:-translate-x-8";
       case "scale":
         return "opacity-0 scale-95";
       case "fade":
@@ -68,7 +109,7 @@ export default function ScrollReveal({
     <div
       ref={elementRef}
       style={{
-        transitionDuration: "800ms",
+        transitionDuration: "650ms",
         transitionDelay: `${delay}ms`,
         transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
       }}
