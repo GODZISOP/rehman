@@ -15,11 +15,10 @@ export default function Logo({ variant = "dark" }: LogoProps) {
   const rawName = config.companyName || "Rehman Global Trading LLC";
   const primaryColor = isLight
     ? "#f5f2eb"
-    : config.theme?.primaryNavy || "#163020";
-  const goldStart = "#c98e1f";
-  const goldEnd = "#efc35a";
+    : config.theme?.primaryNavy || "#113422";
+  const goldStart = "#e39d12";
+  const goldEnd = "#f7c22e";
 
-  // Split company name cleanly into two lines matching "Rehman Global" / "Trading LLC"
   const words = rawName.trim().split(/\s+/);
   const line1 = words.length > 2 ? words.slice(0, 2).join(" ") : rawName;
   const line2 = words.length > 2 ? words.slice(2).join(" ") : "";
@@ -41,89 +40,59 @@ export default function Logo({ variant = "dark" }: LogoProps) {
 
   return (
     <div className="inline-flex items-center gap-2.5 sm:gap-3.5 select-none group">
-      {/* Custom RG + Globe + Gold Swoosh Monogram */}
+      {/* Exact RG + Globe + Dual Gold Swoosh Monogram matching the box logo */}
       <svg
-        viewBox="0 0 124 78"
+        viewBox="0 0 138 102"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-[62px] h-[39px] sm:w-[78px] sm:h-[49px] flex-shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
+        className="w-[66px] h-[49px] sm:w-[82px] sm:h-[60px] flex-shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id={`rg-gold-${variant}`} x1="6" y1="48" x2="118" y2="28" gradientUnits="userSpaceOnUse">
+          <linearGradient id={`rg-gold-a-${variant}`} x1="2" y1="80" x2="105" y2="48" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor={goldStart} />
+            <stop offset="55%" stopColor={goldEnd} />
+            <stop offset="100%" stopColor={goldStart} />
+          </linearGradient>
+          <linearGradient id={`rg-gold-b-${variant}`} x1="72" y1="78" x2="132" y2="38" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor={goldStart} />
             <stop offset="55%" stopColor={goldEnd} />
             <stop offset="100%" stopColor={goldStart} />
           </linearGradient>
         </defs>
 
-        {/* Gold back-arc behind letters */}
+        {/* Sweeping Serif 'R' with graceful curved lower leg */}
         <path
-          d="M11 49 C22 25, 86 20, 114 39"
-          stroke={`url(#rg-gold-${variant})`}
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          opacity="0.35"
-          fill="none"
+          d="M11 16 H39 C54 16 62 23 62 34 C62 43 56 49 46 51.5 C53 56 60 68 72 86 C64 81 55 71 45 57 C41 52 38 51 32 51 H27 V84 L33 86 V89 H10 V86 L16 84 V21 L10 19 V16 Z M27 23 V44 H37 C46 44 51 40 51 33.5 C51 27 46 23 37 23 H27 Z"
+          fill={primaryColor}
         />
 
-        {/* Serif 'R' */}
-        <text
-          x="6"
-          y="56"
+        {/* Sweeping Serif 'G' arching over and under with right T-bar serif */}
+        <path
+          d="M44 21 C57 11 77 7 97 10 C102 11 107 12 111 13 L113 8 L115 26 L112 26 C106 18 96 14 82 14 C61 14 48 29 48 51 C48 73 63 87 84 87 C92 87 98 85 102 82 V61 L93 58 V55 H120 V58 L113 61 V85 C104 92 92 95 79 95 C52 95 36 77 36 52 C36 39 39 29 44 21 Z"
           fill={primaryColor}
-          fontFamily="Georgia, 'Times New Roman', serif"
-          fontWeight="700"
-          fontSize="58"
-          letterSpacing="-2"
-        >
-          R
-        </text>
+        />
 
-        {/* Serif 'G' interlocked to the right */}
-        <text
-          x="42"
-          y="63"
-          fill={primaryColor}
-          fontFamily="Georgia, 'Times New Roman', serif"
-          fontWeight="700"
-          fontSize="58"
-          letterSpacing="-2"
-        >
-          G
-        </text>
-
-        {/* Wireframe Globe inside the upper-center cavity of 'G' */}
-        <g transform="translate(65, 22)" stroke={primaryColor} strokeWidth="1.4" fill="none">
-          <circle cx="11" cy="11" r="10.2" fill={isLight ? "#181d15" : "#eeeae3"} fillOpacity="0.65" />
-          <ellipse cx="11" cy="11" rx="5" ry="10.2" />
-          <line x1="11" y1="0.8" x2="11" y2="21.2" />
-          <line x1="1" y1="11" x2="21" y2="11" />
-          <path d="M2.8 6.2 C6.5 8, 15.5 8, 19.2 6.2" />
-          <path d="M2.8 15.8 C6.5 14, 15.5 14, 19.2 15.8" />
+        {/* Wireframe Globe inside 'G' */}
+        <g transform="translate(65, 22)" stroke={primaryColor} strokeWidth="2.1" fill="none">
+          <circle cx="20" cy="20" r="18.5" />
+          <ellipse cx="20" cy="20" rx="9" ry="18.5" />
+          <line x1="20" y1="1.5" x2="20" y2="38.5" />
+          <line x1="1.5" y1="20" x2="38.5" y2="20" />
+          <path d="M5.5 10.5 C12 13.5, 28 13.5, 34.5 10.5" />
+          <path d="M5.5 29.5 C12 26.5, 28 26.5, 34.5 29.5" />
         </g>
 
-        {/* Sweeping Gold Orbit Swoosh across R & G with arrow accent */}
+        {/* Gold Orbit Swoosh 1: Sweeping from lower-left across R & G */}
         <path
-          d="M5 47 C24 31, 68 31, 113 43 C90 36, 48 36, 9 50 Z"
-          fill={`url(#rg-gold-${variant})`}
+          d="M3 80 C-2 66, 18 52, 54 47 C77 44, 96 46, 108 50 C92 50, 72 51, 50 56 C22 62, 6 73, 10 85 C6 84, 4 82, 3 80 Z"
+          fill={`url(#rg-gold-a-${variant})`}
         />
+
+        {/* Gold Orbit Swoosh 2: Wrapping around the right side & back under G */}
         <path
-          d="M84 36 L91 34.5 L88.5 39.5"
-          stroke={`url(#rg-gold-${variant})`}
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="none"
-        />
-        {/* Subtle lower tail on left for circular orbit feel */}
-        <path
-          d="M8 50 C4 53, 5 57, 13 58"
-          stroke={`url(#rg-gold-${variant})`}
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          fill="none"
-          opacity="0.7"
+          d="M115 36 C133 41, 137 52, 126 63 C114 75, 91 81, 69 80 C88 76, 108 69, 118 58 C126 49, 123 41, 115 36 Z"
+          fill={`url(#rg-gold-b-${variant})`}
         />
       </svg>
 
