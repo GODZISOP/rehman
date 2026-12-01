@@ -1,29 +1,31 @@
-<svg viewBox="0 0 360 102" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 374 102" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="rg-gold-a" x1="2" y1="80" x2="105" y2="48" gradientUnits="userSpaceOnUse">
+    <linearGradient id="rg-gold-a" x1="2" y1="80" x2="118" y2="48" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#e39d12" />
       <stop offset="55%" stop-color="#f7c22e" />
       <stop offset="100%" stop-color="#e39d12" />
     </linearGradient>
-    <linearGradient id="rg-gold-b" x1="72" y1="78" x2="132" y2="38" gradientUnits="userSpaceOnUse">
+    <linearGradient id="rg-gold-b" x1="84" y1="78" x2="146" y2="38" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#e39d12" />
       <stop offset="55%" stop-color="#f7c22e" />
       <stop offset="100%" stop-color="#e39d12" />
     </linearGradient>
   </defs>
   <path d="M11 16 H39 C54 16 62 23 62 34 C62 43 56 49 46 51.5 C53 56 60 68 72 86 C64 81 55 71 45 57 C41 52 38 51 32 51 H27 V84 L33 86 V89 H10 V86 L16 84 V21 L10 19 V16 Z M27 23 V44 H37 C46 44 51 40 51 33.5 C51 27 46 23 37 23 H27 Z" fill="#113422" />
-  <path d="M44 21 C57 11 77 7 97 10 C102 11 107 12 111 13 L113 8 L115 26 L112 26 C106 18 96 14 82 14 C61 14 48 29 48 51 C48 73 63 87 84 87 C92 87 98 85 102 82 V61 L93 58 V55 H120 V58 L113 61 V85 C104 92 92 95 79 95 C52 95 36 77 36 52 C36 39 39 29 44 21 Z" fill="#113422" />
-  <g transform="translate(65, 22)" stroke="#113422" stroke-width="2.1" fill="none">
-    <circle cx="20" cy="20" r="18.5" />
-    <ellipse cx="20" cy="20" rx="9" ry="18.5" />
-    <line x1="20" y1="1.5" x2="20" y2="38.5" />
-    <line x1="1.5" y1="20" x2="38.5" y2="20" />
-    <path d="M5.5 10.5 C12 13.5, 28 13.5, 34.5 10.5" />
-    <path d="M5.5 29.5 C12 26.5, 28 26.5, 34.5 29.5" />
+  <g transform="translate(14, 0)">
+    <path d="M44 21 C57 11 77 7 97 10 C102 11 107 12 111 13 L113 8 L115 26 L112 26 C106 18 96 14 82 14 C61 14 48 29 48 51 C48 73 63 87 84 87 C92 87 98 85 102 82 V61 L93 58 V55 H120 V58 L113 61 V85 C104 92 92 95 79 95 C52 95 36 77 36 52 C36 39 39 29 44 21 Z" fill="#113422" />
+    <g transform="translate(65, 22)" stroke="#113422" stroke-width="2.1" fill="none">
+      <circle cx="20" cy="20" r="18.5" />
+      <ellipse cx="20" cy="20" rx="9" ry="18.5" />
+      <line x1="20" y1="1.5" x2="20" y2="38.5" />
+      <line x1="1.5" y1="20" x2="38.5" y2="20" />
+      <path d="M5.5 10.5 C12 13.5, 28 13.5, 34.5 10.5" />
+      <path d="M5.5 29.5 C12 26.5, 28 26.5, 34.5 29.5" />
+    </g>
   </g>
-  <path d="M3 80 C-2 66, 18 52, 54 47 C77 44, 96 46, 108 50 C92 50, 72 51, 50 56 C22 62, 6 73, 10 85 C6 84, 4 82, 3 80 Z" fill="url(#rg-gold-a)" />
-  <path d="M115 36 C133 41, 137 52, 126 63 C114 75, 91 81, 69 80 C88 76, 108 69, 118 58 C126 49, 123 41, 115 36 Z" fill="url(#rg-gold-b)" />
-  <line x1="150" y1="20" x2="150" y2="82" stroke="#113422" stroke-width="1.8" stroke-linecap="round" opacity="0.75" />
-  <text x="166" y="46" fill="#113422" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="25">Rehman Global</text>
-  <text x="166" y="74" fill="#113422" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="25">Trading LLC</text>
+  <path d="M3 80 C-2 66, 20 52, 62 47 C88 44, 108 46, 122 50 C104 50, 82 51, 56 56 C24 62, 6 73, 10 85 C6 84, 4 82, 3 80 Z" fill="url(#rg-gold-a)" />
+  <path d="M129 36 C147 41, 151 52, 140 63 C128 75, 105 81, 83 80 C102 76, 122 69, 132 58 C140 49, 137 41, 129 36 Z" fill="url(#rg-gold-b)" />
+  <line x1="164" y1="20" x2="164" y2="82" stroke="#113422" stroke-width="1.8" stroke-linecap="round" opacity="0.75" />
+  <text x="180" y="46" fill="#113422" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="25">Rehman Global</text>
+  <text x="180" y="74" fill="#113422" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="25">Trading LLC</text>
 </svg>
