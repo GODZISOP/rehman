@@ -1137,8 +1137,28 @@ export default function AdminPanel({ onExitAdmin }) {
               </div>
 
               <div className="adm-form-grid">
+                <div className="adm-field">
+                  <label className="adm-label">3.1 Section Top Eyebrow</label>
+                  <input
+                    className="adm-input"
+                    placeholder="Scope of Services & Operations"
+                    value={draftConfig.about?.eyebrow || ''}
+                    onChange={(e) => updateConfigField('about.eyebrow', e.target.value)}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">3.2 Section Heading</label>
+                  <input
+                    className="adm-input"
+                    placeholder="Wholesale Trade, E-Commerce & Product Sourcing"
+                    value={draftConfig.about?.heading || ''}
+                    onChange={(e) => updateConfigField('about.heading', e.target.value)}
+                  />
+                </div>
+
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">3.1 Company Scope / Mission Statement</label>
+                  <label className="adm-label">3.3 Company Scope / Mission Statement</label>
                   <textarea
                     className="adm-textarea"
                     rows={4}
@@ -1152,11 +1172,11 @@ export default function AdminPanel({ onExitAdmin }) {
 
                 <div className="adm-field adm-field-full">
                   <label className="adm-label" style={{ marginBottom: '4px' }}>
-                    3.2 Four Core Service Cards (01 to 04)
+                    3.4 Four Core Service Cards (01 to 04)
                   </label>
                   <div className="adm-form-grid" style={{ gap: '12px' }}>
                     {[0, 1, 2, 3].map((idx) => {
-                      const card = draftConfig.about?.cards?.[idx] || { title: '', description: '' };
+                      const card = draftConfig.about?.cards?.[idx] || { title: '', description: '', badge: '' };
                       return (
                         <div key={idx} className="adm-subblock">
                           <div className="adm-subblock-title">Card 0{idx + 1}</div>
@@ -1174,11 +1194,47 @@ export default function AdminPanel({ onExitAdmin }) {
                               value={card.description || ''}
                               onChange={(e) => updateAboutCard(idx, 'description', e.target.value)}
                             />
+                            <input
+                              className="adm-input"
+                              placeholder="Bottom Badge (e.g. Consumer Goods & Lawful Products)"
+                              value={card.badge || ''}
+                              onChange={(e) => updateAboutCard(idx, 'badge', e.target.value)}
+                            />
                           </div>
                         </div>
                       );
                     })}
                   </div>
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">3.5 Bottom Banner Eyebrow</label>
+                  <input
+                    className="adm-input"
+                    placeholder="Brands, Suppliers & Trade Partners"
+                    value={draftConfig.about?.bannerEyebrow || ''}
+                    onChange={(e) => updateConfigField('about.bannerEyebrow', e.target.value)}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">3.6 Bottom Banner Button Text</label>
+                  <input
+                    className="adm-input"
+                    placeholder="Connect With Us"
+                    value={draftConfig.about?.ctaButton || ''}
+                    onChange={(e) => updateConfigField('about.ctaButton', e.target.value)}
+                  />
+                </div>
+
+                <div className="adm-field adm-field-full">
+                  <label className="adm-label">3.7 Bottom Banner Heading</label>
+                  <textarea
+                    className="adm-textarea"
+                    rows={2}
+                    value={draftConfig.about?.bannerTitle || ''}
+                    onChange={(e) => updateConfigField('about.bannerTitle', e.target.value)}
+                  />
                 </div>
               </div>
             </form>
@@ -1255,8 +1311,38 @@ export default function AdminPanel({ onExitAdmin }) {
                   />
                 </div>
 
+                <div className="adm-field">
+                  <label className="adm-label">4.6 Entity Card Subtitle</label>
+                  <input
+                    className="adm-input"
+                    placeholder="Amazon FBA Wholesale Business"
+                    value={draftConfig.contact?.entitySubtitle || ''}
+                    onChange={(e) => updateConfigField('contact.entitySubtitle', e.target.value)}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">4.7 Core Scope Box Title</label>
+                  <input
+                    className="adm-input"
+                    placeholder="Core Business Scope"
+                    value={draftConfig.contact?.scopeTitle || ''}
+                    onChange={(e) => updateConfigField('contact.scopeTitle', e.target.value)}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">4.8 Core Scope Box Subtitle</label>
+                  <input
+                    className="adm-input"
+                    placeholder="Amazon FBA Wholesale & General Trading"
+                    value={draftConfig.contact?.scopeSubtitle || ''}
+                    onChange={(e) => updateConfigField('contact.scopeSubtitle', e.target.value)}
+                  />
+                </div>
+
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">4.6 Contact Section Description</label>
+                  <label className="adm-label">4.9 Contact Section Description</label>
                   <textarea
                     className="adm-textarea"
                     rows={3}
@@ -1266,7 +1352,7 @@ export default function AdminPanel({ onExitAdmin }) {
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">4.7 Inquiry Form Heading</label>
+                  <label className="adm-label">4.10 Inquiry Form Heading</label>
                   <input
                     className="adm-input"
                     value={draftConfig.contact?.formTitle || ''}
@@ -1275,7 +1361,16 @@ export default function AdminPanel({ onExitAdmin }) {
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">4.8 Form Submit Confirmation Message</label>
+                  <label className="adm-label">4.11 Inquiry Form Subtitle</label>
+                  <input
+                    className="adm-input"
+                    value={draftConfig.contact?.formSubtitle || ''}
+                    onChange={(e) => updateConfigField('contact.formSubtitle', e.target.value)}
+                  />
+                </div>
+
+                <div className="adm-field adm-field-full">
+                  <label className="adm-label">4.12 Form Submit Confirmation Message</label>
                   <textarea
                     className="adm-textarea"
                     rows={2}
