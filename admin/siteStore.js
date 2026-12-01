@@ -24,8 +24,8 @@ export const baseSiteConfig = {
   email: 'info@rehmanglobaltradingllc.com',
   emailSecondary: '',
   website: 'www.rehmanglobaltradingllc.com',
-  ownerFullName: '',
-  ownerName: '',
+  ownerFullName: 'Mr Ateeq UL Rehman',
+  ownerName: 'Mr Ateeq UL Rehman',
 
   address: {
     line1: 'Amazon FBA Wholesale',

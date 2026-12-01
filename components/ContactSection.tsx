@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Phone, Send, CheckCircle2, Building2 } from "lucide-react";
+import { Mail, Phone, Send, CheckCircle2, Building2, User } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
 import { useSiteConfig } from "@/context/SiteConfigContext";
 
@@ -23,6 +23,7 @@ export default function ContactSection() {
   };
 
   const companyName = config.companyName || "Rehman Global Trading LLC";
+  const ownerName = config.ownerFullName || config.ownerName || "Mr Ateeq UL Rehman";
   const email = config.email || "info@rehmanglobaltradingllc.com";
   const phone = config.phonePrimary || "+92 0301 7457786";
   const phoneTel = config.phonePrimaryTel || "+923017457786";
@@ -67,15 +68,25 @@ export default function ContactSection() {
                 <p className="text-xs text-neutral-500 mt-1">
                   Amazon FBA Wholesale Business
                 </p>
-                {(config.ownerFullName || config.ownerName) && (
-                  <p className="text-xs font-semibold text-neutral-700 mt-1">
-                    Management: {config.ownerFullName || config.ownerName}
-                  </p>
-                )}
               </div>
 
               {/* Direct Info List */}
               <div className="space-y-4 pt-4 border-t border-neutral-100">
+                {/* Contact Person / Management */}
+                <div className="flex items-start gap-3.5 p-2 rounded-2xl">
+                  <div className="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center text-neutral-800 flex-shrink-0">
+                    <User className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-semibold text-neutral-400 uppercase block">
+                      {config.contact?.labels?.management || "Contact Person"}
+                    </span>
+                    <span className="text-sm font-bold text-neutral-900">
+                      {ownerName}
+                    </span>
+                  </div>
+                </div>
+
                 {/* Email */}
                 <a
                   href={`mailto:${email}`}

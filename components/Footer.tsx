@@ -2,12 +2,13 @@
 
 import React from "react";
 import Logo from "./Logo";
-import { Mail, Phone } from "lucide-react";
+import { Mail, Phone, User } from "lucide-react";
 import { useSiteConfig } from "@/context/SiteConfigContext";
 
 export default function Footer() {
   const { config } = useSiteConfig();
   const companyName = config.companyName || "Rehman Global Trading LLC";
+  const ownerName = config.ownerFullName || config.ownerName || "Mr Ateeq UL Rehman";
   const email = config.email || "info@rehmanglobaltradingllc.com";
   const phone = config.phonePrimary || "+92 0301 7457786";
   const phoneTel = config.phonePrimaryTel || "+923017457786";
@@ -30,6 +31,13 @@ export default function Footer() {
 
             {/* Direct Contact Pills */}
             <div className="flex flex-col gap-2.5 pt-2 text-xs">
+              <div className="inline-flex items-center gap-2.5 text-neutral-300">
+                <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-amber-400">
+                  <User className="w-3.5 h-3.5" />
+                </div>
+                <span>Contact Person: {ownerName}</span>
+              </div>
+
               <a
                 href={`mailto:${email}`}
                 className="inline-flex items-center gap-2.5 text-neutral-300 hover:text-white transition-colors"
