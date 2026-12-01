@@ -139,7 +139,7 @@ export default function Navbar() {
             </div>
             <div className="flex items-center gap-2">
               <Phone className="w-3.5 h-3.5 text-neutral-500 flex-shrink-0" />
-              <span>{config.phonePrimary || "0301 7457786"}</span>
+              <span>{config.phonePrimary || "+92 301 7457786"}</span>
             </div>
           </div>
 

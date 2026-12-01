@@ -15,12 +15,12 @@ export const baseSiteConfig = {
     'Rehman Global Trading LLC engages in wholesale trade, product sourcing, e-commerce, retail sales, private label branding, distribution, import, export, and general trading of consumer goods and other lawful products.',
   eyebrowStandard: 'Rehman Global Trading LLC • E-Commerce & Wholesale Trading',
 
-  phonePrimary: '0301 7457786',
-  phonePrimaryTel: '03017457786',
-  phoneDirect: '0301 7457786',
-  phoneDirectTel: '03017457786',
+  phonePrimary: '+92 301 7457786',
+  phonePrimaryTel: '+923017457786',
+  phoneDirect: '+92 301 7457786',
+  phoneDirectTel: '+923017457786',
   whatsappNumber: '923017457786',
-  whatsappDisplay: '0301 7457786',
+  whatsappDisplay: '+92 301 7457786',
   email: 'info@rehmanglobaltradingllc.com',
   emailSecondary: '',
   website: 'www.rehmanglobaltradingllc.com',
@@ -302,13 +302,13 @@ function readLocalWebsites() {
         cfg.ownerName = 'Mr Ateeq Ul Rehman';
         changed = true;
       }
-      if (cfg.phonePrimary === '+92 0301 7457786') {
-        cfg.phonePrimary = '0301 7457786';
-        cfg.phonePrimaryTel = '03017457786';
+      if (cfg.phonePrimary === '+92 0301 7457786' || cfg.phonePrimary === '0301 7457786') {
+        cfg.phonePrimary = '+92 301 7457786';
+        cfg.phonePrimaryTel = '+923017457786';
         changed = true;
       }
-      if (cfg.whatsappDisplay === '+92 0301 7457786') {
-        cfg.whatsappDisplay = '0301 7457786';
+      if (cfg.whatsappDisplay === '+92 0301 7457786' || cfg.whatsappDisplay === '0301 7457786') {
+        cfg.whatsappDisplay = '+92 301 7457786';
         changed = true;
       }
       return { ...site, config: cfg };

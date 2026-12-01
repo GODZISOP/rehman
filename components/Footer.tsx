@@ -10,8 +10,8 @@ export default function Footer() {
   const companyName = config.companyName || "Rehman Global Trading LLC";
   const ownerName = config.ownerFullName || config.ownerName || "Mr Ateeq Ul Rehman";
   const email = config.email || "info@rehmanglobaltradingllc.com";
-  const phone = config.phonePrimary || "0301 7457786";
-  const phoneTel = config.phonePrimaryTel || "03017457786";
+  const phone = config.phonePrimary || "+92 301 7457786";
+  const phoneTel = config.phonePrimaryTel || "+923017457786";
 
   return (
     <footer className="w-full bg-[#181d15] text-white pt-12 sm:pt-20 pb-12 px-4 sm:px-10 md:px-14 lg:px-20 border-t border-neutral-800">
