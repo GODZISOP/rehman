@@ -3,8 +3,12 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
+import { useSiteConfig } from "@/context/SiteConfigContext";
 
 export default function BrandShowcaseSection() {
+  const { config } = useSiteConfig();
+  const companyName = config.companyName || "Rehman Global Trading LLC";
+
   return (
     <section id="brands" className="relative w-full bg-[#eeeae3] text-neutral-900 py-12 sm:py-24 lg:py-32 px-4 sm:px-10 md:px-14 lg:px-20 overflow-hidden border-t border-neutral-300/60">
       
@@ -18,7 +22,7 @@ export default function BrandShowcaseSection() {
           {/* Left Text Block */}
           <ScrollReveal direction="left" className="lg:col-span-6 flex flex-col items-start max-w-xl">
             <span className="text-[10px] sm:text-[11px] font-bold text-neutral-500 uppercase tracking-widest block mb-2 sm:mb-3">
-              Rehman Global Trading LLC • Brand Portfolio
+              {companyName} • Brand Portfolio
             </span>
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight text-neutral-900 leading-[1.15] sm:leading-[1.12]">
               New philosophy <br />
@@ -148,7 +152,7 @@ export default function BrandShowcaseSection() {
             {/* Top heading — left aligned, editorial */}
             <div className="mb-8 sm:mb-10">
               <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#7a8575] mb-2 sm:mb-3 block">
-                Rehman Global Trading LLC • Product Category Focus
+                {companyName} • Product Category Focus
               </span>
               <h3 className="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-neutral-900 leading-[1.08] sm:leading-[1.05]">
                 the act:
@@ -157,7 +161,7 @@ export default function BrandShowcaseSection() {
                 Skincare — Radiant Skin Everyday
               </p>
               <p className="mt-3 sm:mt-5 text-neutral-500 text-xs sm:text-[15px] max-w-md leading-relaxed">
-                Everyday personal care &amp; skincare essentials (Net Wt. 30g) — an example of the consumer product categories Rehman Global Trading LLC sources from brands and distributors for Amazon retail.
+                Everyday personal care &amp; skincare essentials (Net Wt. 30g) — an example of the consumer product categories {companyName} sources from brands and distributors for Amazon retail.
               </p>
             </div>
 

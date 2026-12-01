@@ -155,12 +155,12 @@ export default function Home() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xs sm:text-sm font-bold text-neutral-900 leading-snug">
-                      Wholesale Trade &amp; Distribution
+                      {config.heroCards?.[0]?.title || "Wholesale Trade & Distribution"}
                     </h3>
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   </div>
                   <p className="text-[11px] sm:text-xs text-neutral-500 font-medium truncate mt-0.5">
-                    Consumer goods &amp; general trading
+                    {config.heroCards?.[0]?.subtitle || "Consumer goods & general trading"}
                   </p>
                 </div>
               </div>
@@ -175,11 +175,11 @@ export default function Home() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xs sm:text-sm font-bold text-neutral-900 leading-snug">
-                      E-Commerce &amp; Retail Sales
+                      {config.heroCards?.[1]?.title || "E-Commerce & Retail Sales"}
                     </h3>
                   </div>
                   <p className="text-[11px] sm:text-xs text-neutral-500 font-medium truncate mt-0.5">
-                    Amazon FBA wholesale &amp; brand retail
+                    {config.heroCards?.[1]?.subtitle || "Amazon FBA wholesale & brand retail"}
                   </p>
                 </div>
               </div>
@@ -194,11 +194,11 @@ export default function Home() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xs sm:text-sm font-bold text-neutral-900 leading-snug">
-                      Sourcing, Private Label &amp; Trade
+                      {config.heroCards?.[2]?.title || "Sourcing, Private Label & Trade"}
                     </h3>
                   </div>
                   <p className="text-[11px] sm:text-xs text-neutral-500 font-medium truncate mt-0.5">
-                    Product sourcing, import &amp; export
+                    {config.heroCards?.[2]?.subtitle || "Product sourcing, import & export"}
                   </p>
                 </div>
               </div>

@@ -28,11 +28,11 @@ import {
 import './admin.css';
 
 const CONFIG_TABS = [
-  { id: 'identity', label: '01. Header & Hero' },
-  { id: 'contact-info', label: '02. Phone, Email & Address' },
-  { id: 'about', label: '03. About Us Page' },
+  { id: 'identity', label: '01. Header, Logo & Hero' },
+  { id: 'contact-info', label: '02. Phone, Email & Details' },
+  { id: 'about', label: '03. Scope & Services' },
   { id: 'contact-page', label: '04. Contact Us Section' },
-  { id: 'footer', label: '05. Footer & Socials' },
+  { id: 'footer', label: '05. Footer Section' },
 ];
 
 const SUPER_ADMIN_TABS = [
@@ -832,14 +832,14 @@ export default function AdminPanel({ onExitAdmin }) {
             </div>
           )}
 
-          {/* 01. Header & Hero */}
+          {/* 01. Header, Logo & Hero */}
           {activeTab === 'identity' && (
             <form onSubmit={handleSaveCurrentSite} className="adm-card">
               <div className="adm-card-header">
                 <div>
-                  <h2 className="adm-card-title">01. Header & Hero</h2>
+                  <h2 className="adm-card-title">01. Header, Logo &amp; Hero</h2>
                   <p className="adm-card-subtitle">
-                    Matches the top navbar, website title, blue phone bar, and opening hero banner.
+                    Matches the top navbar, RG logo, and opening hero section of Rehman Global Trading LLC.
                   </p>
                 </div>
                 <span className="adm-status-pill adm-mono">slug: {selectedSlug}</span>
@@ -847,62 +847,65 @@ export default function AdminPanel({ onExitAdmin }) {
 
               <div className="adm-form-grid">
                 <div className="adm-field">
-                  <label className="adm-label">1.1 Website / Company Name</label>
+                  <label className="adm-label">1.1 Company Name</label>
                   <input
                     className="adm-input"
+                    placeholder="Rehman Global Trading LLC"
                     value={draftConfig.companyName || ''}
                     onChange={(e) => handleCompanyNameChange(e.target.value)}
                   />
                   <span className="adm-help">
-                    Website: Top Header, Browser Tab, About Us, Contact Us &amp; Footer (auto-updates Legal &amp; Short Name)
+                    Shown in Navbar Logo, Hero, Scope Section, Contact Us &amp; Footer
                   </span>
                 </div>
 
                 <div className="adm-field">
-                  <label className="adm-label">1.2 Header Subtitle (Under Company Name)</label>
+                  <label className="adm-label">1.2 Navbar Subtitle / Tagline</label>
                   <input
                     className="adm-input"
+                    placeholder="E-Commerce & Wholesale Trading"
                     value={draftConfig.tagline || ''}
                     onChange={(e) => updateConfigField('tagline', e.target.value)}
                   />
-                  <span className="adm-help">Website: Directly below Company Name in Top Header</span>
+                  <span className="adm-help">Website metadata &amp; custom header tagline</span>
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">1.2b Contact Person / Owner Full Name</label>
+                  <label className="adm-label">1.2b Contact Person / Management Name</label>
                   <input
                     className="adm-input"
-                    placeholder="e.g. Maaz Khan"
+                    placeholder="Mr Ateeq Ul Rehman"
                     value={draftConfig.ownerFullName || draftConfig.ownerName || ''}
                     onChange={(e) => handleOwnerNameChange(e.target.value)}
                   />
                   <span className="adm-help">
-                    Website: Shown under Contact Us (&quot;Management: {draftConfig.ownerFullName || draftConfig.ownerName || 'Owner Name'}&quot;) &amp; Footer (&quot;Contact Person&quot;)
+                    Shown in Contact Us (&quot;{draftConfig.ownerFullName || draftConfig.ownerName || 'Mr Ateeq Ul Rehman'}&quot;) &amp; Footer (&quot;Contact Person&quot;)
                   </span>
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">1.3 Top Blue Bar Phone Number</label>
+                  <label className="adm-label">1.3 Primary Phone Number</label>
                   <input
                     className="adm-input"
-                    placeholder="(+966) 50 226 2446"
+                    placeholder="+92 301 7457786"
                     value={draftConfig.phonePrimary || ''}
                     onChange={(e) => handleMainPhoneChange(e.target.value)}
                   />
                   <span className="adm-help">
-                    Website: Top Blue Bar (&quot;Fast Global Dispatch • (+966) 50 226 2446&quot;). Auto call link: tel:{draftConfig.phonePrimaryTel || ''}
+                    Shown in Mobile Menu, Contact Us &amp; Footer. Auto call link: tel:{draftConfig.phonePrimaryTel || ''}
                   </span>
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">1.4 Hero Top Badge Text</label>
+                  <label className="adm-label">1.4 Hero Top Badge Pill</label>
                   <input
                     className="adm-input"
+                    placeholder="Rehman Global Trading LLC • E-Commerce & Wholesale Trading"
                     value={draftConfig.eyebrowStandard || ''}
                     onChange={(e) => updateConfigField('eyebrowStandard', e.target.value)}
                   />
                   <span className="adm-help">
-                    Website: Badge above Hero heading (&quot;THE MM SHAH FAISAL STANDARD OF EXCELLENCE&quot;)
+                    Pill badge directly above the Hero headline
                   </span>
                 </div>
 
@@ -910,10 +913,11 @@ export default function AdminPanel({ onExitAdmin }) {
                   <label className="adm-label">1.5 Hero Main Heading</label>
                   <input
                     className="adm-input"
-                    value={draftConfig.heroTitle ?? 'Quality Products & Global Wholesale'}
+                    placeholder="WHOLESALE TRADE, E-COMMERCE & PRODUCT SOURCING ON AMAZON"
+                    value={draftConfig.heroTitle ?? ''}
                     onChange={(e) => updateConfigField('heroTitle', e.target.value)}
                   />
-                  <span className="adm-help">Website: Large main heading inside the Hero banner</span>
+                  <span className="adm-help">Large headline inside the opening Hero section</span>
                 </div>
 
                 <div className="adm-field adm-field-full">
@@ -923,7 +927,7 @@ export default function AdminPanel({ onExitAdmin }) {
                     value={draftConfig.heroSubtitle || ''}
                     onChange={(e) => updateConfigField('heroSubtitle', e.target.value)}
                   />
-                  <span className="adm-help">Website: Paragraph below the main heading in the Hero banner</span>
+                  <span className="adm-help">Paragraph below the main heading in the Hero section</span>
                 </div>
 
                 <div className="adm-field adm-field-full">
@@ -960,65 +964,9 @@ export default function AdminPanel({ onExitAdmin }) {
                   </span>
                 </div>
 
-                <div className="adm-field adm-field-full">
-                  <label className="adm-label">1.8 Theme Colors (Buttons, Accents &amp; Background)</label>
-                  <div className="adm-form-grid-3">
-                    <div className="adm-subblock">
-                      <div className="adm-subblock-title">Primary Dark / Buttons</div>
-                      <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                        <input
-                          type="color"
-                          value={draftConfig.theme?.primaryNavy || '#2d3329'}
-                          onChange={(e) => updateConfigField('theme.primaryNavy', e.target.value)}
-                          style={{ width: '40px', height: '34px', padding: 0, border: '1px solid #d4d4d8', borderRadius: '6px', cursor: 'pointer' }}
-                        />
-                        <input
-                          className="adm-input adm-mono"
-                          value={draftConfig.theme?.primaryNavy || '#2d3329'}
-                          onChange={(e) => updateConfigField('theme.primaryNavy', e.target.value)}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="adm-subblock">
-                      <div className="adm-subblock-title">Accent Color</div>
-                      <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                        <input
-                          type="color"
-                          value={draftConfig.theme?.accentTeal || '#7a8575'}
-                          onChange={(e) => updateConfigField('theme.accentTeal', e.target.value)}
-                          style={{ width: '40px', height: '34px', padding: 0, border: '1px solid #d4d4d8', borderRadius: '6px', cursor: 'pointer' }}
-                        />
-                        <input
-                          className="adm-input adm-mono"
-                          value={draftConfig.theme?.accentTeal || '#7a8575'}
-                          onChange={(e) => updateConfigField('theme.accentTeal', e.target.value)}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="adm-subblock">
-                      <div className="adm-subblock-title">Page Background</div>
-                      <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                        <input
-                          type="color"
-                          value={draftConfig.theme?.bgLight || '#eeeae3'}
-                          onChange={(e) => updateConfigField('theme.bgLight', e.target.value)}
-                          style={{ width: '40px', height: '34px', padding: 0, border: '1px solid #d4d4d8', borderRadius: '6px', cursor: 'pointer' }}
-                        />
-                        <input
-                          className="adm-input adm-mono"
-                          value={draftConfig.theme?.bgLight || '#eeeae3'}
-                          onChange={(e) => updateConfigField('theme.bgLight', e.target.value)}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
                 {isSuperAdmin && (
                   <div className="adm-field adm-field-full">
-                    <label className="adm-label">1.9 Assigned Custom Domain</label>
+                    <label className="adm-label">1.8 Assigned Custom Domain</label>
                     <input
                       className="adm-input adm-mono"
                       placeholder="example.com"
@@ -1034,61 +982,63 @@ export default function AdminPanel({ onExitAdmin }) {
             </form>
           )}
 
-          {/* 02. Phone, Email & Address */}
+          {/* 02. Phone, Email & Details */}
           {activeTab === 'contact-info' && (
             <form onSubmit={handleSaveCurrentSite} className="adm-card">
               <div className="adm-card-header">
                 <div>
-                  <h2 className="adm-card-title">02. Phone, Email & Address</h2>
+                  <h2 className="adm-card-title">02. Phone, Email &amp; Details</h2>
                   <p className="adm-card-subtitle">
-                    Unified sequence: Name, Phone, WhatsApp, Email, Address, and Website. Same order appears in Contact Us &amp; Footer.
+                    Updates your Contact Person, Phone, WhatsApp, and Email across the entire Rehman Global Trading LLC website.
                   </p>
                 </div>
               </div>
 
               <div className="adm-form-grid">
-                <div className="adm-field adm-field-full">
-                  <label className="adm-label">2.1 Website / Company Name</label>
+                <div className="adm-field">
+                  <label className="adm-label">2.1 Company Name</label>
                   <input
                     className="adm-input"
                     value={draftConfig.companyName || ''}
                     onChange={(e) => handleCompanyNameChange(e.target.value)}
                   />
-                  <span className="adm-help">Website: Management name in Contact Us, Footer Contacts &amp; WhatsApp messages</span>
+                  <span className="adm-help">Shown in Contact Us, Navbar &amp; Footer</span>
                 </div>
 
-                <div className="adm-field adm-field-full">
-                  <label className="adm-label">2.2 Phone Number (Website Display Format)</label>
+                <div className="adm-field">
+                  <label className="adm-label">2.1b Contact Person</label>
                   <input
                     className="adm-input"
-                    placeholder="(+966) 50 226 2446"
+                    placeholder="Mr Ateeq Ul Rehman"
+                    value={draftConfig.ownerFullName || draftConfig.ownerName || ''}
+                    onChange={(e) => handleOwnerNameChange(e.target.value)}
+                  />
+                  <span className="adm-help">Shown in Contact Us &amp; Footer</span>
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">2.2 Phone Number</label>
+                  <input
+                    className="adm-input"
+                    placeholder="+92 301 7457786"
                     value={draftConfig.phonePrimary || ''}
                     onChange={(e) => handleMainPhoneChange(e.target.value)}
                   />
                   <span className="adm-help">
-                    Write exactly as shown on website: (+966) 50 226 2446 — Auto call link: tel:{draftConfig.phonePrimaryTel || ''}
+                    Auto call link: tel:{draftConfig.phonePrimaryTel || ''}
                   </span>
                 </div>
 
-                <div className="adm-field adm-field-full">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                    <label className="adm-label">2.3 WhatsApp Number (Website Display Format)</label>
-                    <button
-                      type="button"
-                      className="adm-btn adm-btn-ghost adm-btn-sm"
-                      onClick={() => handleWhatsAppChange(draftConfig.phonePrimary || '')}
-                    >
-                      Same as Phone Number
-                    </button>
-                  </div>
+                <div className="adm-field">
+                  <label className="adm-label">2.3 WhatsApp Number</label>
                   <input
                     className="adm-input"
-                    placeholder="(+966) 50 226 2446"
+                    placeholder="+92 301 7457786"
                     value={draftConfig.whatsappDisplay ?? draftConfig.phonePrimary ?? ''}
                     onChange={(e) => handleWhatsAppChange(e.target.value)}
                   />
                   <span className="adm-help">
-                    Used on all WhatsApp Order &amp; Chat buttons — Auto WhatsApp link: wa.me/{draftConfig.whatsappNumber || ''}
+                    Mobile Quick Bar WhatsApp link: wa.me/{draftConfig.whatsappNumber || ''}
                   </span>
                 </div>
 
@@ -1096,116 +1046,84 @@ export default function AdminPanel({ onExitAdmin }) {
                   <label className="adm-label">2.4 Email Address</label>
                   <input
                     className="adm-input"
+                    placeholder="info@rehmanglobaltradingllc.com"
                     value={draftConfig.email || ''}
                     onChange={(e) => updateConfigField('email', e.target.value)}
                   />
                   <span className="adm-help">
-                    Website: Contact Us (&quot;Email&quot;), VIP Banner, Supplier Inquiries &amp; Footer (&quot;Contacts&quot;)
+                    Shown in Mobile Menu, Contact Us &amp; Footer
                   </span>
                 </div>
 
                 <div className="adm-field">
-                  <label className="adm-label">2.5 Address Line 1 (Operating Trade Hub)</label>
+                  <label className="adm-label">2.5 Business Focus Line 1</label>
                   <input
                     className="adm-input"
+                    placeholder="Amazon FBA Wholesale"
                     value={draftConfig.address?.line1 || ''}
                     onChange={(e) => handleAddressLineChange('line1', e.target.value)}
                   />
-                  <span className="adm-help">Website: First line under &quot;Operating Trade Hub&quot; &amp; Footer Contacts</span>
                 </div>
 
                 <div className="adm-field">
-                  <label className="adm-label">2.6 Address Line 2 (City, State / Region)</label>
+                  <label className="adm-label">2.6 Business Focus Line 2</label>
                   <input
                     className="adm-input"
+                    placeholder="Brand & Distributor Sourcing"
                     value={draftConfig.address?.line2 || ''}
                     onChange={(e) => handleAddressLineChange('line2', e.target.value)}
                   />
-                  <span className="adm-help">
-                    Website: Second line under &quot;Operating Trade Hub&quot; &amp; Footer Contacts (Full: {draftConfig.address?.full || ''})
-                  </span>
                 </div>
 
                 <div className="adm-field adm-field-full">
                   <label className="adm-label">2.7 Official Website</label>
                   <input
                     className="adm-input"
+                    placeholder="www.rehmanglobaltradingllc.com"
                     value={draftConfig.website || ''}
                     onChange={(e) => updateConfigField('website', e.target.value)}
                   />
-                  <span className="adm-help">Website: Contact Us (&quot;Official Website&quot;) &amp; Footer (&quot;Contacts&quot;)</span>
                 </div>
               </div>
             </form>
           )}
 
-          {/* 03. About Us Page */}
+          {/* 03. Scope & Services */}
           {activeTab === 'about' && (
             <form onSubmit={handleSaveCurrentSite} className="adm-card">
               <div className="adm-card-header">
                 <div>
-                  <h2 className="adm-card-title">03. About Us Page</h2>
+                  <h2 className="adm-card-title">03. Scope &amp; Services (4 Cards)</h2>
                   <p className="adm-card-subtitle">
-                    Matches the heading, paragraphs, 3 feature cards, and bottom button on the About Us page.
+                    Matches the Scope of Services &amp; Operations section and the 4 service cards on Rehman Global Trading LLC.
                   </p>
                 </div>
               </div>
 
               <div className="adm-form-grid">
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">
-                    3.1 Website / Company Name (&quot;About {draftConfig.companyName || 'Company'}&quot;)
-                  </label>
-                  <input
-                    className="adm-input"
-                    value={draftConfig.companyName || ''}
-                    onChange={(e) => handleCompanyNameChange(e.target.value)}
-                  />
-                  <span className="adm-help">
-                    Website: Page heading &quot;About {draftConfig.companyName || 'Company'}&quot; and legal intro paragraph
-                  </span>
-                </div>
-
-                <div className="adm-field adm-field-full">
-                  <label className="adm-label">3.2 Paragraph 1 — Company Mission</label>
+                  <label className="adm-label">3.1 Company Scope / Mission Statement</label>
                   <textarea
                     className="adm-textarea"
                     rows={4}
                     value={draftConfig.about?.mission || ''}
                     onChange={(e) => updateConfigField('about.mission', e.target.value)}
                   />
-                </div>
-
-                <div className="adm-field adm-field-full">
-                  <label className="adm-label">3.3 Paragraph 2 — Thoughtful Sourcing</label>
-                  <textarea
-                    className="adm-textarea"
-                    rows={3}
-                    value={draftConfig.about?.sourcingNote || ''}
-                    onChange={(e) => updateConfigField('about.sourcingNote', e.target.value)}
-                  />
-                </div>
-
-                <div className="adm-field adm-field-full">
-                  <label className="adm-label">3.4 Paragraph 3 — Wholesale &amp; B2B Supply</label>
-                  <textarea
-                    className="adm-textarea"
-                    rows={3}
-                    value={draftConfig.about?.b2bNote || ''}
-                    onChange={(e) => updateConfigField('about.b2bNote', e.target.value)}
-                  />
+                  <span className="adm-help">
+                    Shown in the Scope &amp; Services header and the Core Business Scope card in Contact Us
+                  </span>
                 </div>
 
                 <div className="adm-field adm-field-full">
                   <label className="adm-label" style={{ marginBottom: '4px' }}>
-                    3.5 Three Feature Cards (Bottom of About Us Page)
+                    3.2 Four Core Service Cards (01 to 04)
                   </label>
-                  <div className="adm-form-grid-3">
-                    {[0, 1, 2].map((idx) => {
+                  <div className="adm-form-grid" style={{ gap: '12px' }}>
+                    {[0, 1, 2, 3].map((idx) => {
                       const card = draftConfig.about?.cards?.[idx] || { title: '', description: '' };
                       return (
                         <div key={idx} className="adm-subblock">
-                          <div className="adm-subblock-title">3.5.{idx + 1} Card {idx + 1}</div>
+                          <div className="adm-subblock-title">Card 0{idx + 1}</div>
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                             <input
                               className="adm-input"
@@ -1226,15 +1144,6 @@ export default function AdminPanel({ onExitAdmin }) {
                     })}
                   </div>
                 </div>
-
-                <div className="adm-field adm-field-full">
-                  <label className="adm-label">3.6 Bottom Button Text (&quot;Contact Management Desk&quot;)</label>
-                  <input
-                    className="adm-input"
-                    value={draftConfig.about?.ctaButton || ''}
-                    onChange={(e) => updateConfigField('about.ctaButton', e.target.value)}
-                  />
-                </div>
               </div>
             </form>
           )}
@@ -1246,40 +1155,36 @@ export default function AdminPanel({ onExitAdmin }) {
                 <div>
                   <h2 className="adm-card-title">04. Contact Us Section</h2>
                   <p className="adm-card-subtitle">
-                    Matches the website Contact Us card in exact order: Name, Phone, WhatsApp, Email, Address, and Website.
+                    Matches the Contact Us section: Entity Name, Contact Person, Direct Email, Phone Number, and Inquiry Form.
                   </p>
                 </div>
               </div>
 
               <div className="adm-form-grid">
                 <div className="adm-field">
-                  <label className="adm-label">
-                    4.1 Website / Company Name (&quot;Contact {draftConfig.companyName || 'Company'}&quot; &amp; &quot;Management&quot;)
-                  </label>
+                  <label className="adm-label">4.1 Company Name</label>
                   <input
                     className="adm-input"
                     value={draftConfig.companyName || ''}
                     onChange={(e) => handleCompanyNameChange(e.target.value)}
                   />
-                  <span className="adm-help">Website: First item inside Contact Us &quot;Direct Coordinates&quot; &amp; section heading</span>
                 </div>
 
                 <div className="adm-field">
-                  <label className="adm-label">4.1b Contact Person / Owner Full Name (&quot;Management: ...&quot;)</label>
+                  <label className="adm-label">4.1b Contact Person</label>
                   <input
                     className="adm-input"
-                    placeholder="e.g. Maaz Khan"
+                    placeholder="Mr Ateeq Ul Rehman"
                     value={draftConfig.ownerFullName || draftConfig.ownerName || ''}
                     onChange={(e) => handleOwnerNameChange(e.target.value)}
                   />
-                  <span className="adm-help">Website: Shown directly below Company Name in Contact Us</span>
                 </div>
 
                 <div className="adm-field">
-                  <label className="adm-label">4.2 Phone Number (&quot;Direct: ...&quot;)</label>
+                  <label className="adm-label">4.2 Phone Number</label>
                   <input
                     className="adm-input"
-                    placeholder="(+966) 50 226 2446"
+                    placeholder="+92 301 7457786"
                     value={draftConfig.phonePrimary || ''}
                     onChange={(e) => handleMainPhoneChange(e.target.value)}
                   />
@@ -1287,64 +1192,26 @@ export default function AdminPanel({ onExitAdmin }) {
                 </div>
 
                 <div className="adm-field">
-                  <label className="adm-label">4.3 WhatsApp Chat Number</label>
+                  <label className="adm-label">4.3 Email Address</label>
                   <input
                     className="adm-input"
-                    placeholder="(+966) 50 226 2446"
-                    value={draftConfig.whatsappDisplay ?? draftConfig.phonePrimary ?? ''}
-                    onChange={(e) => handleWhatsAppChange(e.target.value)}
-                  />
-                  <span className="adm-help">Auto WhatsApp link: wa.me/{draftConfig.whatsappNumber || ''}</span>
-                </div>
-
-                <div className="adm-field">
-                  <label className="adm-label">4.4 Email Address</label>
-                  <input
-                    className="adm-input"
+                    placeholder="info@rehmanglobaltradingllc.com"
                     value={draftConfig.email || ''}
                     onChange={(e) => updateConfigField('email', e.target.value)}
                   />
                 </div>
 
                 <div className="adm-field">
-                  <label className="adm-label">4.4b Secondary Email Address (Optional)</label>
+                  <label className="adm-label">4.4 Section Top Badge (&quot;B2B &amp; Supplier Contact&quot;)</label>
                   <input
                     className="adm-input"
-                    placeholder="e.g. khansherllc@gmail.com"
-                    value={draftConfig.emailSecondary || ''}
-                    onChange={(e) => updateConfigField('emailSecondary', e.target.value)}
+                    value={draftConfig.contact?.sectionTag || ''}
+                    onChange={(e) => updateConfigField('contact.sectionTag', e.target.value)}
                   />
                 </div>
 
                 <div className="adm-field">
-                  <label className="adm-label">4.5 Operating Trade Hub — Address Line 1</label>
-                  <input
-                    className="adm-input"
-                    value={draftConfig.address?.line1 || ''}
-                    onChange={(e) => handleAddressLineChange('line1', e.target.value)}
-                  />
-                </div>
-
-                <div className="adm-field">
-                  <label className="adm-label">4.6 Operating Trade Hub — Address Line 2</label>
-                  <input
-                    className="adm-input"
-                    value={draftConfig.address?.line2 || ''}
-                    onChange={(e) => handleAddressLineChange('line2', e.target.value)}
-                  />
-                </div>
-
-                <div className="adm-field">
-                  <label className="adm-label">4.7 Official Website</label>
-                  <input
-                    className="adm-input"
-                    value={draftConfig.website || ''}
-                    onChange={(e) => updateConfigField('website', e.target.value)}
-                  />
-                </div>
-
-                <div className="adm-field">
-                  <label className="adm-label">4.8 Left Box Title (&quot;Direct Coordinates&quot;)</label>
+                  <label className="adm-label">4.5 Left Card Eyebrow (&quot;Official Entity&quot;)</label>
                   <input
                     className="adm-input"
                     value={draftConfig.contact?.cardTitle || ''}
@@ -1353,18 +1220,17 @@ export default function AdminPanel({ onExitAdmin }) {
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">
-                    4.9 Contact Subtitle (Under &quot;Contact {draftConfig.companyName || 'Company'}&quot;)
-                  </label>
-                  <input
-                    className="adm-input"
+                  <label className="adm-label">4.6 Contact Section Description</label>
+                  <textarea
+                    className="adm-textarea"
+                    rows={3}
                     value={draftConfig.contact?.tagline || ''}
                     onChange={(e) => updateConfigField('contact.tagline', e.target.value)}
                   />
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">4.10 Right Form Heading (&quot;Send Us a Message&quot;)</label>
+                  <label className="adm-label">4.7 Inquiry Form Heading</label>
                   <input
                     className="adm-input"
                     value={draftConfig.contact?.formTitle || ''}
@@ -1373,7 +1239,7 @@ export default function AdminPanel({ onExitAdmin }) {
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">4.11 Form Submit Confirmation Message</label>
+                  <label className="adm-label">4.8 Form Submit Confirmation Message</label>
                   <textarea
                     className="adm-textarea"
                     rows={2}
@@ -1385,172 +1251,76 @@ export default function AdminPanel({ onExitAdmin }) {
             </form>
           )}
 
-          {/* 05. Footer & Socials */}
+          {/* 05. Footer Section */}
           {activeTab === 'footer' && (
             <form onSubmit={handleSaveCurrentSite} className="adm-card">
               <div className="adm-card-header">
                 <div>
-                  <h2 className="adm-card-title">05. Website Footer &amp; Socials</h2>
+                  <h2 className="adm-card-title">05. Website Footer</h2>
                   <p className="adm-card-subtitle">
-                    Matches Footer Contacts in exact order: Name, Phone, WhatsApp, Email, Address, Website, plus Description &amp; Socials.
+                    Matches the Footer on Rehman Global Trading LLC: Logo, Description, Contact Person, Email, Phone, and Bottom Label.
                   </p>
                 </div>
               </div>
 
               <div className="adm-form-grid">
                 <div className="adm-field">
-                  <label className="adm-label">5.1 Website / Company Name (Footer Heading, &quot;Management:&quot; &amp; &quot;Contacts&quot;)</label>
+                  <label className="adm-label">5.1 Company Name</label>
                   <input
                     className="adm-input"
                     value={draftConfig.companyName || ''}
                     onChange={(e) => handleCompanyNameChange(e.target.value)}
                   />
-                  <span className="adm-help">
-                    Website: Footer Brand Title, first line of &quot;Contacts&quot;, &quot;Management: {draftConfig.companyName || ''}&quot; &amp; Copyright bar
-                  </span>
                 </div>
 
                 <div className="adm-field">
-                  <label className="adm-label">5.1b Contact Person / Owner Full Name (&quot;Contact Person:&quot;)</label>
+                  <label className="adm-label">5.1b Contact Person</label>
                   <input
                     className="adm-input"
-                    placeholder="e.g. Maaz Khan"
+                    placeholder="Mr Ateeq Ul Rehman"
                     value={draftConfig.ownerFullName || draftConfig.ownerName || ''}
                     onChange={(e) => handleOwnerNameChange(e.target.value)}
                   />
-                  <span className="adm-help">
-                    Website: Shown in Footer Brand section (&quot;Contact Person: {draftConfig.ownerFullName || draftConfig.ownerName || ''}&quot;)
-                  </span>
                 </div>
 
                 <div className="adm-field">
-                  <label className="adm-label">5.2 Footer Phone Number (&quot;Trade Desk Hotline&quot; &amp; &quot;Contacts&quot;)</label>
+                  <label className="adm-label">5.2 Footer Phone Number</label>
                   <input
                     className="adm-input"
-                    placeholder="(+966) 50 226 2446"
+                    placeholder="+92 301 7457786"
                     value={draftConfig.phonePrimary || ''}
                     onChange={(e) => handleMainPhoneChange(e.target.value)}
                   />
-                  <span className="adm-help">
-                    Website: Footer &quot;Trade Desk Hotline&quot; &amp; &quot;Contacts&quot; (tel:{draftConfig.phonePrimaryTel || ''})
-                  </span>
                 </div>
 
                 <div className="adm-field">
-                  <label className="adm-label">5.3 Footer WhatsApp Number (&quot;Contacts&quot;)</label>
+                  <label className="adm-label">5.3 Footer Email Address</label>
                   <input
                     className="adm-input"
-                    placeholder="(+966) 50 226 2446"
-                    value={draftConfig.whatsappDisplay ?? draftConfig.phonePrimary ?? ''}
-                    onChange={(e) => handleWhatsAppChange(e.target.value)}
-                  />
-                  <span className="adm-help">
-                    Website: WhatsApp link under Footer &quot;Contacts&quot; (wa.me/{draftConfig.whatsappNumber || ''})
-                  </span>
-                </div>
-
-                <div className="adm-field">
-                  <label className="adm-label">5.4 Footer Email Address (&quot;Trade Desk Hotline&quot; &amp; &quot;Contacts&quot;)</label>
-                  <input
-                    className="adm-input"
+                    placeholder="info@rehmanglobaltradingllc.com"
                     value={draftConfig.email || ''}
                     onChange={(e) => updateConfigField('email', e.target.value)}
                   />
-                  <span className="adm-help">
-                    Website: Shown in Footer &quot;Trade Desk Hotline&quot; &amp; &quot;Contacts&quot;
-                  </span>
-                </div>
-
-                <div className="adm-field">
-                  <label className="adm-label">5.4b Footer Secondary Email (Optional)</label>
-                  <input
-                    className="adm-input"
-                    placeholder="e.g. khansherllc@gmail.com"
-                    value={draftConfig.emailSecondary || ''}
-                    onChange={(e) => updateConfigField('emailSecondary', e.target.value)}
-                  />
-                  <span className="adm-help">Website: Secondary email shown under Footer &quot;Contacts&quot;</span>
-                </div>
-
-                <div className="adm-field">
-                  <label className="adm-label">5.5 Footer Address Line 1 (&quot;Contacts&quot;)</label>
-                  <input
-                    className="adm-input"
-                    value={draftConfig.address?.line1 || ''}
-                    onChange={(e) => handleAddressLineChange('line1', e.target.value)}
-                  />
-                  <span className="adm-help">Website: First address line under Footer &quot;Contacts&quot;</span>
-                </div>
-
-                <div className="adm-field">
-                  <label className="adm-label">5.6 Footer Address Line 2 (&quot;Contacts&quot;)</label>
-                  <input
-                    className="adm-input"
-                    value={draftConfig.address?.line2 || ''}
-                    onChange={(e) => handleAddressLineChange('line2', e.target.value)}
-                  />
-                  <span className="adm-help">
-                    Website: Second address line under Footer &quot;Contacts&quot; (Full: {draftConfig.address?.full || ''})
-                  </span>
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">5.7 Footer Official Website (&quot;Contacts&quot;)</label>
-                  <input
-                    className="adm-input"
-                    value={draftConfig.website || ''}
-                    onChange={(e) => updateConfigField('website', e.target.value)}
-                  />
-                  <span className="adm-help">Website: Clickable website link under Footer &quot;Contacts&quot;</span>
-                </div>
-
-                <div className="adm-field adm-field-full">
-                  <label className="adm-label">5.8 Footer Brand Description (Under Company Name)</label>
+                  <label className="adm-label">5.4 Footer Brand Description</label>
                   <textarea
                     className="adm-textarea"
                     rows={3}
                     value={draftConfig.footer?.description || ''}
                     onChange={(e) => updateConfigField('footer.description', e.target.value)}
                   />
-                  <span className="adm-help">Website: Paragraph directly under Company Name in Footer</span>
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">5.9 &quot;Operations:&quot; Line (Footer Left Column)</label>
+                  <label className="adm-label">5.5 Bottom Right Label</label>
                   <input
                     className="adm-input"
+                    placeholder="Wholesale Trade, E-Commerce & General Trading"
                     value={draftConfig.footer?.operationsLabel || ''}
                     onChange={(e) => updateConfigField('footer.operationsLabel', e.target.value)}
                   />
-                  <span className="adm-help">Website: Text next to &quot;Operations:&quot; in Footer left column</span>
-                </div>
-
-                <div className="adm-field adm-field-full">
-                  <label className="adm-label">5.10 &quot;Subscribe to our newsletter&quot; Text (Footer Right Column)</label>
-                  <input
-                    className="adm-input"
-                    value={draftConfig.footer?.newsletterTagline || ''}
-                    onChange={(e) => updateConfigField('footer.newsletterTagline', e.target.value)}
-                  />
-                  <span className="adm-help">Website: Description above the newsletter email box</span>
-                </div>
-
-                <div className="adm-field adm-field-full" style={{ paddingTop: '12px', borderTop: '1px solid #f4f4f5' }}>
-                  <label className="adm-label" style={{ marginBottom: '4px' }}>
-                    5.11 &quot;Socials&quot; Links (Facebook, Instagram, TikTok)
-                  </label>
-                  <div className="adm-form-grid-3">
-                    {(draftConfig.footer?.socials || []).map((social, idx) => (
-                      <div key={social.label || idx} className="adm-field">
-                        <label className="adm-label">5.11.{idx + 1} {social.label}</label>
-                        <input
-                          className="adm-input adm-mono"
-                          value={social.url || ''}
-                          onChange={(e) => updateSocialUrl(idx, e.target.value)}
-                        />
-                      </div>
-                    ))}
-                  </div>
                 </div>
               </div>
             </form>

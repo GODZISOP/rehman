@@ -40,38 +40,72 @@ export const baseSiteConfig = {
   },
 
   about: {
+    eyebrow: 'Scope of Services & Operations',
+    heading: 'Wholesale Trade, E-Commerce & Product Sourcing',
     mission:
       'Rehman Global Trading LLC engages in wholesale trade, product sourcing, e-commerce, retail sales, private label branding, distribution, import, export, and general trading of consumer goods and other lawful products. We source from brands and distributors to operate our business on Amazon.',
-    b2bNote:
-      'We connect with brands, suppliers, and authorized distributors to source products, manage wholesale trade, and grow our e-commerce retail operations on Amazon.',
     sourcingNote:
       'Building and managing private label consumer product branding alongside our wholesale trade, import, export, and general trading operations.',
+    b2bNote:
+      'We connect with brands, suppliers, and authorized distributors to source products, manage wholesale trade, and grow our e-commerce retail operations on Amazon.',
     cards: [
       {
         title: 'Wholesale Trade & Distribution',
         description:
           'Engaging in wholesale trade and distribution of consumer goods and lawful products with authorized brand and supplier partners.',
+        badge: 'Consumer Goods & Lawful Products',
       },
       {
         title: 'Product Sourcing & General Trading',
         description:
           'Product sourcing, import, export, and general trading of consumer goods across verified supply channels.',
+        badge: 'Consumer Goods & Lawful Products',
       },
       {
         title: 'E-Commerce & Retail Sales',
         description:
           'Operating e-commerce and retail sales on Amazon under the Amazon FBA Wholesale model using inventory sourced from brands and distributors.',
+        badge: 'Consumer Goods & Lawful Products',
+      },
+      {
+        title: 'Private Label Branding',
+        description:
+          'Building and managing private label consumer product branding alongside our wholesale trade, import, export, and general trading operations.',
+        badge: 'Consumer Goods & Lawful Products',
       },
     ],
-    ctaButton: 'Partner With Us',
+    bannerEyebrow: 'Brands, Suppliers & Trade Partners',
+    bannerTitle:
+      'Partner with Rehman Global Trading LLC for wholesale trade, product sourcing, and Amazon e-commerce retail.',
+    ctaButton: 'Connect With Us',
   },
+
+  heroCards: [
+    {
+      title: 'Wholesale Trade & Distribution',
+      subtitle: 'Consumer goods & general trading',
+    },
+    {
+      title: 'E-Commerce & Retail Sales',
+      subtitle: 'Amazon FBA wholesale & brand retail',
+    },
+    {
+      title: 'Sourcing, Private Label & Trade',
+      subtitle: 'Product sourcing, import & export',
+    },
+  ],
 
   contact: {
     sectionTag: 'B2B & SUPPLIER CONTACT',
     tagline:
       'Rehman Global Trading LLC engages in wholesale trade, product sourcing, e-commerce, retail sales, private label branding, distribution, import, export, and general trading of consumer goods and other lawful products.',
     cardTitle: 'Official Entity',
+    entitySubtitle: 'Amazon FBA Wholesale Business',
+    scopeTitle: 'Core Business Scope',
+    scopeSubtitle: 'Amazon FBA Wholesale & General Trading',
     formTitle: 'Brand & Distributor Inquiry Form',
+    formSubtitle:
+      'Brands, suppliers, and distributors can reach out below to connect with our purchasing team.',
     formSuccess:
       'Thank you for contacting Rehman Global Trading LLC. Our team will review your message and get back to you via email or phone.',
     labels: {
@@ -79,7 +113,7 @@ export const baseSiteConfig = {
       phone: 'Direct Phone & WhatsApp',
       hub: 'Business Scope',
       whatsapp: 'WhatsApp Chat',
-      management: 'Management',
+      management: 'Contact Person',
     },
   },
 
@@ -221,14 +255,19 @@ export function mergeWithDefaultConfig(partialConfig = {}) {
     about: {
       ...base.about,
       ...(incoming.about || {}),
-      cards:
-        Array.isArray(incoming.about?.cards) && incoming.about.cards.length > 0
-          ? incoming.about.cards.map((card, idx) => ({
-              ...(base.about.cards[idx] || { title: '', description: '' }),
-              ...card,
-            }))
-          : base.about.cards,
+      cards: base.about.cards.map((defaultCard, idx) => ({
+        ...defaultCard,
+        ...(Array.isArray(incoming.about?.cards) && incoming.about.cards[idx]
+          ? incoming.about.cards[idx]
+          : {}),
+      })),
     },
+    heroCards: base.heroCards.map((defaultHeroCard, idx) => ({
+      ...defaultHeroCard,
+      ...(Array.isArray(incoming.heroCards) && incoming.heroCards[idx]
+        ? incoming.heroCards[idx]
+        : {}),
+    })),
     contact: {
       ...base.contact,
       ...(incoming.contact || {}),

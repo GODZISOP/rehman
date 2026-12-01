@@ -17,6 +17,7 @@ export default function FbaSection() {
       desc:
         aboutCards[0]?.description ||
         "Engaging in wholesale trade and distribution of consumer goods and lawful products with authorized brand and supplier partners.",
+      badge: aboutCards[0]?.badge || "Consumer Goods & Lawful Products",
       icon: FileCheck,
     },
     {
@@ -25,6 +26,7 @@ export default function FbaSection() {
       desc:
         aboutCards[1]?.description ||
         "Product sourcing, import, export, and general trading of consumer goods across verified supply channels.",
+      badge: aboutCards[1]?.badge || "Consumer Goods & Lawful Products",
       icon: Layers,
     },
     {
@@ -33,14 +35,17 @@ export default function FbaSection() {
       desc:
         aboutCards[2]?.description ||
         "Operating e-commerce and retail sales on Amazon under the Amazon FBA Wholesale model using inventory sourced from brands and distributors.",
+      badge: aboutCards[2]?.badge || "Consumer Goods & Lawful Products",
       icon: ShieldCheck,
     },
     {
       step: "04",
-      title: "Private Label Branding",
+      title: aboutCards[3]?.title || "Private Label Branding",
       desc:
+        aboutCards[3]?.description ||
         config.about?.sourcingNote ||
         "Building and managing private label consumer product branding alongside our wholesale and retail operations.",
+      badge: aboutCards[3]?.badge || "Consumer Goods & Lawful Products",
       icon: Truck,
     },
   ];
@@ -52,10 +57,10 @@ export default function FbaSection() {
         {/* Header */}
         <ScrollReveal direction="up" className="flex flex-col items-center text-center max-w-3xl mx-auto">
           <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-neutral-500 block mb-2">
-            Scope of Services &amp; Operations
+            {config.about?.eyebrow || "Scope of Services & Operations"}
           </span>
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-neutral-900 tracking-tight leading-tight">
-            Wholesale Trade, E-Commerce &amp; Product Sourcing
+            {config.about?.heading || "Wholesale Trade, E-Commerce & Product Sourcing"}
           </h2>
           <p className="mt-3 sm:mt-4 text-xs sm:text-base text-neutral-600 leading-relaxed">
             {config.about?.mission ||
@@ -96,7 +101,7 @@ export default function FbaSection() {
 
                   <div className="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-neutral-100 flex items-center gap-1.5 text-xs font-bold text-neutral-800">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Consumer Goods &amp; Lawful Products</span>
+                    <span>{st.badge}</span>
                   </div>
                 </div>
               </ScrollReveal>
@@ -109,10 +114,11 @@ export default function FbaSection() {
           <div className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-[#2d3329] text-white flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6 shadow-xl">
             <div className="max-w-xl text-center md:text-left">
               <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest block mb-1">
-                Brands, Suppliers &amp; Trade Partners
+                {config.about?.bannerEyebrow || "Brands, Suppliers & Trade Partners"}
               </span>
               <h3 className="text-lg sm:text-2xl font-bold leading-tight">
-                Partner with {companyName} for wholesale trade, product sourcing, and Amazon e-commerce retail.
+                {config.about?.bannerTitle ||
+                  `Partner with ${companyName} for wholesale trade, product sourcing, and Amazon e-commerce retail.`}
               </h3>
             </div>
 
@@ -120,7 +126,7 @@ export default function FbaSection() {
               href="#contact"
               className="px-7 py-3.5 rounded-full bg-white text-neutral-900 hover:bg-neutral-100 text-xs sm:text-sm font-bold tracking-wide shadow-md transition-all flex items-center gap-2 flex-shrink-0"
             >
-              <span>Connect With Us</span>
+              <span>{config.about?.ctaButton || "Connect With Us"}</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>

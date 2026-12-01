@@ -66,7 +66,7 @@ export default function ContactSection() {
                   {companyName}
                 </h3>
                 <p className="text-xs text-neutral-500 mt-1">
-                  Amazon FBA Wholesale Business
+                  {config.contact?.entitySubtitle || "Amazon FBA Wholesale Business"}
                 </p>
               </div>
 
@@ -132,8 +132,12 @@ export default function ContactSection() {
                   <Building2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold">Core Business Scope</h4>
-                  <p className="text-xs text-neutral-300">Amazon FBA Wholesale &amp; General Trading</p>
+                  <h4 className="text-sm font-bold">
+                    {config.contact?.scopeTitle || "Core Business Scope"}
+                  </h4>
+                  <p className="text-xs text-neutral-300">
+                    {config.contact?.scopeSubtitle || "Amazon FBA Wholesale & General Trading"}
+                  </p>
                 </div>
               </div>
               <p className="text-xs text-neutral-300/90 leading-relaxed">
@@ -173,7 +177,8 @@ export default function ContactSection() {
                     {config.contact?.formTitle || "Brand & Distributor Inquiry Form"}
                   </h3>
                   <p className="text-xs text-neutral-500 mt-1">
-                    Brands, suppliers, and distributors can reach out below to connect with our purchasing team.
+                    {config.contact?.formSubtitle ||
+                      "Brands, suppliers, and distributors can reach out below to connect with our purchasing team."}
                   </p>
                 </div>
 
