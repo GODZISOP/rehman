@@ -8,6 +8,8 @@ import { useSiteConfig } from "@/context/SiteConfigContext";
 export default function ContactSection() {
   const { config } = useSiteConfig();
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -17,17 +19,48 @@ export default function ContactSection() {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
-
   const companyName = config.companyName || "Rehman Global Trading LLC";
   const ownerName = config.ownerFullName || config.ownerName || "Mr Ateeq Ul Rehman";
   const email = config.email || "info@rehmanglobaltradingllc.com";
   const phone = config.phonePrimary || "+92 301 7457786";
   const phoneTel = config.phonePrimaryTel || "+923017457786";
   const primaryBg = config.theme?.primaryNavy || "#2d3329";
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (sending) return;
+    setSending(true);
+    setSubmitError("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          recipientEmail: email,
+          companyName,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSubmitError(data.error || "Unable to send inquiry right now. Please try again.");
+        return;
+      }
+      setSubmitted(true);
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        company: "",
+        inquiryType: "Brand Partnership",
+        message: "",
+      });
+    } catch {
+      setSubmitError("Network error while sending inquiry. Please try again.");
+    } finally {
+      setSending(false);
+    }
+  };
 
   return (
     <section id="contact" className="relative w-full bg-[#eeeae3] text-neutral-900 py-12 sm:py-24 lg:py-32 px-4 sm:px-10 md:px-14 lg:px-20 border-t border-neutral-300/60 overflow-hidden">
@@ -270,12 +303,19 @@ export default function ContactSection() {
                   />
                 </div>
 
+                {submitError && (
+                  <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700">
+                    {submitError}
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full py-4 rounded-full bg-[#2d3329] hover:bg-[#1a1f18] text-white text-sm font-bold tracking-wide shadow-md flex items-center justify-center gap-2 transition-all hover:shadow-lg active:scale-[0.99]"
+                  disabled={sending}
+                  className="w-full py-4 rounded-full bg-[#2d3329] hover:bg-[#1a1f18] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-bold tracking-wide shadow-md flex items-center justify-center gap-2 transition-all hover:shadow-lg active:scale-[0.99]"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Submit Inquiry</span>
+                  <span>{sending ? "Sending Inquiry..." : "Submit Inquiry"}</span>
                 </button>
               </form>
             )}
