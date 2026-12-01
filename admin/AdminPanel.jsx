@@ -53,8 +53,8 @@ function toWhatsAppDigits(displayStr) {
 }
 
 export default function AdminPanel({ onExitAdmin }) {
-  const [session, setSession] = useState(() => getSavedSession());
-  const [verifyingSession, setVerifyingSession] = useState(() => Boolean(getSavedSession()));
+  const [session, setSession] = useState(null);
+  const [verifyingSession, setVerifyingSession] = useState(true);
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [loginError, setLoginError] = useState('');
@@ -90,8 +90,8 @@ export default function AdminPanel({ onExitAdmin }) {
   const [pwForm, setPwForm] = useState({ current: '', next: '', confirm: '' });
 
   // Supabase Settings State
-  const [sbUrl, setSbUrl] = useState(() => getSupabaseConfig().url);
-  const [sbKey, setSbKey] = useState(() => getSupabaseConfig().anonKey);
+  const [sbUrl, setSbUrl] = useState('');
+  const [sbKey, setSbKey] = useState('');
   const [sbStatus, setSbStatus] = useState('');
   const [showSql, setShowSql] = useState(false);
   const [copiedSql, setCopiedSql] = useState(false);
@@ -139,6 +139,9 @@ export default function AdminPanel({ onExitAdmin }) {
 
   useEffect(() => {
     let cancelled = false;
+    const cfg = getSupabaseConfig();
+    setSbUrl(cfg.url);
+    setSbKey(cfg.anonKey);
     const initial = getSavedSession();
     if (!initial) {
       setSession(null);
@@ -240,6 +243,16 @@ export default function AdminPanel({ onExitAdmin }) {
       const cards = Array.isArray(next.about?.cards) ? [...next.about.cards] : [];
       cards[index] = { ...(cards[index] || {}), [field]: value };
       next.about = { ...(next.about || {}), cards };
+      return next;
+    });
+  };
+
+  const updateHeroCard = (index, field, value) => {
+    setDraftConfig((prev) => {
+      const next = JSON.parse(JSON.stringify(prev));
+      const heroCards = Array.isArray(next.heroCards) ? [...next.heroCards] : [];
+      heroCards[index] = { ...(heroCards[index] || {}), [field]: value };
+      next.heroCards = heroCards;
       return next;
     });
   };
@@ -706,13 +719,6 @@ export default function AdminPanel({ onExitAdmin }) {
                   </option>
                 ))}
               </select>
-              <button
-                type="button"
-                className="adm-btn adm-btn-secondary"
-                onClick={() => setShowNewModal(true)}
-              >
-                <span>New Website</span>
-              </button>
             </div>
           ) : (
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -964,9 +970,39 @@ export default function AdminPanel({ onExitAdmin }) {
                   </span>
                 </div>
 
+                <div className="adm-field adm-field-full">
+                  <label className="adm-label" style={{ marginBottom: '4px' }}>
+                    1.8 Hero Floating Cards (3 Cards on Right)
+                  </label>
+                  <div className="adm-form-grid" style={{ gap: '12px' }}>
+                    {[0, 1, 2].map((idx) => {
+                      const hc = draftConfig.heroCards?.[idx] || { title: '', subtitle: '' };
+                      return (
+                        <div key={idx} className="adm-subblock">
+                          <div className="adm-subblock-title">Hero Card 0{idx + 1}</div>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                            <input
+                              className="adm-input"
+                              placeholder="Card Title"
+                              value={hc.title || ''}
+                              onChange={(e) => updateHeroCard(idx, 'title', e.target.value)}
+                            />
+                            <input
+                              className="adm-input"
+                              placeholder="Card Subtitle"
+                              value={hc.subtitle || ''}
+                              onChange={(e) => updateHeroCard(idx, 'subtitle', e.target.value)}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 {isSuperAdmin && (
                   <div className="adm-field adm-field-full">
-                    <label className="adm-label">1.8 Assigned Custom Domain</label>
+                    <label className="adm-label">1.9 Assigned Custom Domain</label>
                     <input
                       className="adm-input adm-mono"
                       placeholder="example.com"
