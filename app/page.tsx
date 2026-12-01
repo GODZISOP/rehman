@@ -106,7 +106,7 @@ export default function Home() {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
               </span>
               <span className="truncate">
-                {config.eyebrowStandard || "Rehman Global Trading LLC • Amazon FBA Wholesale"}
+                {config.eyebrowStandard || "Rehman Global Trading LLC • E-Commerce & Wholesale Trading"}
               </span>
             </div>
 
@@ -116,7 +116,7 @@ export default function Home() {
             {/* Subtitle / Paragraph */}
             <p className="mt-4 sm:mt-6 text-xs sm:text-base text-neutral-700/95 leading-relaxed max-w-lg font-normal">
               {config.heroSubtitle ||
-                "Rehman Global Trading LLC operates in Amazon FBA Wholesale. We partner with brands, suppliers, and distributors to purchase inventory and grow our retail business on Amazon."}
+                "Rehman Global Trading LLC engages in wholesale trade, product sourcing, e-commerce, retail sales, private label branding, distribution, import, export, and general trading of consumer goods and other lawful products."}
             </p>
 
             {/* CTAs with Shine Beam Sweep Animation */}
@@ -143,10 +143,10 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right Column: Floating Frosted Cards reflecting actual business model */}
+          {/* Right Column: Floating Frosted Cards reflecting official business scope */}
           <div className="lg:col-span-5 xl:col-span-6 flex flex-col items-center sm:items-end gap-3 sm:gap-4 w-full">
             
-            {/* Card 1: Amazon FBA Wholesale */}
+            {/* Card 1: Wholesale Trade & Distribution */}
             <div className="w-full sm:w-[320px] md:w-[340px] p-3.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-white/85 hover:bg-white backdrop-blur-xl border border-white/95 shadow-md sm:shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 animate-float-slow group cursor-pointer">
               <div className="flex items-center gap-3 sm:gap-3.5">
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-amber-50 group-hover:bg-amber-100 flex items-center justify-center text-amber-700 flex-shrink-0 shadow-inner transition-colors">
@@ -155,18 +155,18 @@ export default function Home() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xs sm:text-sm font-bold text-neutral-900 leading-snug">
-                      Amazon FBA Wholesale
+                      Wholesale Trade &amp; Distribution
                     </h3>
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   </div>
                   <p className="text-[11px] sm:text-xs text-neutral-500 font-medium truncate mt-0.5">
-                    Focused on retail operations on Amazon
+                    Consumer goods &amp; general trading
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Card 2: Brand & Distributor Sourcing */}
+            {/* Card 2: E-Commerce & Retail Sales */}
             <div className="w-full sm:w-[320px] md:w-[340px] p-3.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-white/85 hover:bg-white backdrop-blur-xl border border-white/95 shadow-md sm:shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 animate-float-delayed group cursor-pointer">
               <div className="flex items-center gap-3 sm:gap-3.5">
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-emerald-50 group-hover:bg-emerald-100 flex items-center justify-center text-emerald-700 flex-shrink-0 shadow-inner transition-colors">
@@ -175,17 +175,17 @@ export default function Home() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xs sm:text-sm font-bold text-neutral-900 leading-snug">
-                      Brand &amp; Supplier Sourcing
+                      E-Commerce &amp; Retail Sales
                     </h3>
                   </div>
                   <p className="text-[11px] sm:text-xs text-neutral-500 font-medium truncate mt-0.5">
-                    Connecting with brands &amp; distributors
+                    Amazon FBA wholesale &amp; brand retail
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Card 3: Direct Wholesale Purchasing */}
+            {/* Card 3: Sourcing, Private Label & Import/Export */}
             <div className="w-full sm:w-[320px] md:w-[340px] p-3.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-white/85 hover:bg-white backdrop-blur-xl border border-white/95 shadow-md sm:shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 animate-float-fast group cursor-pointer">
               <div className="flex items-center gap-3 sm:gap-3.5">
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-blue-50 group-hover:bg-blue-100 flex items-center justify-center text-blue-700 flex-shrink-0 shadow-inner transition-colors">
@@ -194,11 +194,11 @@ export default function Home() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xs sm:text-sm font-bold text-neutral-900 leading-snug">
-                      Direct Inventory Purchasing
+                      Sourcing, Private Label &amp; Trade
                     </h3>
                   </div>
                   <p className="text-[11px] sm:text-xs text-neutral-500 font-medium truncate mt-0.5">
-                    Wholesale buying for our Amazon business
+                    Product sourcing, import &amp; export
                   </p>
                 </div>
               </div>

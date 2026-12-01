@@ -9,11 +9,11 @@ export const baseSiteConfig = {
   companyName: 'Rehman Global Trading LLC',
   shortName: 'Rehman Global',
   legalName: 'REHMAN GLOBAL TRADING LLC',
-  tagline: 'Trading LLC • Amazon FBA Wholesale',
-  heroTitle: 'AMAZON FBA WHOLESALE',
+  tagline: 'E-Commerce & Wholesale Trading',
+  heroTitle: 'WHOLESALE TRADE, E-COMMERCE & PRODUCT SOURCING ON AMAZON',
   heroSubtitle:
-    'Rehman Global Trading LLC operates in Amazon FBA Wholesale. We partner with brands, suppliers, and distributors to purchase inventory and grow our retail business on Amazon.',
-  eyebrowStandard: 'Rehman Global Trading LLC • Amazon FBA Wholesale',
+    'Rehman Global Trading LLC engages in wholesale trade, product sourcing, e-commerce, retail sales, private label branding, distribution, import, export, and general trading of consumer goods and other lawful products.',
+  eyebrowStandard: 'Rehman Global Trading LLC • E-Commerce & Wholesale Trading',
 
   phonePrimary: '+92 0301 7457786',
   phonePrimaryTel: '+923017457786',
@@ -41,26 +41,26 @@ export const baseSiteConfig = {
 
   about: {
     mission:
-      'Rehman Global Trading LLC is an Amazon FBA Wholesale business. We do not supply other sellers — we partner with brands and distributors to purchase inventory and run our business on Amazon.',
+      'Rehman Global Trading LLC engages in wholesale trade, product sourcing, e-commerce, retail sales, private label branding, distribution, import, export, and general trading of consumer goods and other lawful products. We source from brands and distributors to operate our business on Amazon.',
     b2bNote:
-      'We connect with brands, suppliers, and authorized distributors to establish reliable purchasing relationships and manage our Amazon FBA retail operations.',
+      'We connect with brands, suppliers, and authorized distributors to source products, manage wholesale trade, and grow our e-commerce retail operations on Amazon.',
     sourcingNote:
-      'We focus on purchasing authentic inventory directly from brands and distributors for long-term product representation on Amazon.',
+      'Building and managing private label consumer product branding alongside our wholesale trade, import, export, and general trading operations.',
     cards: [
       {
-        title: 'Finding Brands & Distributors',
+        title: 'Wholesale Trade & Distribution',
         description:
-          'We research and reach out to brands, suppliers, and authorized distributors to build direct purchasing partnerships.',
+          'Engaging in wholesale trade and distribution of consumer goods and lawful products with authorized brand and supplier partners.',
       },
       {
-        title: 'Wholesale Purchasing',
+        title: 'Product Sourcing & General Trading',
         description:
-          'We purchase inventory directly from approved brands and distributors for our own Amazon FBA Wholesale operations.',
+          'Product sourcing, import, export, and general trading of consumer goods across verified supply channels.',
       },
       {
-        title: 'Amazon FBA Retail',
+        title: 'E-Commerce & Retail Sales',
         description:
-          'We manage our own product listings and sell directly on Amazon using Fulfillment by Amazon (FBA).',
+          'Operating e-commerce and retail sales on Amazon under the Amazon FBA Wholesale model using inventory sourced from brands and distributors.',
       },
     ],
     ctaButton: 'Partner With Us',
@@ -69,7 +69,7 @@ export const baseSiteConfig = {
   contact: {
     sectionTag: 'B2B & SUPPLIER CONTACT',
     tagline:
-      'We operate in Amazon FBA Wholesale — sourcing from brands and distributors to purchase inventory and sell on Amazon. Contact us to discuss brand or distributor partnerships.',
+      'Rehman Global Trading LLC engages in wholesale trade, product sourcing, e-commerce, retail sales, private label branding, distribution, import, export, and general trading of consumer goods and other lawful products.',
     cardTitle: 'Official Entity',
     formTitle: 'Brand & Distributor Inquiry Form',
     formSuccess:
@@ -77,7 +77,7 @@ export const baseSiteConfig = {
     labels: {
       email: 'Direct Email',
       phone: 'Direct Phone & WhatsApp',
-      hub: 'Business Model',
+      hub: 'Business Scope',
       whatsapp: 'WhatsApp Chat',
       management: 'Management',
     },
@@ -85,8 +85,8 @@ export const baseSiteConfig = {
 
   footer: {
     description:
-      'Rehman Global Trading LLC operates in Amazon FBA Wholesale — finding brands and authorized distributors, purchasing inventory directly, and managing our retail business on Amazon.',
-    operationsLabel: 'Amazon FBA Wholesale',
+      'Rehman Global Trading LLC engages in wholesale trade, product sourcing, e-commerce, retail sales, private label branding, distribution, import, export, and general trading of consumer goods and other lawful products.',
+    operationsLabel: 'Wholesale Trade, E-Commerce & General Trading',
     newsletterTagline: '',
     newsletterSuccess: '',
     copyrightSuffix: 'All rights reserved.',

@@ -13,34 +13,34 @@ export default function FbaSection() {
   const steps = [
     {
       step: "01",
-      title: aboutCards[0]?.title || "Finding Brands & Distributors",
+      title: aboutCards[0]?.title || "Wholesale Trade & Distribution",
       desc:
         aboutCards[0]?.description ||
-        "We research and reach out to brands, suppliers, and authorized distributors to build direct purchasing partnerships.",
+        "Engaging in wholesale trade and distribution of consumer goods and lawful products with authorized brand and supplier partners.",
       icon: FileCheck,
     },
     {
       step: "02",
-      title: aboutCards[1]?.title || "Wholesale Purchasing",
+      title: aboutCards[1]?.title || "Product Sourcing & General Trading",
       desc:
         aboutCards[1]?.description ||
-        "We purchase inventory directly from approved brands and distributors for our own Amazon FBA Wholesale operations.",
+        "Product sourcing, import, export, and general trading of consumer goods across verified supply channels.",
       icon: Layers,
     },
     {
       step: "03",
-      title: aboutCards[2]?.title || "Amazon FBA Retail",
+      title: aboutCards[2]?.title || "E-Commerce & Retail Sales",
       desc:
         aboutCards[2]?.description ||
-        "We manage our own product listings and sell directly on Amazon using Fulfillment by Amazon (FBA).",
+        "Operating e-commerce and retail sales on Amazon under the Amazon FBA Wholesale model using inventory sourced from brands and distributors.",
       icon: ShieldCheck,
     },
     {
       step: "04",
-      title: "Long-Term Brand Growth",
+      title: "Private Label Branding",
       desc:
         config.about?.sourcingNote ||
-        "We focus on reliable replenishment and maintaining consistent brand representation on Amazon.",
+        "Building and managing private label consumer product branding alongside our wholesale and retail operations.",
       icon: Truck,
     },
   ];
@@ -50,20 +50,20 @@ export default function FbaSection() {
       <div className="max-w-[1440px] mx-auto flex flex-col gap-10 sm:gap-16">
         
         {/* Header */}
-        <ScrollReveal direction="up" className="flex flex-col items-center text-center max-w-2xl mx-auto">
+        <ScrollReveal direction="up" className="flex flex-col items-center text-center max-w-3xl mx-auto">
           <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-neutral-500 block mb-2">
-            Our Business Model
+            Scope of Services &amp; Operations
           </span>
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-neutral-900 tracking-tight leading-tight">
-            How We Work in Amazon FBA Wholesale
+            Wholesale Trade, E-Commerce &amp; Product Sourcing
           </h2>
           <p className="mt-3 sm:mt-4 text-xs sm:text-base text-neutral-600 leading-relaxed">
             {config.about?.mission ||
-              `${companyName} is an Amazon FBA Wholesale business. We do not supply other sellers — we partner with brands and distributors to purchase inventory and run our business on Amazon.`}
+              `${companyName} engages in wholesale trade, product sourcing, e-commerce, retail sales, private label branding, distribution, import, export, and general trading of consumer goods and other lawful products.`}
           </p>
         </ScrollReveal>
 
-        {/* 4 Process Steps Grid */}
+        {/* 4 Core Activity Cards */}
         <div id="ungating" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {steps.map((st, idx) => {
             const Icon = st.icon;
@@ -78,7 +78,7 @@ export default function FbaSection() {
                   <div>
                     <div className="flex items-center justify-between mb-4 sm:mb-6">
                       <span className="text-[11px] sm:text-xs font-mono font-black text-amber-700 bg-amber-50 px-2 sm:px-2.5 py-1 rounded-lg border border-amber-200/60">
-                        STEP {st.step}
+                        0{idx + 1}
                       </span>
                       <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-neutral-100 flex items-center justify-center text-neutral-800">
                         <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-700" />
@@ -96,7 +96,7 @@ export default function FbaSection() {
 
                   <div className="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-neutral-100 flex items-center gap-1.5 text-xs font-bold text-neutral-800">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Amazon FBA Wholesale</span>
+                    <span>Consumer Goods &amp; Lawful Products</span>
                   </div>
                 </div>
               </ScrollReveal>
@@ -109,10 +109,10 @@ export default function FbaSection() {
           <div className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl bg-[#2d3329] text-white flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6 shadow-xl">
             <div className="max-w-xl text-center md:text-left">
               <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest block mb-1">
-                Brands &amp; Authorized Distributors
+                Brands, Suppliers &amp; Trade Partners
               </span>
               <h3 className="text-lg sm:text-2xl font-bold leading-tight">
-                Looking for a reliable Amazon FBA Wholesale buyer for your brand or catalog?
+                Partner with {companyName} for wholesale trade, product sourcing, and Amazon e-commerce retail.
               </h3>
             </div>
 

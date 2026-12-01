@@ -6,10 +6,10 @@ import { Sparkles, ShieldCheck, CheckCircle2, Award } from "lucide-react";
 export default function BrandTicker() {
   const items = [
     { text: "REHMAN GLOBAL TRADING LLC", icon: Award, highlight: true },
-    { text: "AMAZON FBA WHOLESALE", icon: ShieldCheck, highlight: false },
-    { text: "BRAND & DISTRIBUTOR SOURCING", icon: CheckCircle2, highlight: false },
-    { text: "DIRECT SUPPLIER PURCHASING", icon: Sparkles, highlight: false },
-    { text: "AMAZON RETAIL OPERATIONS", icon: ShieldCheck, highlight: true },
+    { text: "WHOLESALE TRADE & DISTRIBUTION", icon: ShieldCheck, highlight: false },
+    { text: "E-COMMERCE & AMAZON RETAIL", icon: CheckCircle2, highlight: false },
+    { text: "PRODUCT SOURCING & PRIVATE LABEL", icon: Sparkles, highlight: false },
+    { text: "IMPORT, EXPORT & GENERAL TRADING", icon: ShieldCheck, highlight: true },
   ];
 
   return (

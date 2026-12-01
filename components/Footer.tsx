@@ -25,7 +25,7 @@ export default function Footer() {
 
             <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed max-w-md mt-1">
               {config.footer?.description ||
-                `${companyName} operates in Amazon FBA Wholesale — finding brands and authorized distributors, purchasing inventory directly, and managing our retail business on Amazon.`}
+                `${companyName} engages in wholesale trade, product sourcing, e-commerce, retail sales, private label branding, distribution, import, export, and general trading of consumer goods and other lawful products.`}
             </p>
 
             {/* Direct Contact Pills */}
@@ -77,19 +77,19 @@ export default function Footer() {
           {/* Column 3: Business Focus */}
           <div className="lg:col-span-3 flex flex-col gap-3">
             <h4 className="text-xs font-bold text-neutral-300 uppercase tracking-widest mb-1">
-              Business Focus
+              Scope of Services
             </h4>
             <span className="text-xs sm:text-sm text-neutral-400">
-              Amazon FBA Wholesale
+              Wholesale Trade &amp; Distribution
             </span>
             <span className="text-xs sm:text-sm text-neutral-400">
-              Brand &amp; Distributor Sourcing
+              Product Sourcing &amp; General Trading
             </span>
             <span className="text-xs sm:text-sm text-neutral-400">
-              Direct Inventory Purchasing
+              E-Commerce, Retail &amp; Amazon FBA
             </span>
             <span className="text-xs sm:text-sm text-neutral-400">
-              Amazon Retail Operations
+              Private Label, Import &amp; Export
             </span>
           </div>
 

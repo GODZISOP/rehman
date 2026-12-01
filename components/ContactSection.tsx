@@ -45,7 +45,7 @@ export default function ContactSection() {
 
           <p className="mt-3 sm:mt-4 text-xs sm:text-base text-neutral-600 leading-relaxed">
             {config.contact?.tagline ||
-              "We operate in Amazon FBA Wholesale — sourcing from brands and distributors to purchase inventory and sell on Amazon. Contact us to discuss brand or distributor partnerships."}
+              "Rehman Global Trading LLC engages in wholesale trade, product sourcing, e-commerce, retail sales, private label branding, distribution, import, export, and general trading of consumer goods and other lawful products."}
           </p>
         </ScrollReveal>
 
@@ -121,13 +121,13 @@ export default function ContactSection() {
                   <Building2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold">Our Business Model</h4>
-                  <p className="text-xs text-neutral-300">Amazon FBA Wholesale Buyer</p>
+                  <h4 className="text-sm font-bold">Core Business Scope</h4>
+                  <p className="text-xs text-neutral-300">Amazon FBA Wholesale &amp; General Trading</p>
                 </div>
               </div>
               <p className="text-xs text-neutral-300/90 leading-relaxed">
                 {config.about?.mission ||
-                  `${companyName} is not a third-party supplier or distributor to other sellers. We source and purchase products directly from brands and authorized distributors to operate our business on Amazon.`}
+                  `${companyName} engages in wholesale trade, product sourcing, e-commerce, retail sales, private label branding, distribution, import, export, and general trading of consumer goods and other lawful products. We source from brands and distributors to operate our business on Amazon.`}
               </p>
             </div>
 

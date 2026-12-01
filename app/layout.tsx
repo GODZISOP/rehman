@@ -6,8 +6,8 @@ import CartDrawer from "@/components/CartDrawer";
 import ProductDetailModal from "@/components/ProductDetailModal";
 
 export const metadata: Metadata = {
-  title: "Rehman Global Trading LLC | Amazon FBA Wholesale",
-  description: "Rehman Global Trading LLC — Amazon FBA Wholesale business sourcing products from brands and distributors for retail on Amazon.",
+  title: "Rehman Global Trading LLC | Wholesale Trade, E-Commerce & Product Sourcing",
+  description: "Rehman Global Trading LLC engages in wholesale trade, product sourcing, e-commerce, retail sales, private label branding, distribution, import, export, and general trading of consumer goods and other lawful products.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
