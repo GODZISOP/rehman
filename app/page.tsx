@@ -80,14 +80,14 @@ export default function Home() {
         <div className="absolute inset-0 pointer-events-none select-none z-0">
           <Image
             src="/hero-bg.jpg"
-            alt="Amazon Brand Distribution & Logistics - Rehman Global Trading LLC"
+            alt="Rehman Global Trading LLC - Wholesale Trade & E-Commerce"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[72%_center] sm:object-[68%_center] md:object-[62%_center] lg:object-[60%_center] transition-transform duration-1000 hover:scale-105"
+            className="object-cover object-[65%_center] sm:object-[62%_center] md:object-center transition-transform duration-1000 hover:scale-105"
           />
-          {/* Subtle gradient overlays for crystal-clear readability and editorial balance */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#ece9e4]/95 via-[#ece9e4]/85 sm:via-[#ece9e4]/65 to-transparent w-full md:w-[75%] lg:w-[62%]" />
+          {/* Subtle gradient overlays for crystal-clear readability without covering the RG box */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#ece9e4]/95 via-[#ece9e4]/80 sm:via-[#ece9e4]/60 to-transparent w-full md:w-[65%] lg:w-[54%]" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/30 lg:hidden" />
         </div>
 

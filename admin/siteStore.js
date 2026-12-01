@@ -290,7 +290,33 @@ function readLocalWebsites() {
       window.localStorage.setItem(STORAGE_KEYS.WEBSITES, JSON.stringify(seeded));
       return seeded;
     }
-    return parsed;
+    let changed = false;
+    const migrated = parsed.map((site) => {
+      if (site?.slug !== DEFAULT_SITE_SLUG || !site?.config) return site;
+      const cfg = { ...site.config };
+      if (cfg.ownerFullName === 'Mr Ateeq ul Rehman' || cfg.ownerFullName === 'Mr Ateeq UL Rehman') {
+        cfg.ownerFullName = 'Mr Ateeq Ul Rehman';
+        changed = true;
+      }
+      if (cfg.ownerName === 'Mr Ateeq ul Rehman' || cfg.ownerName === 'Mr Ateeq UL Rehman') {
+        cfg.ownerName = 'Mr Ateeq Ul Rehman';
+        changed = true;
+      }
+      if (cfg.phonePrimary === '+92 0301 7457786') {
+        cfg.phonePrimary = '0301 7457786';
+        cfg.phonePrimaryTel = '03017457786';
+        changed = true;
+      }
+      if (cfg.whatsappDisplay === '+92 0301 7457786') {
+        cfg.whatsappDisplay = '0301 7457786';
+        changed = true;
+      }
+      return { ...site, config: cfg };
+    });
+    if (changed) {
+      window.localStorage.setItem(STORAGE_KEYS.WEBSITES, JSON.stringify(migrated));
+    }
+    return migrated;
   } catch (e) {
     return getInitialSeedWebsites();
   }
