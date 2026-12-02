@@ -77,9 +77,6 @@ export default function Footer() {
             <a href="/#contact" className="text-xs sm:text-sm text-neutral-400 hover:text-white transition-colors">
               Contact Us
             </a>
-            <a href="/admin" className="text-xs sm:text-sm text-neutral-500 hover:text-neutral-300 transition-colors">
-              Admin Panel
-            </a>
           </div>
 
           {/* Column 3: Business Focus */}
